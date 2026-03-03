@@ -249,7 +249,7 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:22px;height:22px
 // CẤU HÌNH: Thay access key Web3Forms của bạn vào đây
 // Lấy FREE tại: https://web3forms.com → nhập email → nhận key
 // ══════════════════════════════════════════════════════════════
-const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY_HERE';
+const WEB3FORMS_KEY = '79e87c8c-d3d9-46f0-acf6-fa4c867013a6';
 // ══════════════════════════════════════════════════════════════
 
 document.querySelectorAll('.chip-grid').forEach(g=>{
@@ -333,7 +333,7 @@ async function submitForm(){
     if(result.success){showSuccess(requestId)}else{throw new Error(result.message)}
   }catch(err){
     console.error('Submit error:',err);
-    if(WEB3FORMS_KEY==='79e87c8c-d3d9-46f0-acf6-fa4c867013a6'){
+    if(WEB3FORMS_KEY==='79e87c8c-d3d9-46f0-acf6'){
       console.log('%c⚠️ Web3Forms chưa cấu hình!','color:#ff5a3c;font-size:14px;font-weight:bold');
       console.log('📧 Vào https://web3forms.com lấy access key miễn phí');
       console.log('📋 Form data:',data);
