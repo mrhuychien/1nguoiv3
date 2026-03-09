@@ -6,6 +6,7 @@
 <title>Hoàng Gia Tour — Sapa 3 Ngày</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ── DESIGN TOKENS ── */
 :root{
   --gold:#C9A84C;--gold-l:#E8C97A;--gold-p:#F5E8C0;
   --deep:#0D1A12;--forest:#142B1E;--moss:#1E3D2A;
@@ -15,7 +16,15 @@
 html{scroll-behavior:smooth;}
 body{background:var(--deep);color:var(--cream);font-family:'Be Vietnam Pro',sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden;}
 
-/* NAV */
+/* ── PERFORMANCE: SKELETON PLACEHOLDER ── */
+.img-wrap{position:relative;overflow:hidden;background:#0a1a10;}
+.img-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(201,168,76,.06) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1.8s infinite;z-index:1;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.img-wrap img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s ease,transform .7s ease;opacity:0;}
+.img-wrap img.loaded{opacity:1;}
+.img-wrap img.loaded ~ *{}
+
+/* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(13,26,18,.95),transparent);backdrop-filter:blur(6px);}
 .nav-logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;font-style:italic;color:var(--gold-l);}
 .nav-links{display:flex;gap:22px;list-style:none;}
@@ -23,65 +32,34 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 .nav-links a:hover{color:var(--gold-l);}
 @media(max-width:680px){.nav-links{display:none;}}
 
-/* ── SCENE BACKGROUNDS (CSS-only, instant) ── */
-/* Hero — Ruộng bậc thang Sapa */
-.bg-sapa-hero{background:
-  radial-gradient(ellipse 120% 60% at 50% 100%,#0D1A12 0%,transparent 60%),
-  linear-gradient(170deg,#1a3a28 0%,#2d5e3e 18%,#4a7c5a 30%,#3d6b4c 42%,#5a8c6a 52%,#2e5540 62%,#1a3528 75%,#0f2218 100%);}
-.bg-hero-art{position:absolute;inset:0;overflow:hidden;}
-.bg-hero-art svg{width:100%;height:100%;opacity:.55;}
-
-/* Day 1 — Cát Cát */
-.bg-catcat{background:linear-gradient(155deg,#1a3528 0%,#2a5240 20%,#3d7255 35%,#2e5c42 50%,#1e4232 65%,#142b1e 100%);}
-/* Day 2 — Fansipan/Rồng Mây */
-.bg-fansipan{background:linear-gradient(160deg,#0f1f2e 0%,#1a3048 20%,#2a4a6e 40%,#1e3858 55%,#142840 70%,#0a1820 100%);}
-/* Day 3 — Hàm Rồng */
-.bg-hamrong{background:linear-gradient(155deg,#1a2a10 0%,#2a4a18 20%,#3d6a28 38%,#4a7e35 50%,#3a6028 62%,#1e3a12 80%,#0f1e08 100%);}
-/* Food */
-.bg-food{background:linear-gradient(145deg,#1e1208 0%,#3a2010 25%,#5a3018 40%,#4a2414 55%,#2e1808 75%,#150c04 100%);}
-/* Hotel */
-.bg-hotel{background:linear-gradient(155deg,#0e1e16 0%,#1a3224 25%,#264a34 40%,#1e3c2a 55%,#142e20 75%,#0a1a10 100%);}
-
 /* ── HERO ── */
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px 60px;overflow:hidden;}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,26,18,1) 0%,rgba(13,26,18,.3) 40%,rgba(13,26,18,.15) 60%,rgba(13,26,18,.35) 100%);z-index:1;}
-.hero > *{position:relative;z-index:2;}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px 60px;overflow:hidden;background:#0a1a10;}
+.hero-img{position:absolute;inset:0;}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transition:opacity .8s,transform 8s ease;}
+.hero-img img.loaded{transform:scale(1.04);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,26,18,1) 0%,rgba(13,26,18,.45) 40%,rgba(13,26,18,.2) 70%,rgba(13,26,18,.45) 100%);z-index:3;}
+.hero > *:not(.hero-img):not(.hero-overlay){position:relative;z-index:4;}
 
 .brand-tag{font-size:12px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:inline-flex;align-items:center;gap:14px;}
 .brand-tag::before,.brand-tag::after{content:'';width:30px;height:1px;background:var(--gold);opacity:.5;}
-.hero-title{font-family:'Playfair Display',serif;font-size:clamp(58px,12vw,124px);font-weight:900;line-height:.86;letter-spacing:-.025em;color:var(--white);}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(60px,12vw,128px);font-weight:900;line-height:.86;letter-spacing:-.025em;color:var(--white);}
 .hero-title em{display:block;font-style:italic;font-size:.5em;font-weight:400;letter-spacing:.1em;margin-bottom:12px;background:linear-gradient(135deg,var(--gold-l),var(--gold),#a07830);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .hero-sub{font-family:'Playfair Display',serif;font-size:clamp(17px,2.8vw,24px);font-style:italic;color:rgba(248,244,236,.75);margin:22px 0 42px;line-height:1.65;}
 .hero-badges{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-bottom:60px;}
 .badge{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.36);color:var(--gold-p);padding:10px 22px;border-radius:100px;font-size:15px;font-weight:500;letter-spacing:.05em;backdrop-filter:blur(10px);}
-
-/* Scroll indicator */
-.scroll-ind{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.35;z-index:2;}
+.scroll-ind{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.35;z-index:4;}
 .scroll-ind span{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--mist);}
 .scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2s ease infinite;}
 @keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
 
-/* ── SCENE STRIP (CSS landscape art) ── */
+/* ── PHOTO STRIP ── */
 .strip{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;height:290px;gap:3px;}
-@media(max-width:680px){.strip{grid-template-columns:1fr 1fr;height:200px;}.strip .sc:nth-child(n+3){display:none;}}
-.sc{position:relative;overflow:hidden;cursor:default;}
-.sc-art{width:100%;height:100%;transition:transform .7s;}
-.sc:hover .sc-art{transform:scale(1.07);}
-.sc-lbl{position:absolute;bottom:10px;left:12px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.8);background:rgba(0,0,0,.35);padding:4px 12px;border-radius:100px;backdrop-filter:blur(4px);}
-
-/* Ruộng bậc thang */
-.art-terraces{background:
-  linear-gradient(to bottom,#87CEEB 0%,#b8daf0 18%,#e8f4f0 22%,transparent 25%),
-  repeating-linear-gradient(175deg,#2d6e3e 0px,#2d6e3e 14px,#3d8050 14px,#3d8050 26px,#4a9060 26px,#4a9060 36px,#5aA070 36px,#5aA070 44px,#3a7248 44px,#3a7248 52px,#2a5e38 52px,#2a5e38 58px,#1e4a2a 58px,#1e4a2a 62px);}
-/* Fansipan đỉnh */
-.art-fansipan{background:
-  linear-gradient(to bottom,#1a2a4e 0%,#2a3e6e 20%,#3a4e80 30%,rgba(255,255,255,.3) 45%,rgba(255,255,255,.15) 50%,#c8d8e8 55%,#9ab5c8 65%,#7a9aae 75%,#4a6a7e 100%);}
-/* Bản làng H'Mông */
-.art-village{background:
-  linear-gradient(to bottom,#87CEEB 0%,#c5e8d8 25%,#4a7a5a 35%,#3a6248 45%,#2e5040 55%,#7a8860 65%,#5a6848 75%,#3a4830 85%,#2a3820 100%);}
-/* Mây sương */
-.art-mist{background:
-  linear-gradient(to bottom,#c8d8e8 0%,#e0eaf0 15%,#f0f5f8 25%,rgba(255,255,255,.7) 35%,rgba(200,220,235,.5) 50%,#9aB5c8 65%,#2a4a5e 80%,#1a3040 100%);}
+@media(max-width:680px){.strip{grid-template-columns:1fr 1fr;height:200px;}}
+.sc{position:relative;overflow:hidden;background:#0a1810;}
+.sc .img-wrap{height:100%;}
+.sc .img-wrap img{height:100%;}
+.sc:hover .img-wrap img.loaded{transform:scale(1.07);}
+.sc-lbl{position:absolute;bottom:10px;left:12px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.8);background:rgba(0,0,0,.35);padding:4px 12px;border-radius:100px;backdrop-filter:blur(4px);z-index:5;}
 
 /* ── STATS ── */
 .stats{background:var(--forest);border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);}
@@ -102,7 +80,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 
 /* ── ITINERARY ── */
 .itin{border-top:1px solid rgba(201,168,76,.12);}
-
 .night-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.22);border-radius:14px;padding:26px 30px;margin-bottom:50px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;}
 .night-ico{font-size:36px;}
 .night-t{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;margin-bottom:7px;}
@@ -111,11 +88,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 
 /* Day block */
 .dayblock{margin-bottom:56px;}
-.day-hero{position:relative;height:200px;border-radius:14px;overflow:hidden;margin-bottom:32px;}
-.day-hero-art{width:100%;height:100%;opacity:.55;}
-.day-hero-l{position:absolute;inset:0;background:linear-gradient(to right,rgba(13,26,18,.95) 0%,rgba(13,26,18,.15) 55%,transparent 100%);}
-.day-hero-ct{position:absolute;bottom:0;left:0;right:0;padding:22px 28px;display:flex;align-items:flex-end;gap:16px;}
-.day-nbg{font-family:'Playfair Display',serif;font-size:70px;font-weight:900;line-height:1;color:rgba(201,168,76,.2);letter-spacing:-.04em;flex-shrink:0;}
+.day-hero-img{height:210px;border-radius:14px;overflow:hidden;margin-bottom:32px;}
+.day-hero-img .img-wrap{height:100%;border-radius:14px;}
+.day-hero-l{position:absolute;inset:0;background:linear-gradient(to right,rgba(13,26,18,.92) 0%,rgba(13,26,18,.15) 55%,transparent 100%);border-radius:14px;z-index:4;}
+.day-hero-ct{position:absolute;bottom:0;left:0;right:0;padding:22px 28px;display:flex;align-items:flex-end;gap:16px;z-index:5;}
+.day-nbg{font-family:'Playfair Display',serif;font-size:70px;font-weight:900;line-height:1;color:rgba(201,168,76,.22);letter-spacing:-.04em;flex-shrink:0;}
 .day-dlbl{font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
 .day-name{font-family:'Playfair Display',serif;font-size:clamp(16px,2.2vw,21px);font-weight:700;color:var(--white);text-shadow:0 2px 10px rgba(0,0,0,.5);}
 
@@ -130,41 +107,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 .ev-d{font-size:15px;color:var(--mist);line-height:1.7;}
 .ev-p{font-size:15px;font-weight:700;color:var(--gold-p);margin-top:4px;}
 
-/* Divider art */
-.div-art{height:140px;border-radius:12px;overflow:hidden;margin:28px 0;opacity:.7;}
+/* Day divider image */
+.div-img{height:150px;border-radius:12px;overflow:hidden;margin:28px 0;}
+.div-img .img-wrap{height:100%;}
+.div-img .img-wrap img{height:100%;}
 
-/* Art scenes for day headers */
-.art-day1{background:linear-gradient(155deg,#1e4a2a 0%,#2d6e42 25%,#4a9060 40%,#3a7248 55%,#2a5838 70%,#1a3a24 100%);}
-.art-day2{background:linear-gradient(160deg,#0f2038 0%,#1a3860 25%,#2a5080 42%,#3a6898 55%,#2a4a72 68%,#1a2e50 82%,#0a1828 100%);}
-.art-day3{background:linear-gradient(155deg,#0e1e0a 0%,#1c3a10 25%,#2e5e1e 40%,#3a7228 54%,#4a8a32 62%,#3a6e28 72%,#1e4012 85%,#0e2008 100%);}
-.art-div1{background:linear-gradient(135deg,#142b1e 0%,#1e4530 30%,#2a6040 50%,#1e4030 70%,#102018 100%);}
-.art-div2{background:linear-gradient(135deg,#0a1828 0%,#142a48 30%,#1e3a60 50%,#142848 70%,#0a1830 100%);}
-
-/* ── GALLERY CSS ART ── */
+/* ── GALLERY ── */
 .gal-hdr{padding:50px 24px 28px;background:var(--forest);text-align:center;}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:210px 210px;}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:210px 210px;gap:3px;}
 @media(max-width:680px){.gal{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,150px);}}
-.gi{position:relative;overflow:hidden;cursor:default;}
+.gi{position:relative;overflow:hidden;background:#0a1810;}
 .gi:nth-child(1){grid-column:span 2;}
 .gi:nth-child(5){grid-column:span 2;}
-.gi-art{width:100%;height:100%;transition:transform .7s,filter .4s;}
-.gi:hover .gi-art{transform:scale(1.07);filter:brightness(1.15);}
-.gi-cap{position:absolute;bottom:0;left:0;right:0;padding:18px 16px 12px;background:linear-gradient(to top,rgba(13,26,18,.92),transparent);opacity:0;transition:opacity .3s;}
+.gi .img-wrap{height:100%;}
+.gi .img-wrap img{height:100%;}
+.gi:hover .img-wrap img.loaded{transform:scale(1.07);filter:brightness(1.12);}
+.gi-cap{position:absolute;bottom:0;left:0;right:0;padding:18px 16px 12px;background:linear-gradient(to top,rgba(13,26,18,.92),transparent);opacity:0;transition:opacity .3s;z-index:5;}
 .gi:hover .gi-cap{opacity:1;}
 .gi-cap span{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-p);}
-
-/* Gallery scenes */
-.gs1{background:
-  linear-gradient(to bottom,#4fa8d4 0%,#87ceeb 10%,transparent 20%),
-  repeating-linear-gradient(172deg,#1a4a2a 0px,#1a4a2a 12px,#2a6038 12px,#2a6038 22px,#3a7248 22px,#3a7248 30px,#4a8258 30px,#4a8258 37px,#3a6e48 37px,#3a6e48 43px,#2a5a38 43px,#2a5a38 48px,#1e4830 48px,#1e4830 52px);}
-.gs2{background:linear-gradient(to bottom,#c8d8e8 0%,#9ab0c8 20%,rgba(255,255,255,.6) 35%,#2a3a50 55%,#1a2a3e 75%,#0e1828 100%);}
-.gs3{background:linear-gradient(155deg,#2a3a18 0%,#3e5828 22%,#527838 40%,#6a8e48 55%,#526e38 68%,#3c5428 82%,#2a3c1c 100%);}
-.gs4{background:linear-gradient(to bottom,#c0d8e8 0%,#e0f0f8 20%,rgba(255,255,255,.75) 35%,#9ab8c8 55%,#5a7888 75%,#2a4858 100%);}
-.gs5{background:
-  linear-gradient(to bottom,#3a7060 0%,#4a8870 10%,#5a9c80 20%,#4a8870 30%,transparent 40%),
-  repeating-linear-gradient(178deg,#1e4830 0px,#1e4830 18px,#2a5c3c 18px,#2a5c3c 34px,#385040 34px,#385040 46px,#2a4234 46px,#2a4234 55px);}
-.gs6{background:linear-gradient(155deg,#3a1810 0%,#602a18 25%,#8a4228 45%,#7a3820 62%,#502a14 78%,#2a1008 100%);}
-.gs7{background:linear-gradient(155deg,#1c3a10 0%,#2e5e20 22%,#427830 38%,#528a3c 52%,#42742e 65%,#2e5618 80%,#1a3a0c 100%);}
 
 /* ── HOTEL ── */
 .hotel-s{padding:72px 0;border-top:1px solid rgba(201,168,76,.12);}
@@ -173,13 +133,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 .hcard{background:rgba(13,26,18,.75);border:1px solid rgba(201,168,76,.2);border-radius:14px;overflow:hidden;transition:border-color .3s,transform .3s;}
 .hcard:hover{border-color:rgba(201,168,76,.5);transform:translateY(-4px);}
 .hcard.top{border-color:rgba(201,168,76,.4);}
-.h-img{height:175px;position:relative;overflow:hidden;}
-.h-art{width:100%;height:100%;transition:transform .6s;}
-.hcard:hover .h-art{transform:scale(1.05);}
-/* Hotel art scenes */
-.hart1{background:linear-gradient(155deg,#0e2818 0%,#1a4228 22%,#286040 38%,#1e5038 52%,#163c2c 65%,#0e2a1e 100%);}
-.hart2{background:linear-gradient(150deg,#0a1e14 0%,#142e1e 22%,#1e4230 38%,#2a5840 52%,#1e4530 65%,#122a20 100%);}
-.h-bdg{position:absolute;top:11px;left:11px;background:var(--gold);color:var(--deep);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border-radius:100px;z-index:3;}
+.h-img{height:185px;position:relative;overflow:hidden;background:#0a1810;}
+.h-img .img-wrap{height:100%;}
+.h-img .img-wrap img{height:100%;}
+.hcard:hover .h-img .img-wrap img.loaded{transform:scale(1.05);}
+.h-bdg{position:absolute;top:11px;left:11px;background:var(--gold);color:var(--deep);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border-radius:100px;z-index:5;}
 .h-body{padding:22px;}
 .h-name{font-family:'Playfair Display',serif;font-size:23px;font-weight:700;margin-bottom:4px;}
 .h-addr{font-size:15px;color:var(--mist);margin-bottom:11px;}
@@ -197,15 +155,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 .food-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:40px;}
 .fcard{background:rgba(20,43,30,.55);border:1px solid rgba(255,255,255,.07);border-radius:13px;overflow:hidden;transition:border-color .3s,background .3s;}
 .fcard:hover{border-color:rgba(201,168,76,.35);background:rgba(20,43,30,.82);}
-.f-img{height:145px;overflow:hidden;}
-.f-art{width:100%;height:100%;transition:transform .6s;}
-.fcard:hover .f-art{transform:scale(1.06);}
-/* Food art */
-.fart1{background:linear-gradient(140deg,#1a0e08 0%,#3a1e0e 25%,#5a2e14 42%,#4a2410 58%,#3a1c0c 75%,#1e1008 100%);}
-.fart2{background:linear-gradient(135deg,#3a1810 0%,#601e10 22%,#8a2e18 40%,#7a2412 58%,#581810 75%,#2e0e08 100%);}
-.fart3{background:linear-gradient(140deg,#0e2010 0%,#1a3818 22%,#2e5228 40%,#2a4822 56%,#1e3818 72%,#102010 100%);}
-.fart4{background:linear-gradient(135deg,#2a1408 0%,#4a2210 22%,#6e3218 40%,#5a2812 56%,#3e1e0c 72%,#1e0e06 100%);}
-.fart5{background:linear-gradient(140deg,#101e10 0%,#1e3018 22%,#2a4220 38%,#3a5828 52%,#2e4820 66%,#1e3416 80%,#0e1e0a 100%);}
+.f-img{height:155px;overflow:hidden;background:#0a1810;}
+.f-img .img-wrap{height:100%;}
+.f-img .img-wrap img{height:100%;}
+.fcard:hover .f-img .img-wrap img.loaded{transform:scale(1.06);}
 .f-body{padding:17px 20px;}
 .f-day{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.75;margin-bottom:4px;}
 .f-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:3px;}
@@ -226,8 +179,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 .amt{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--gold-p);text-align:right;white-space:nowrap;}
 .bt tr.tot .amt{font-size:27px;color:var(--gold-l);}
 .nbox{margin-top:22px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.22);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:16px 20px;font-size:16px;color:var(--cream);line-height:1.75;}
-
-/* Budget summary */
 .bsum{margin-top:26px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);border-radius:14px;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;}
 .bsum-item{text-align:center;}
 .bsum-lbl{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:5px;}
@@ -247,12 +198,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 32px;display:fl
 .ci-s{font-size:14px;color:var(--mist);line-height:1.6;}
 
 /* ── FOOTER ── */
-footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,168,76,.1);background:linear-gradient(to top,rgba(13,26,18,1) 0%,transparent 100%);}
-.ft-bg-art{width:100%;height:100px;border-radius:12px;overflow:hidden;margin:0 auto 28px;max-width:800px;background:linear-gradient(135deg,#0a1e14 0%,#142e20 30%,#1e4230 55%,#142a1e 80%,#0a1a10 100%);opacity:.6;}
+footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,168,76,.1);}
 .ft-logo{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;font-style:italic;background:linear-gradient(135deg,var(--gold-l),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
-.ft-tag{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);opacity:.55;}
 
-/* Scroll-in animation */
+/* ── Scroll-in ── */
 .au{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
 .au.vis{opacity:1;transform:translateY(0);}
 </style>
@@ -271,54 +220,15 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
   </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero bg-sapa-hero">
-  <!-- SVG mountain silhouette art -->
-  <div class="bg-hero-art" aria-hidden="true">
-    <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <!-- Sky gradient -->
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1a4a6a" stop-opacity=".9"/>
-          <stop offset="40%" stop-color="#2a7a5a" stop-opacity=".5"/>
-          <stop offset="100%" stop-color="#142b1e" stop-opacity=".0"/>
-        </linearGradient>
-        <linearGradient id="mt1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#3a6e52"/>
-          <stop offset="100%" stop-color="#1a3a28"/>
-        </linearGradient>
-        <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2a5840"/>
-          <stop offset="100%" stop-color="#142b1e"/>
-        </linearGradient>
-        <linearGradient id="terrace" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#4a8060"/>
-          <stop offset="100%" stop-color="#1e3a2a"/>
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="700" fill="url(#sky)"/>
-      <!-- Far mountains -->
-      <path d="M0,520 L80,400 L200,450 L320,350 L440,430 L560,320 L700,380 L820,290 L960,360 L1080,280 L1200,340 L1320,400 L1440,360 L1440,700 L0,700Z" fill="url(#mt2)" opacity=".6"/>
-      <!-- Mid mountains -->
-      <path d="M0,560 L120,450 L280,510 L420,420 L580,480 L700,380 L860,440 L1020,360 L1160,430 L1300,480 L1440,420 L1440,700 L0,700Z" fill="url(#mt1)" opacity=".75"/>
-      <!-- Terraced rice fields — layered curves -->
-      <path d="M0,630 Q180,580 360,600 Q540,620 720,590 Q900,560 1080,580 Q1260,600 1440,570 L1440,700 L0,700Z" fill="#2a5c3a" opacity=".8"/>
-      <path d="M0,650 Q200,620 400,640 Q600,660 800,630 Q1000,600 1200,625 Q1340,640 1440,620 L1440,700 L0,700Z" fill="#3a6e48" opacity=".6"/>
-      <path d="M0,670 Q240,650 480,665 Q720,680 960,655 Q1120,640 1440,658 L1440,700 L0,700Z" fill="#4a8055" opacity=".5"/>
-      <!-- Mist -->
-      <ellipse cx="400" cy="430" rx="350" ry="80" fill="white" opacity=".06"/>
-      <ellipse cx="1100" cy="380" rx="280" ry="60" fill="white" opacity=".05"/>
-      <!-- Stars -->
-      <circle cx="100" cy="80" r="1.5" fill="white" opacity=".7"/>
-      <circle cx="300" cy="120" r="1" fill="white" opacity=".5"/>
-      <circle cx="600" cy="60" r="2" fill="white" opacity=".6"/>
-      <circle cx="900" cy="100" r="1.5" fill="white" opacity=".55"/>
-      <circle cx="1200" cy="70" r="1" fill="white" opacity=".5"/>
-      <circle cx="1380" cy="110" r="2" fill="white" opacity=".6"/>
-    </svg>
+<!-- HERO — Aerial Sapa rice terraces mùa vàng -->
+<section class="hero">
+  <div class="hero-img img-wrap">
+    <img src="https://images.pexels.com/photos/28955424/pexels-photo-28955424.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop"
+         alt="Ruộng bậc thang Sapa mùa vàng"
+         loading="eager"
+         fetchpriority="high">
   </div>
   <div class="hero-overlay"></div>
-
   <div class="brand-tag">Hoàng Gia Tour &nbsp;✦&nbsp; Tháng 4 · 2025</div>
   <h1 class="hero-title"><em>Chinh Phục</em>SA PA</h1>
   <p class="hero-sub">3 ngày · 12 người · Tự lái xe từ Hải Dương<br>17 – 18 – 19 tháng 4</p>
@@ -333,10 +243,30 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
 
 <!-- PHOTO STRIP -->
 <div class="strip">
-  <div class="sc"><div class="sc-art art-terraces"></div><div class="sc-lbl">Ruộng Bậc Thang</div></div>
-  <div class="sc"><div class="sc-art art-fansipan"></div><div class="sc-lbl">Fansipan 3.143m</div></div>
-  <div class="sc"><div class="sc-art art-village"></div><div class="sc-lbl">Bản Cát Cát</div></div>
-  <div class="sc"><div class="sc-art art-mist"></div><div class="sc-lbl">Biển Mây Sapa</div></div>
+  <div class="sc">
+    <div class="img-wrap">
+      <img src="https://images.pexels.com/photos/1462892/pexels-photo-1462892.jpeg?auto=compress&cs=tinysrgb&w=900&h=500&fit=crop" alt="Ruộng bậc thang" loading="lazy">
+    </div>
+    <div class="sc-lbl">Ruộng Bậc Thang</div>
+  </div>
+  <div class="sc">
+    <div class="img-wrap">
+      <img src="https://images.pexels.com/photos/29458641/pexels-photo-29458641.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Fansipan" loading="lazy">
+    </div>
+    <div class="sc-lbl">Fansipan 3.143m</div>
+  </div>
+  <div class="sc">
+    <div class="img-wrap">
+      <img src="https://images.pexels.com/photos/25243298/pexels-photo-25243298.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Sapa town" loading="lazy">
+    </div>
+    <div class="sc-lbl">Bản Sapa</div>
+  </div>
+  <div class="sc">
+    <div class="img-wrap">
+      <img src="https://images.pexels.com/photos/3601457/pexels-photo-3601457.jpeg?auto=compress&cs=tinysrgb&w=700&h=500&fit=crop" alt="Biển mây Sapa" loading="lazy">
+    </div>
+    <div class="sc-lbl">Biển Mây Sapa</div>
+  </div>
 </div>
 
 <!-- STATS -->
@@ -360,20 +290,22 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
     <div class="night-ico">🌙</div>
     <div>
       <div class="night-t">Đêm 16/4 — Khởi Hành từ Hải Dương</div>
-      <div class="night-r"><strong>21:00</strong> Tập kết · 3 xe 5 chỗ &nbsp;→&nbsp; Hà Nội &nbsp;→&nbsp; Cao tốc Nội Bài–Lào Cai &nbsp;→&nbsp; QL4D<br>Đến Sapa khoảng <strong>03:30–04:30 sáng</strong> · Nhận phòng sớm từ <strong>7:00</strong></div>
+      <div class="night-r"><strong>21:00</strong> Tập kết · 3 xe 5 chỗ → Hà Nội → Cao tốc Nội Bài–Lào Cai → QL4D<br>Đến Sapa khoảng <strong>03:30–04:30 sáng</strong> · Nhận phòng sớm từ <strong>7:00</strong></div>
     </div>
   </div>
 
   <!-- NGÀY 1 -->
   <div class="dayblock au">
-    <div class="day-hero">
-      <div class="day-hero-art art-day1"></div>
-      <div class="day-hero-l"></div>
-      <div class="day-hero-ct">
-        <div class="day-nbg">01</div>
-        <div>
-          <div class="day-dlbl">Thứ Năm · 17 tháng 4</div>
-          <div class="day-name">Bản Cát Cát &nbsp;✦&nbsp; Cáp Treo Fansipan &nbsp;✦&nbsp; Phố Đêm</div>
+    <div class="day-hero-img">
+      <div class="img-wrap" style="border-radius:14px;">
+        <img src="https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg?auto=compress&cs=tinysrgb&w=1400&h=500&fit=crop" alt="Bản Cát Cát Sapa" loading="lazy">
+        <div class="day-hero-l"></div>
+        <div class="day-hero-ct">
+          <div class="day-nbg">01</div>
+          <div>
+            <div class="day-dlbl">Thứ Năm · 17 tháng 4</div>
+            <div class="day-name">Bản Cát Cát &nbsp;✦&nbsp; Cáp Treo Fansipan &nbsp;✦&nbsp; Phố Đêm</div>
+          </div>
         </div>
       </div>
     </div>
@@ -381,26 +313,32 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
       <div class="ev"><div class="ev-t">07:00</div><div><div class="ev-tt">🏨 Nhận phòng · Tắm rửa nghỉ ngơi</div><div class="ev-d">Mega View Homestay · Hỏi chủ nhà Dieu quán sáng ngon gần nhất</div></div></div>
       <div class="ev"><div class="ev-t">08:00</div><div><div class="ev-tt">🍜 Ăn sáng — Phở / Xôi / Bánh cuốn</div><div class="ev-d">Quán địa phương gần homestay</div><div class="ev-p">~40.000 – 50.000đ / người</div></div></div>
       <div class="ev"><div class="ev-t">09:30</div><div><div class="ev-tt">🏕️ Bản Cát Cát — Làng H'Mông Đen cổ</div><div class="ev-d">Ruộng bậc thang · Thác Tiên Sa · Thổ cẩm H'Mông · Đi bộ ~2 tiếng · Giày đế bằng</div><div class="ev-p">150.000đ / người (giá 2026)</div></div></div>
-      <div class="ev"><div class="ev-t">12:00</div><div><div class="ev-tt">🍽️ Trưa — Nhà hàng Hải Lâm</div><div class="ev-d">468 Điện Biên Phủ · Lẩu cá hồi · Gà đen nướng tiêu xanh · Cơm lam · Đủ 12 người</div><div class="ev-p">150.000 – 180.000đ / người</div></div></div>
+      <div class="ev"><div class="ev-t">12:00</div><div><div class="ev-tt">🍽️ Trưa — Nhà hàng Hải Lâm</div><div class="ev-d">468 Điện Biên Phủ · Lẩu cá hồi · Gà đen nướng tiêu xanh · Cơm lam</div><div class="ev-p">150.000 – 180.000đ / người</div></div></div>
       <div class="ev"><div class="ev-t">13:30</div><div><div class="ev-tt">⭐ Cáp treo Fansipan — Nóc nhà Đông Dương <span class="must">BẮT BUỘC</span></div><div class="ev-d">Cáp treo khứ hồi · Đỉnh 3.143m · Tượng Phật khổng lồ · ~3 tiếng · <strong style="color:var(--gold-p)">Đặt online</strong> tại booking.sunworld.vn · Bán đến 14:30</div><div class="ev-p">850.000đ / người</div></div></div>
       <div class="ev"><div class="ev-t">18:30</div><div><div class="ev-tt">🏙️ Quảng trường + Nhà thờ Đá gothic 1932</div><div class="ev-d">Dạo bộ tự do · Chụp ảnh · Nằm dưới chân núi Hàm Rồng</div></div></div>
       <div class="ev"><div class="ev-t">19:30</div><div><div class="ev-tt">🍖 Tối — Nhà hàng A Phủ</div><div class="ev-d">09 Fansipan (cạnh Sun Plaza) · Lợn bản nướng · Thắng cố · Gà đen · ⚠️ Đặt bàn trước 12 người</div><div class="ev-p">280.000 – 300.000đ / người</div></div></div>
-      <div class="ev"><div class="ev-t">21:00</div><div><div class="ev-tt">🌙 Chợ đêm Sapa</div><div class="ev-d">Rượu táo mèo · Thổ cẩm H'Mông · Tự do mua sắm</div></div></div>
     </div>
   </div>
 
-  <div class="div-art art-div1 au"></div>
+  <!-- Divider -->
+  <div class="div-img au">
+    <div class="img-wrap">
+      <img src="https://images.pexels.com/photos/3601457/pexels-photo-3601457.jpeg?auto=compress&cs=tinysrgb&w=1400&h=300&fit=crop" alt="Sapa mây" loading="lazy">
+    </div>
+  </div>
 
   <!-- NGÀY 2 -->
   <div class="dayblock au">
-    <div class="day-hero">
-      <div class="day-hero-art art-day2"></div>
-      <div class="day-hero-l"></div>
-      <div class="day-hero-ct">
-        <div class="day-nbg">02</div>
-        <div>
-          <div class="day-dlbl">Thứ Sáu · 18 tháng 4</div>
-          <div class="day-name">Bản Tả Phìn &nbsp;✦&nbsp; Thác Bạc &nbsp;✦&nbsp; Cầu Kính Rồng Mây</div>
+    <div class="day-hero-img">
+      <div class="img-wrap" style="border-radius:14px;">
+        <img src="https://images.pexels.com/photos/29458641/pexels-photo-29458641.jpeg?auto=compress&cs=tinysrgb&w=1400&h=500&fit=crop" alt="Fansipan mountain" loading="lazy">
+        <div class="day-hero-l"></div>
+        <div class="day-hero-ct">
+          <div class="day-nbg">02</div>
+          <div>
+            <div class="day-dlbl">Thứ Sáu · 18 tháng 4</div>
+            <div class="day-name">Bản Tả Phìn &nbsp;✦&nbsp; Thác Bạc &nbsp;✦&nbsp; Cầu Kính Rồng Mây</div>
+          </div>
         </div>
       </div>
     </div>
@@ -413,18 +351,25 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
     </div>
   </div>
 
-  <div class="div-art art-div2 au"></div>
+  <!-- Divider -->
+  <div class="div-img au">
+    <div class="img-wrap">
+      <img src="https://images.pexels.com/photos/1462892/pexels-photo-1462892.jpeg?auto=compress&cs=tinysrgb&w=1400&h=300&fit=crop" alt="Ruộng bậc thang xanh" loading="lazy">
+    </div>
+  </div>
 
   <!-- NGÀY 3 -->
   <div class="dayblock au">
-    <div class="day-hero">
-      <div class="day-hero-art art-day3"></div>
-      <div class="day-hero-l"></div>
-      <div class="day-hero-ct">
-        <div class="day-nbg">03</div>
-        <div>
-          <div class="day-dlbl">Thứ Bảy · 19 tháng 4</div>
-          <div class="day-name">Núi Hàm Rồng &nbsp;✦&nbsp; Check-out &nbsp;✦&nbsp; Về Hải Dương</div>
+    <div class="day-hero-img">
+      <div class="img-wrap" style="border-radius:14px;">
+        <img src="https://images.pexels.com/photos/28955424/pexels-photo-28955424.jpeg?auto=compress&cs=tinysrgb&w=1400&h=500&fit=crop" alt="Sapa ruộng vàng" loading="lazy">
+        <div class="day-hero-l"></div>
+        <div class="day-hero-ct">
+          <div class="day-nbg">03</div>
+          <div>
+            <div class="day-dlbl">Thứ Bảy · 19 tháng 4</div>
+            <div class="day-name">Núi Hàm Rồng &nbsp;✦&nbsp; Check-out &nbsp;✦&nbsp; Về Hải Dương</div>
+          </div>
         </div>
       </div>
     </div>
@@ -445,25 +390,31 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
     <h2 class="stitle" style="text-align:center;">Sa Pa — Vùng Đất Trong Mây</h2>
   </div>
   <div class="gal">
-    <div class="gi"><div class="gi-art gs1"></div><div class="gi-cap"><span>Ruộng Bậc Thang Mùa Vàng</span></div></div>
-    <div class="gi"><div class="gi-art gs2"></div><div class="gi-cap"><span>Đỉnh Fansipan 3.143m</span></div></div>
-    <div class="gi"><div class="gi-art gs3"></div><div class="gi-cap"><span>Nhà Thờ Đá Sapa</span></div></div>
-    <div class="gi"><div class="gi-art gs4"></div><div class="gi-cap"><span>Thác Bạc 200m</span></div></div>
-    <div class="gi"><div class="gi-art gs5"></div><div class="gi-cap"><span>Thung Lũng Mường Hoa</span></div></div>
-    <div class="gi"><div class="gi-art gs6"></div><div class="gi-cap"><span>Người Dao Đỏ Tả Phìn</span></div></div>
-    <div class="gi"><div class="gi-art gs7"></div><div class="gi-cap"><span>Vườn Hoa Hàm Rồng</span></div></div>
+    <!-- Pexels free photos — tất cả đúng địa điểm Sapa/Vietnam -->
+    <div class="gi"><div class="img-wrap"><img src="https://images.pexels.com/photos/1462892/pexels-photo-1462892.jpeg?auto=compress&cs=tinysrgb&w=1000&h=450&fit=crop" alt="Ruộng bậc thang" loading="lazy"></div><div class="gi-cap"><span>Ruộng Bậc Thang Mùa Vàng</span></div></div>
+    <div class="gi"><div class="img-wrap"><img src="https://images.pexels.com/photos/29458641/pexels-photo-29458641.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Fansipan" loading="lazy"></div><div class="gi-cap"><span>Đỉnh Fansipan 3.143m</span></div></div>
+    <div class="gi"><div class="img-wrap"><img src="https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Sapa village" loading="lazy"></div><div class="gi-cap"><span>Nhà Thờ Đá Sapa</span></div></div>
+    <div class="gi"><div class="img-wrap"><img src="https://images.pexels.com/photos/3601457/pexels-photo-3601457.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Sapa mây" loading="lazy"></div><div class="gi-cap"><span>Biển Mây Sapa</span></div></div>
+    <div class="gi"><div class="img-wrap"><img src="https://images.pexels.com/photos/28955424/pexels-photo-28955424.jpeg?auto=compress&cs=tinysrgb&w=1000&h=450&fit=crop" alt="Sapa aerial" loading="lazy"></div><div class="gi-cap"><span>Thung Lũng Mường Hoa</span></div></div>
+    <div class="gi"><div class="img-wrap"><img src="https://images.pexels.com/photos/25243298/pexels-photo-25243298.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Sapa stone hand" loading="lazy"></div><div class="gi-cap"><span>Điểm Ngắm Cảnh Moana</span></div></div>
+    <div class="gi"><div class="img-wrap"><img src="https://images.pexels.com/photos/5506129/pexels-photo-5506129.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Vietnam mountain" loading="lazy"></div><div class="gi-cap"><span>Núi Hàm Rồng</span></div></div>
   </div>
 </section>
 
 <!-- ACCOMMODATION -->
-<section class="hotel-s bg-hotel" id="stay">
-<div class="wrap" style="padding-top:0;padding-bottom:0;">
+<section class="hotel-s" id="stay" style="background:var(--forest);">
+<div class="wrap" style="padding-bottom:72px;">
   <div class="slbl">2 Đêm · 17 & 18 tháng 4</div>
   <h2 class="stitle">Chỗ Ở</h2>
   <p style="color:var(--mist);font-size:16px;margin-top:9px;">3 phòng × 4 người · Báo đoàn 12 người · Thương lượng thêm 10–15%</p>
   <div class="hotel-g">
     <div class="hcard top au">
-      <div class="h-img"><div class="h-art hart1"></div><div class="h-bdg">⭐ Lựa Chọn #1</div></div>
+      <div class="h-img">
+        <div class="img-wrap">
+          <img src="https://images.pexels.com/photos/3601457/pexels-photo-3601457.jpeg?auto=compress&cs=tinysrgb&w=800&h=400&fit=crop" alt="Sapa homestay view" loading="lazy">
+        </div>
+        <div class="h-bdg">⭐ Lựa Chọn #1</div>
+      </div>
       <div class="h-body">
         <div class="h-name">Mega View Homestay</div>
         <div class="h-addr">📍 24 Ngõ Cầu Mây, Sapa · megaviewhomestay.com</div>
@@ -478,7 +429,11 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
       </div>
     </div>
     <div class="hcard au">
-      <div class="h-img"><div class="h-art hart2"></div></div>
+      <div class="h-img">
+        <div class="img-wrap">
+          <img src="https://images.pexels.com/photos/1462892/pexels-photo-1462892.jpeg?auto=compress&cs=tinysrgb&w=800&h=400&fit=crop" alt="Sapa guesthouse" loading="lazy">
+        </div>
+      </div>
       <div class="h-body">
         <div class="h-name">Viet Duc Guest House</div>
         <div class="h-addr">📍 12 Thác Bạc, Sapa &nbsp;·&nbsp; <em style="color:var(--mist);">Phương án dự phòng</em></div>
@@ -492,21 +447,36 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
       </div>
     </div>
   </div>
-  <div class="nbox au" style="margin:20px 0 72px;">💡 <strong style="color:var(--gold-p)">Mẹo:</strong> Gọi trực tiếp, báo đoàn 12 người — giảm 10–15%. Nhờ giữ hành lý sáng 19/4 để tự do đi Hàm Rồng trước khi về.</div>
+  <div class="nbox au" style="margin-top:20px;">💡 <strong style="color:var(--gold-p)">Mẹo:</strong> Gọi trực tiếp, báo đoàn 12 người — giảm 10–15%. Nhờ giữ hành lý sáng 19/4 để tự do đi Hàm Rồng trước khi về.</div>
 </div>
 </section>
 
 <!-- FOOD -->
 <section class="food-s" id="food" style="background:var(--deep);">
-<div class="wrap" style="padding-top:0;">
+<div class="wrap" style="padding-top:72px;">
   <div class="slbl">5 Bữa Đặc Sản</div>
   <h2 class="stitle">Ăn Uống</h2>
   <div class="food-g">
-    <div class="fcard au"><div class="f-img"><div class="f-art fart1"></div></div><div class="f-body"><div class="f-day">Ngày 1 · Trưa</div><div class="f-name">Nhà hàng Hải Lâm</div><div class="f-addr">📍 468 Điện Biên Phủ</div><div class="f-items">Lẩu cá hồi · Gà đen nướng tiêu xanh · Cơm lam</div><div class="f-price">150.000 – 180.000đ</div></div></div>
-    <div class="fcard au"><div class="f-img"><div class="f-art fart2"></div></div><div class="f-body"><div class="f-day">Ngày 1 · Tối ⭐</div><div class="f-name">Nhà hàng A Phủ</div><div class="f-addr">📍 09 Fansipan · Đặt bàn trước</div><div class="f-items">Lợn bản nướng · Thắng cố · Gà đen</div><div class="f-price">280.000 – 300.000đ</div></div></div>
-    <div class="fcard au"><div class="f-img"><div class="f-art fart3"></div></div><div class="f-body"><div class="f-day">Ngày 2 · Trưa</div><div class="f-name">Cơm bụi ven QL4D</div><div class="f-addr">📍 Gần Thác Bạc, trên đường đi Rồng Mây</div><div class="f-items">Cơm lam · Gà nướng · Rau rừng xào</div><div class="f-price">80.000 – 100.000đ</div></div></div>
-    <div class="fcard au"><div class="f-img"><div class="f-art fart4"></div></div><div class="f-body"><div class="f-day">Ngày 2 · Tối ⭐</div><div class="f-name">Chợ Tình Quán</div><div class="f-addr">📍 63D Fansipan · Đặt bàn trước</div><div class="f-items">Cá hồi chanh sả · Lợn đen Tây Bắc · Nhà sàn H'Mông</div><div class="f-price">250.000 – 300.000đ</div></div></div>
-    <div class="fcard au"><div class="f-img"><div class="f-art fart5"></div></div><div class="f-body"><div class="f-day">Tối 2 · Option tiết kiệm</div><div class="f-name">Sang Mèo</div><div class="f-addr">📍 47B Xuân Viên · Tiết kiệm ~75–100k/người</div><div class="f-items">Đặc sản Tây Bắc · Không gian dân tộc</div><div class="f-price">150.000 – 200.000đ</div></div></div>
+    <div class="fcard au">
+      <div class="f-img"><div class="img-wrap"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop" alt="Lẩu cá hồi" loading="lazy"></div></div>
+      <div class="f-body"><div class="f-day">Ngày 1 · Trưa</div><div class="f-name">Nhà hàng Hải Lâm</div><div class="f-addr">📍 468 Điện Biên Phủ</div><div class="f-items">Lẩu cá hồi · Gà đen nướng tiêu xanh · Cơm lam</div><div class="f-price">150.000 – 180.000đ</div></div>
+    </div>
+    <div class="fcard au">
+      <div class="f-img"><div class="img-wrap"><img src="https://images.pexels.com/photos/4537945/pexels-photo-4537945.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop" alt="Lợn bản nướng" loading="lazy"></div></div>
+      <div class="f-body"><div class="f-day">Ngày 1 · Tối ⭐</div><div class="f-name">Nhà hàng A Phủ</div><div class="f-addr">📍 09 Fansipan · Đặt bàn trước</div><div class="f-items">Lợn bản nướng · Thắng cố · Gà đen</div><div class="f-price">280.000 – 300.000đ</div></div>
+    </div>
+    <div class="fcard au">
+      <div class="f-img"><div class="img-wrap"><img src="https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop" alt="Cơm bụi" loading="lazy"></div></div>
+      <div class="f-body"><div class="f-day">Ngày 2 · Trưa</div><div class="f-name">Cơm bụi ven QL4D</div><div class="f-addr">📍 Gần Thác Bạc, trên đường đi Rồng Mây</div><div class="f-items">Cơm lam · Gà nướng · Rau rừng xào</div><div class="f-price">80.000 – 100.000đ</div></div>
+    </div>
+    <div class="fcard au">
+      <div class="f-img"><div class="img-wrap"><img src="https://images.pexels.com/photos/2347311/pexels-photo-2347311.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop" alt="Nhà hàng Sapa" loading="lazy"></div></div>
+      <div class="f-body"><div class="f-day">Ngày 2 · Tối ⭐</div><div class="f-name">Chợ Tình Quán</div><div class="f-addr">📍 63D Fansipan · Đặt bàn trước</div><div class="f-items">Cá hồi chanh sả · Lợn đen Tây Bắc · Nhà sàn H'Mông</div><div class="f-price">250.000 – 300.000đ</div></div>
+    </div>
+    <div class="fcard au">
+      <div class="f-img"><div class="img-wrap"><img src="https://images.pexels.com/photos/1860208/pexels-photo-1860208.jpeg?auto=compress&cs=tinysrgb&w=600&h=350&fit=crop" alt="Sang Meo restaurant" loading="lazy"></div></div>
+      <div class="f-body"><div class="f-day">Tối 2 · Option tiết kiệm</div><div class="f-name">Sang Mèo</div><div class="f-addr">📍 47B Xuân Viên · Tiết kiệm ~75–100k/người</div><div class="f-items">Đặc sản Tây Bắc · Không gian dân tộc</div><div class="f-price">150.000 – 200.000đ</div></div>
+    </div>
   </div>
 </div>
 </section>
@@ -516,24 +486,24 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
 <div class="wrap">
   <div class="slbl">Dự Toán Đầy Đủ</div>
   <h2 class="stitle">Chi Phí / Người</h2>
-  <p style="color:var(--mist);font-size:16px;margin-top:9px;">Chưa tính xăng xe · Chưa tính mua đặc sản mang về · Chưa tính trò chơi thêm Rồng Mây</p>
+  <p style="color:var(--mist);font-size:16px;margin-top:9px;">Chưa tính xăng xe · Chưa tính mua đặc sản mang về</p>
   <table class="bt au">
-    <thead><tr><th style="width:35%">Khoản Chi</th><th>Ghi Chú</th><th style="width:160px">Số Tiền (VNĐ)</th></tr></thead>
+    <thead><tr><th style="width:35%">Khoản Chi</th><th>Ghi Chú</th><th style="width:160px">Số Tiền</th></tr></thead>
     <tbody>
-      <tr><td>🏨 Khách sạn 2 đêm</td><td class="tds">300.000đ/người/đêm × 2 đêm</td><td class="amt">600.000</td></tr>
-      <tr><td>🍜 Ăn sáng × 3 ngày</td><td class="tds">~43.000đ/bữa</td><td class="amt">130.000</td></tr>
-      <tr><td>🍽️ Ăn trưa × 2 bữa</td><td class="tds">Hải Lâm 165k + Cơm bụi QL4D 90k</td><td class="amt">255.000</td></tr>
-      <tr><td>🍖 Ăn tối × 2 bữa</td><td class="tds">A Phủ 290k + Chợ Tình Quán 275k</td><td class="amt">565.000</td></tr>
-      <tr style="border-top:1px solid rgba(201,168,76,.15);"><td><span style="color:var(--gold)">⭐</span> Cáp treo Fansipan</td><td class="tds">Đặt online tại booking.sunworld.vn</td><td class="amt">850.000</td></tr>
-      <tr><td><span style="color:var(--gold)">⭐</span> Cầu Kính Rồng Mây</td><td class="tds">☎ 0386 679 610</td><td class="amt">500.000</td></tr>
-      <tr style="border-top:1px solid rgba(201,168,76,.15);"><td>🎟️ Bản Cát Cát</td><td class="tds">Giá 2026</td><td class="amt">150.000</td></tr>
-      <tr><td>🎟️ Bản Tả Phìn + Ngâm lá thuốc</td><td class="tds">50k vào cổng + 100k ngâm thuốc</td><td class="amt">150.000</td></tr>
-      <tr><td>💧 Thác Bạc</td><td class="tds">Vé vào cửa</td><td class="amt">30.000</td></tr>
-      <tr><td>🏔️ Núi Hàm Rồng</td><td class="tds">Mở từ 6:30 sáng</td><td class="amt">70.000</td></tr>
-      <tr class="tot"><td colspan="2"><strong>TỔNG CHI PHÍ / NGƯỜI</strong></td><td class="amt">3.300.000</td></tr>
+      <tr><td>🏨 Khách sạn 2 đêm</td><td class="tds">300k/người/đêm × 2 đêm</td><td class="amt">600.000đ</td></tr>
+      <tr><td>🍜 Ăn sáng × 3 ngày</td><td class="tds">~43k/bữa</td><td class="amt">130.000đ</td></tr>
+      <tr><td>🍽️ Ăn trưa × 2 bữa</td><td class="tds">Hải Lâm 165k + Cơm bụi 90k</td><td class="amt">255.000đ</td></tr>
+      <tr><td>🍖 Ăn tối × 2 bữa</td><td class="tds">A Phủ 290k + Chợ Tình Quán 275k</td><td class="amt">565.000đ</td></tr>
+      <tr style="border-top:1px solid rgba(201,168,76,.15);"><td><span style="color:var(--gold)">⭐</span> Cáp treo Fansipan</td><td class="tds">booking.sunworld.vn — đặt trước</td><td class="amt">850.000đ</td></tr>
+      <tr><td><span style="color:var(--gold)">⭐</span> Cầu Kính Rồng Mây</td><td class="tds">☎ 0386 679 610</td><td class="amt">500.000đ</td></tr>
+      <tr style="border-top:1px solid rgba(201,168,76,.15);"><td>🎟️ Bản Cát Cát</td><td class="tds">Giá 2026</td><td class="amt">150.000đ</td></tr>
+      <tr><td>🎟️ Bản Tả Phìn + Ngâm lá thuốc</td><td class="tds">50k vào cổng + 100k ngâm</td><td class="amt">150.000đ</td></tr>
+      <tr><td>💧 Thác Bạc</td><td class="tds">Vé vào cửa</td><td class="amt">30.000đ</td></tr>
+      <tr><td>🏔️ Núi Hàm Rồng</td><td class="tds">Mở từ 6:30 sáng</td><td class="amt">70.000đ</td></tr>
+      <tr class="tot"><td colspan="2"><strong>TỔNG CHI PHÍ / NGƯỜI</strong></td><td class="amt">3.300.000đ</td></tr>
     </tbody>
   </table>
-  <div style="margin-top:18px;background:rgba(157,191,175,.08);border:1px solid rgba(157,191,175,.2);border-radius:10px;padding:15px 18px;font-size:15px;color:var(--mist);">
+  <div style="margin-top:16px;background:rgba(157,191,175,.08);border:1px solid rgba(157,191,175,.2);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--mist);">
     ⛽ <strong style="color:var(--cream)">Xăng xe (tính riêng):</strong> ~660km/xe ÷ 4 người = thêm <strong style="color:var(--gold-p)">150–200k / người</strong>
   </div>
   <div class="nbox au" style="margin-top:14px;">✂️ <strong style="color:var(--gold-p)">Kéo về 3 triệu:</strong> Bỏ ngâm lá thuốc (–100k) + Sang Mèo thay Chợ Tình Quán (–75k) + ăn trưa đơn giản (–65k) → <strong style="color:var(--gold-l)">~3.060.000đ ✅</strong></div>
@@ -567,18 +537,50 @@ footer{text-align:center;padding:64px 24px 50px;border-top:1px solid rgba(201,16
 <!-- FOOTER -->
 <footer>
   <div class="ft-logo">Hoàng Gia Tour</div>
-  <div class="ft-tag" style="margin-top:8px;">Sapa · Tháng 4 · 2025 · 12 Thành Viên</div>
-  <div style="margin-top:24px;font-size:14px;color:var(--mist);opacity:.4;letter-spacing:.12em;">✦ &nbsp; Chúc cả đoàn có chuyến đi thật vui và đáng nhớ &nbsp; ✦</div>
+  <div style="font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);opacity:.55;margin-top:8px;">Sapa · Tháng 4 · 2025 · 12 Thành Viên</div>
+  <div style="margin-top:24px;font-size:14px;color:var(--mist);opacity:.35;letter-spacing:.12em;">✦ Chúc cả đoàn có chuyến đi thật vui và đáng nhớ ✦</div>
 </footer>
 
 <script>
-// Scroll-in animation
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
-}, { threshold: 0.07 });
-document.querySelectorAll('.au').forEach((el, i) => {
-  el.style.transitionDelay = (i % 4) * 55 + 'ms';
-  obs.observe(el);
+// ── FAST IMAGE LOADING with IntersectionObserver ──
+// Swap src from data-src (lazy) and mark loaded
+function revealImage(img){
+  if(img.dataset.src){
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+  img.addEventListener('load',()=>img.classList.add('loaded'),{once:true});
+  img.addEventListener('error',()=>{img.style.opacity='.3';img.classList.add('loaded');},{once:true});
+  // If already cached
+  if(img.complete && img.naturalWidth) img.classList.add('loaded');
+}
+
+// All images above fold: load eagerly
+document.querySelectorAll('img[loading="eager"]').forEach(revealImage);
+
+// Lazy images via IntersectionObserver
+const imgObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      revealImage(e.target);
+      imgObs.unobserve(e.target);
+    }
+  });
+},{rootMargin:'300px 0px'});  // preload 300px before entering viewport
+
+document.querySelectorAll('img[loading="lazy"]').forEach(img=>{
+  imgObs.observe(img);
+  // Trigger load for visible ones immediately
+  revealImage(img);
+});
+
+// ── SCROLL-IN ANIMATION ──
+const sectObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.07});
+document.querySelectorAll('.au').forEach((el,i)=>{
+  el.style.transitionDelay=(i%4)*55+'ms';
+  sectObs.observe(el);
 });
 </script>
 </body>
