@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tập Trung — Classified Focus System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..100,0..1&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Paper theme */
+    --paper: #f5efe4;
+    --paper-deep: #ebe3d3;
+    --ink: #1f1a14;
+    --ink-soft: #5a4f3f;
+    --ink-faint: #9a8e7a;
+    --rule: #d8cdb7;
+    --accent: #b8431c;
+    --accent-soft: #d4815e;
+    --green: #5a7a3e;
+    --warn: #b8881c;
+
+    /* FBI terminal theme */
+    --fbi-bg: #050807;
+    --fbi-bg-deep: #000;
+    --fbi-phos: #41ff7a;
+    --fbi-phos-dim: #1f8a3f;
+    --fbi-phos-faint: #0d4020;
+    --fbi-amber: #ffb000;
+    --fbi-red: #ff3a3a;
+    --fbi-grid: #0d1a14;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ========================================
+   *  FBI LOGIN SCREEN
+   * ======================================== */
+  #loginScreen.active, #setupScreen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--fbi-bg);
+    color: var(--fbi-phos);
+    font-family: 'Share Tech Mono', 'JetBrains Mono', monospace;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  /* CRT background effects */
+  #loginScreen::before, #setupScreen::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.15) 0px,
+        rgba(0,0,0,0.15) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  #loginScreen::after, #setupScreen::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.6) 100%);
+  }
+
+  .fbi-scanline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(65,255,122,0.15), transparent);
+    z-index: 3;
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { top: -10px; }
+    100% { top: 100vh; }
+  }
+
+  .fbi-container {
+    position: relative;
+    z-index: 10;
+    max-width: 540px;
+    width: 100%;
+    padding: 36px 40px;
+    border: 1px solid var(--fbi-phos-dim);
+    background: rgba(5,10,7,0.85);
+    box-shadow:
+      0 0 0 1px var(--fbi-phos-faint),
+      0 0 60px rgba(65,255,122,0.08),
+      inset 0 0 40px rgba(65,255,122,0.03);
+  }
+
+  /* Corner brackets */
+  .fbi-container::before,
+  .fbi-container::after,
+  .fbi-bracket-bl,
+  .fbi-bracket-br {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--fbi-phos);
+    border-style: solid;
+  }
+  .fbi-container::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .fbi-container::after { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .fbi-bracket-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .fbi-bracket-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  .fbi-header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--fbi-phos-dim);
+  }
+
+  .fbi-seal {
+    font-size: 11px;
+    line-height: 1.1;
+    color: var(--fbi-phos-dim);
+    white-space: pre;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .fbi-title {
+    font-size: 22px;
+    letter-spacing: 0.25em;
+    color: var(--fbi-phos);
+    text-shadow: 0 0 10px rgba(65,255,122,0.5);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .fbi-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--fbi-amber);
+    margin-bottom: 8px;
+  }
+
+  .fbi-classification {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--fbi-red);
+    color: var(--fbi-red);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    animation: blink-slow 2s infinite;
+  }
+
+  @keyframes blink-slow {
+    0%, 70%, 100% { opacity: 1; }
+    71%, 99% { opacity: 0.3; }
+  }
+
+  .fbi-warning {
+    font-size: 10px;
+    color: var(--fbi-phos-dim);
+    line-height: 1.5;
+    margin: 14px 0;
+    padding: 10px 12px;
+    border-left: 2px solid var(--fbi-amber);
+    background: rgba(255,176,0,0.04);
+  }
+
+  .fbi-warning strong { color: var(--fbi-amber); }
+
+  .fbi-console {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--fbi-phos-dim);
+    margin-bottom: 24px;
+    min-height: 60px;
+  }
+
+  .fbi-console .line { display: block; }
+  .fbi-console .ok { color: var(--fbi-phos); }
+  .fbi-console .warn { color: var(--fbi-amber); }
+  .fbi-console .err { color: var(--fbi-red); }
+  .fbi-console .prompt::before { content: '> '; color: var(--fbi-phos); }
+
+  .fbi-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .fbi-tab {
+    flex: 1;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--fbi-phos-dim);
+    color: var(--fbi-phos-dim);
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .fbi-tab:hover { color: var(--fbi-phos); border-color: var(--fbi-phos); }
+  .fbi-tab.active {
+    background: rgba(65,255,122,0.1);
+    color: var(--fbi-phos);
+    border-color: var(--fbi-phos);
+    box-shadow: inset 0 0 20px rgba(65,255,122,0.1);
+  }
+
+  .fbi-field { margin-bottom: 18px; position: relative; }
+
+  .fbi-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--fbi-phos-dim);
+    margin-bottom: 6px;
+  }
+
+  .fbi-label::before {
+    content: '▶';
+    color: var(--fbi-phos);
+    font-size: 8px;
+  }
+
+  .fbi-input {
+    width: 100%;
+    background: var(--fbi-bg-deep);
+    border: 1px solid var(--fbi-phos-faint);
+    border-left: 3px solid var(--fbi-phos-dim);
+    padding: 11px 14px;
+    color: var(--fbi-phos);
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    outline: none;
+    transition: all 0.2s;
+    text-shadow: 0 0 4px rgba(65,255,122,0.4);
+  }
+
+  .fbi-input:focus {
+    border-color: var(--fbi-phos);
+    box-shadow: 0 0 20px rgba(65,255,122,0.15), inset 0 0 10px rgba(65,255,122,0.05);
+  }
+
+  .fbi-input::placeholder {
+    color: var(--fbi-phos-faint);
+    text-shadow: none;
+  }
+
+  .fbi-btn {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid var(--fbi-phos);
+    color: var(--fbi-phos);
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fbi-btn:hover {
+    background: rgba(65,255,122,0.1);
+    box-shadow: 0 0 30px rgba(65,255,122,0.2), inset 0 0 20px rgba(65,255,122,0.05);
+    text-shadow: 0 0 6px rgba(65,255,122,0.8);
+  }
+
+  .fbi-btn:active { transform: scale(0.98); }
+
+  .fbi-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .fbi-btn.danger { border-color: var(--fbi-red); color: var(--fbi-red); }
+  .fbi-btn.danger:hover { background: rgba(255,58,58,0.1); box-shadow: 0 0 30px rgba(255,58,58,0.2); }
+
+  .fbi-link {
+    background: none;
+    border: none;
+    color: var(--fbi-phos-dim);
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+  .fbi-link:hover { color: var(--fbi-phos); }
+
+  .fbi-foot {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--fbi-phos-faint);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--fbi-phos-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .fbi-cursor::after {
+    content: '_';
+    color: var(--fbi-phos);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Loading dots */
+  .fbi-loading::after {
+    content: '...';
+    animation: dots 1.2s steps(4) infinite;
+    display: inline-block;
+    width: 1em;
+    text-align: left;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  @keyframes dots {
+    0%, 25% { content: ''; }
+    26%, 50% { content: '.'; }
+    51%, 75% { content: '..'; }
+    76%, 100% { content: '...'; }
+  }
+
+  /* ========================================
+   *  APP SCREEN — paper theme
+   * ======================================== */
+  #appScreen {
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139,111,68,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(184,67,28,0.03) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 64px 32px 120px;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .topbar-left {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+  }
+
+  .view-tab {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    padding: 8px 16px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 100px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .view-tab:hover { color: var(--ink); }
+  .view-tab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .sync-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 100px;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); }
+  .sync-dot.ok { background: var(--green); }
+  .sync-dot.sync { background: var(--warn); animation: pulse 1.2s infinite; }
+  .sync-dot.err { background: var(--accent); }
+  .sync-dot.off { background: var(--ink-faint); }
+
+  .icon-btn {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .icon-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  header.app-header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .title-block h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  .title-block .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 12px;
+  }
+
+  .stats { display: flex; gap: 24px; text-align: right; }
+  .stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .stat .lbl {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  section { margin-bottom: 56px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .sec-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .sec-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sec-hint {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-left: auto;
+    font-style: italic;
+  }
+
+  /* PRIORITIES */
+  .priority {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .priority:last-child { border-bottom: none; }
+
+  .pri-check {
+    width: 22px; height: 22px;
+    border: 1.5px solid var(--ink-soft);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .pri-check:hover { border-color: var(--accent); }
+  .pri-check.done { background: var(--green); border-color: var(--green); }
+  .pri-check.done::after { content: '✓'; color: var(--paper); font-size: 13px; font-weight: 600; }
+
+  .pri-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-faint);
+    width: 20px;
+  }
+
+  .pri-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 17px;
+    color: var(--ink);
+    padding: 4px 0;
+    outline: none;
+  }
+  .pri-input::placeholder { color: var(--ink-faint); font-style: italic; }
+  .priority.done .pri-input { text-decoration: line-through; color: var(--ink-faint); }
+
+  /* TIMER */
+  .timer-block {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 48px 32px;
+    text-align: center;
+  }
+  .timer-mode {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .timer-display {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 124px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-display.running { color: var(--accent); }
+  .timer-display.break { color: var(--green); }
+
+  .timer-controls {
+    margin-top: 28px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    background: transparent;
+    border: 1px solid var(--ink-soft);
+    color: var(--ink);
+    padding: 10px 22px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost { border-color: transparent; color: var(--ink-faint); padding: 10px 12px; }
+  .btn-ghost:hover { background: transparent; color: var(--ink); }
+
+  .timer-config {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-faint);
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+  }
+  .timer-config input {
+    width: 40px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+    color: var(--ink);
+    outline: none;
+  }
+  .timer-config input:focus { border-color: var(--accent); }
+
+  /* BRAIN DUMP */
+  .dump-input {
+    width: 100%;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 14px 16px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+  }
+  .dump-input:focus { border-color: var(--accent); }
+  .dump-input::placeholder { color: var(--ink-faint); font-style: italic; }
+
+  .dump-list { margin-top: 16px; list-style: none; }
+  .dump-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .dump-item:last-child { border-bottom: none; }
+  .dump-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .dump-text { flex: 1; }
+  .dump-del {
+    background: none;
+    border: none;
+    color: var(--ink-faint);
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0;
+  }
+  .dump-item:hover .dump-del { opacity: 1; }
+  .dump-del:hover { color: var(--accent); }
+
+  .empty {
+    color: var(--ink-faint);
+    font-style: italic;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+
+  /* LOG */
+  .log-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .log-item:last-child { border-bottom: none; }
+  .log-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    width: 100px;
+    flex-shrink: 0;
+    padding-top: 3px;
+    letter-spacing: 0.05em;
+  }
+  .log-body { flex: 1; }
+  .log-title { font-size: 15px; color: var(--ink); margin-bottom: 2px; }
+  .log-meta { font-size: 12px; color: var(--ink-faint); }
+
+  /* HISTORY */
+  .hist-day {
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+    cursor: pointer;
+  }
+  .hist-day:hover { background: rgba(139,111,68,0.04); }
+  .hist-day:last-child { border-bottom: none; }
+  .hist-row { display: flex; align-items: center; gap: 16px; }
+  .hist-date {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+    width: 130px;
+    flex-shrink: 0;
+  }
+  .hist-date .dow {
+    font-family: 'JetBrains Mono', monospace;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-top: 2px;
+  }
+  .hist-bars { flex: 1; display: flex; gap: 3px; align-items: flex-end; height: 28px; }
+  .hist-bar {
+    flex: 1;
+    background: var(--accent-soft);
+    border-radius: 1px;
+    min-height: 3px;
+    opacity: 0.4;
+  }
+  .hist-bar.full { opacity: 1; background: var(--accent); }
+  .hist-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: right;
+    width: 90px;
+    flex-shrink: 0;
+  }
+  .hist-meta .big {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--ink);
+    display: block;
+  }
+  .hist-detail {
+    margin-top: 12px;
+    padding: 16px 20px;
+    background: var(--paper-deep);
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: none;
+  }
+  .hist-day.open .hist-detail { display: block; }
+  .hist-detail h4 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    margin-top: 10px;
+  }
+  .hist-detail h4:first-child { margin-top: 0; }
+  .hist-detail ul { list-style: none; padding-left: 0; }
+  .hist-detail li { padding: 3px 0; }
+  .hist-detail li.done { color: var(--ink-faint); text-decoration: line-through; }
+
+  /* DASHBOARD */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .dash-card {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+  }
+  .dash-card-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+  .dash-card-value {
+    font-family: 'Fraunces', serif;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dash-card-value .unit {
+    font-size: 16px;
+    color: var(--ink-faint);
+    font-style: italic;
+    margin-left: 4px;
+  }
+  .dash-card-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .dash-card.accent .dash-card-value { color: var(--accent); }
+  .dash-card.green .dash-card-value { color: var(--green); }
+
+  .chart-block {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .chart-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .chart-sub {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+
+  .heatmap-wrap { overflow-x: auto; padding-bottom: 8px; }
+  .heatmap-grid {
+    display: grid;
+    grid-template-rows: repeat(7, 14px);
+    grid-auto-flow: column;
+    grid-auto-columns: 14px;
+    gap: 3px;
+  }
+  .heat-cell {
+    width: 14px;
+    height: 14px;
+    background: var(--paper);
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    transition: transform 0.1s;
+  }
+  .heat-cell:hover { transform: scale(1.3); cursor: pointer; }
+  .heat-cell.l1 { background: rgba(184,67,28,0.18); border-color: rgba(184,67,28,0.25); }
+  .heat-cell.l2 { background: rgba(184,67,28,0.4); border-color: transparent; }
+  .heat-cell.l3 { background: rgba(184,67,28,0.65); border-color: transparent; }
+  .heat-cell.l4 { background: var(--accent); border-color: transparent; }
+
+  .heatmap-legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 14px;
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+  .heatmap-legend .cells { display: flex; gap: 3px; }
+  .heatmap-legend .cells .heat-cell { width: 10px; height: 10px; }
+
+  .bars-block { display: flex; align-items: flex-end; gap: 4px; height: 160px; padding-top: 20px; position: relative; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .bar-fill {
+    width: 100%;
+    background: var(--accent);
+    border-radius: 2px 2px 0 0;
+    position: relative;
+    min-height: 2px;
+    transition: opacity 0.2s;
+  }
+  .bar-fill:hover { opacity: 0.7; }
+  .bar-fill.empty { background: var(--rule); }
+  .bar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+  .bar-val {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    color: var(--ink);
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .bar-col:hover .bar-val { opacity: 1; }
+
+  .weekday-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 40px;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .weekday-name { font-size: 13px; color: var(--ink-soft); }
+  .weekday-track {
+    height: 8px;
+    background: var(--paper);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .weekday-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+  }
+  .weekday-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  /* MODAL */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(31,26,20,0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 36px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal h2 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .modal p { font-size: 14px; color: var(--ink-soft); margin-bottom: 24px; }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+  .help-block {
+    background: var(--paper-deep);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    border-radius: 0 3px 3px 0;
+  }
+  details summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+    user-select: none;
+  }
+  details[open] summary { color: var(--ink); }
+  pre {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  .shortcuts {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .shortcuts kbd {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: inherit;
+    font-size: 10px;
+    color: var(--ink);
+  }
+  .quote {
+    margin-top: 32px;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-faint);
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .timer-display.running.tick { animation: pulse 2s infinite; }
+  @keyframes fadein { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+  .fade { animation: fadein 0.3s ease-out; }
+
+  /* Loading screen */
+  #bootScreen {
+    position: fixed; inset: 0;
+    background: var(--fbi-bg);
+    color: var(--fbi-phos);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    z-index: 9999;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #bootScreen.hidden { display: none; }
+  .boot-text { font-size: 13px; letter-spacing: 0.2em; }
+
+  @media (max-width: 700px) {
+    .dash-grid { grid-template-columns: repeat(2, 1fr); }
+    .topbar-left { font-size: 11px; }
+    .view-tab { padding: 6px 12px; font-size: 11px; }
+    .wrap { padding: 64px 20px 80px; }
+    .title-block h1 { font-size: 42px; }
+    .timer-display { font-size: 84px; }
+    .timer-block { padding: 32px 20px; }
+    .modal { padding: 24px; }
+    .fbi-container { padding: 24px 20px; }
+    .fbi-title { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="bootScreen">
+  <div class="boot-text">INITIALIZING SECURE TERMINAL<span class="fbi-loading"></span></div>
+</div>
+
+<!-- ========== SETUP SCREEN (Supabase config) ========== -->
+<div class="screen" id="setupScreen">
+  <div class="fbi-scanline"></div>
+  <div class="fbi-container">
+    <span class="fbi-bracket-bl"></span><span class="fbi-bracket-br"></span>
+    <div class="fbi-header">
+      <pre class="fbi-seal">     ╔═══════════════════╗
+     ║   ◢◣ AKASHIC ◢◣   ║
+     ║  FOCUS DIVISION   ║
+     ╚═══════════════════╝</pre>
+      <div class="fbi-title">SYSTEM INITIALIZATION</div>
+      <div class="fbi-subtitle">FIRST-TIME SETUP REQUIRED</div>
+    </div>
+
+    <div class="fbi-console">
+      <span class="line warn">[!] No backend credentials detected in local storage.</span>
+      <span class="line">[*] Please provide Supabase project credentials to proceed.</span>
+      <span class="line">[*] Run SQL setup script in your Supabase SQL editor first.</span>
+    </div>
+
+    <div class="fbi-field">
+      <label class="fbi-label">SUPABASE PROJECT URL</label>
+      <input class="fbi-input" type="text" id="setupUrl" placeholder="https://xxxxx.supabase.co" autocomplete="off">
+    </div>
+    <div class="fbi-field">
+      <label class="fbi-label">ANONYMOUS PUBLIC KEY</label>
+      <input class="fbi-input" type="text" id="setupKey" placeholder="eyJhbGc..." autocomplete="off">
+    </div>
+
+    <button class="fbi-btn" id="setupSubmit">▶ INITIALIZE SYSTEM</button>
+
+    <details style="margin-top:20px">
+      <summary style="color:var(--fbi-phos-dim); font-size:11px; letter-spacing:0.15em">VIEW SQL SETUP SCRIPT</summary>
+      <pre style="background:#000; color:var(--fbi-phos); border:1px solid var(--fbi-phos-faint); margin-top:10px; font-size:10px">-- 1. Tables
+create table public.focus_days (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  date date not null,
+  data jsonb not null,
+  updated_at timestamptz default now(),
+  primary key (user_id, date)
+);
+
+-- 2. RLS
+alter table public.focus_days enable row level security;
+create policy "own_data" on public.focus_days
+  for all using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+-- 3. Trigger
+create or replace function public.touch_updated_at()
+returns trigger language plpgsql as $$
+begin new.updated_at = now(); return new; end;
+$$;
+create trigger focus_days_touch
+  before update on public.focus_days
+  for each row execute function public.touch_updated_at();
+
+-- 4. Enable Email auth in Supabase Dashboard
+--    Authentication → Providers → Email → Enable
+--    (Tắt "Confirm email" nếu muốn login luôn không cần verify)</pre>
+    </details>
+
+    <div class="fbi-foot">
+      <span>v3.0.0 · CLASSIFIED</span>
+      <span class="fbi-cursor">SECURE</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FBI LOGIN SCREEN ========== -->
+<div class="screen" id="loginScreen">
+  <div class="fbi-scanline"></div>
+  <div class="fbi-container">
+    <span class="fbi-bracket-bl"></span><span class="fbi-bracket-br"></span>
+    <div class="fbi-header">
+      <pre class="fbi-seal">    ┌─────────────────────────┐
+    │  ◤◥  CLASSIFIED  ◤◥  │
+    │   AKASHIC // FOCUS DIV  │
+    └─────────────────────────┘</pre>
+      <div class="fbi-title">AGENT AUTHENTICATION</div>
+      <div class="fbi-subtitle">ACCESS CONTROL TERMINAL</div>
+      <div class="fbi-classification">TOP SECRET // FOCUS</div>
+    </div>
+
+    <div class="fbi-warning">
+      <strong>⚠ WARNING:</strong> Unauthorized access prohibited. All sessions are logged. This terminal is monitored by AKASHIC oversight protocols.
+    </div>
+
+    <div class="fbi-console" id="loginConsole">
+      <span class="line">[*] Terminal ready.</span>
+      <span class="line prompt">Awaiting credentials<span class="fbi-cursor"></span></span>
+    </div>
+
+    <div class="fbi-tabs">
+      <button class="fbi-tab active" data-tab="signin">▶ SIGN IN</button>
+      <button class="fbi-tab" data-tab="signup">+ NEW AGENT</button>
+    </div>
+
+    <div id="signinForm">
+      <div class="fbi-field">
+        <label class="fbi-label">AGENT ID (EMAIL)</label>
+        <input class="fbi-input" type="email" id="signinEmail" placeholder="agent@akashic.gov" autocomplete="username">
+      </div>
+      <div class="fbi-field">
+        <label class="fbi-label">CLEARANCE CODE (PASSWORD)</label>
+        <input class="fbi-input" type="password" id="signinPwd" placeholder="••••••••••••" autocomplete="current-password">
+      </div>
+      <button class="fbi-btn" id="signinBtn">⚿ REQUEST ACCESS</button>
+      <div style="text-align:center; margin-top:14px">
+        <button class="fbi-link" id="forgotBtn">— FORGOT CLEARANCE CODE? —</button>
+      </div>
+    </div>
+
+    <div id="signupForm" style="display:none">
+      <div class="fbi-field">
+        <label class="fbi-label">AGENT CODENAME</label>
+        <input class="fbi-input" type="text" id="signupName" placeholder="e.g. Agent Smith" autocomplete="name">
+      </div>
+      <div class="fbi-field">
+        <label class="fbi-label">AGENT ID (EMAIL)</label>
+        <input class="fbi-input" type="email" id="signupEmail" placeholder="agent@akashic.gov" autocomplete="email">
+      </div>
+      <div class="fbi-field">
+        <label class="fbi-label">CLEARANCE CODE (MIN 8 CHARS)</label>
+        <input class="fbi-input" type="password" id="signupPwd" placeholder="••••••••••••" autocomplete="new-password">
+      </div>
+      <button class="fbi-btn" id="signupBtn">+ INITIATE RECRUITMENT</button>
+    </div>
+
+    <div class="fbi-foot">
+      <span>SYSTEM v3.0.0</span>
+      <button class="fbi-link" id="reconfigBtn">RECONFIGURE BACKEND</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP SCREEN ========== -->
+<div class="screen" id="appScreen">
+  <div class="topbar-left">
+    <button class="view-tab active" data-view="today">Hôm nay</button>
+    <button class="view-tab" data-view="dashboard">Thống kê</button>
+  </div>
+  <div class="topbar">
+    <div class="sync-pill" id="syncPill">
+      <span class="sync-dot off" id="syncDot"></span>
+      <span id="syncText">Đang kết nối…</span>
+    </div>
+    <button class="icon-btn" id="btnSettings" title="Cài đặt">⚙</button>
+    <button class="icon-btn" id="btnSignout" title="Đăng xuất">⏏</button>
+  </div>
+
+  <div class="wrap">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>Tập Trung</h1>
+        <div class="date" id="todayDate"></div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num" id="statBlocks">0</div>
+          <div class="lbl">Phiên</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statMinutes">0</div>
+          <div class="lbl">Phút sâu</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== TODAY VIEW ===== -->
+    <div id="todayView">
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">I.</span>
+          <span class="sec-title">Ba việc quan trọng hôm nay</span>
+          <span class="sec-hint">nếu xong, hôm nay là một ngày tốt</span>
+        </div>
+        <div id="priorities"></div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">II.</span>
+          <span class="sec-title">Phiên làm việc sâu</span>
+          <span class="sec-hint" id="cycleHint">Sẵn sàng</span>
+        </div>
+        <div class="timer-block">
+          <div class="timer-mode" id="timerMode">Tập trung</div>
+          <div class="timer-display" id="timerDisplay">50:00</div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="btnStart">Bắt đầu</button>
+            <button class="btn" id="btnReset">Đặt lại</button>
+            <button class="btn btn-ghost" id="btnSkip">Bỏ qua →</button>
+          </div>
+          <div class="timer-config">
+            <span>Làm <input type="number" id="cfgWork" min="1" max="180" value="50"> phút</span>
+            <span>·</span>
+            <span>Nghỉ <input type="number" id="cfgBreak" min="1" max="60" value="10"> phút</span>
+            <span>·</span>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:6px">
+              <input type="checkbox" id="cfgSound" checked> Chuông
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">III.</span>
+          <span class="sec-title">Bãi xả não</span>
+          <span class="sec-hint">ý nghĩ làm phân tâm — viết ra để não buông</span>
+        </div>
+        <input type="text" class="dump-input" id="dumpInput" placeholder="Đang vào việc thì chợt nhớ… (Enter để ghi)">
+        <ul class="dump-list" id="dumpList"></ul>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">IV.</span>
+          <span class="sec-title">Nhật ký phiên</span>
+          <span class="sec-hint">tự ghi sau mỗi phiên</span>
+        </div>
+        <div id="logList"></div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">V.</span>
+          <span class="sec-title">Lịch sử 14 ngày</span>
+          <span class="sec-hint" id="histHint">đang tải…</span>
+        </div>
+        <div id="historyList"></div>
+      </section>
+    </div>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <div id="dashboardView" style="display:none">
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">§</span>
+          <span class="sec-title">Tổng quan</span>
+          <span class="sec-hint">Dữ liệu cá nhân lâu dài</span>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-card accent">
+            <div class="dash-card-label">🔥 Chuỗi ngày</div>
+            <div class="dash-card-value"><span id="kpiStreak">0</span><span class="unit">ngày</span></div>
+            <div class="dash-card-sub" id="kpiStreakSub">chưa có data</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-label">7 ngày qua</div>
+            <div class="dash-card-value"><span id="kpiWeek">0</span><span class="unit">phút</span></div>
+            <div class="dash-card-sub" id="kpiWeekSub">0 phiên</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-label">30 ngày qua</div>
+            <div class="dash-card-value"><span id="kpiMonth">0</span><span class="unit">phút</span></div>
+            <div class="dash-card-sub" id="kpiMonthSub">0 phiên</div>
+          </div>
+          <div class="dash-card green">
+            <div class="dash-card-label">Tổng tích luỹ</div>
+            <div class="dash-card-value"><span id="kpiTotal">0</span><span class="unit">giờ</span></div>
+            <div class="dash-card-sub" id="kpiTotalSub">0 phiên · 0 ngày</div>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-title">Bản đồ nhiệt — hoạt động 12 tuần qua</div>
+          <div class="chart-sub">Mỗi ô = 1 ngày · Đậm = nhiều phiên</div>
+          <div class="heatmap-wrap">
+            <div class="heatmap-grid" id="heatmap"></div>
+          </div>
+          <div class="heatmap-legend">
+            <span>Ít</span>
+            <div class="cells">
+              <div class="heat-cell"></div>
+              <div class="heat-cell l1"></div>
+              <div class="heat-cell l2"></div>
+              <div class="heat-cell l3"></div>
+              <div class="heat-cell l4"></div>
+            </div>
+            <span>Nhiều</span>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-title">Xu hướng — 30 ngày gần nhất</div>
+          <div class="chart-sub">Số phút tập trung mỗi ngày</div>
+          <div class="bars-block" id="trendBars"></div>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-title">Mẫu hình theo ngày trong tuần</div>
+          <div class="chart-sub">Trung bình phút tập trung mỗi thứ</div>
+          <div id="weekdayBars"></div>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-title">Tỉ lệ hoàn thành ưu tiên</div>
+          <div class="chart-sub">3 việc quan trọng có được hoàn thành?</div>
+          <div id="priStats"></div>
+        </div>
+
+        <div class="chart-block" style="border-left:3px solid var(--accent); background: linear-gradient(to right, rgba(184,67,28,0.05), var(--paper-deep))">
+          <div class="chart-title">🤖 AI Insights — sắp ra mắt ở v4</div>
+          <div class="chart-sub">Phân tích pattern cá nhân, đề xuất tối ưu hóa, cảnh báo burnout</div>
+          <p style="font-size:13px; color:var(--ink-soft); margin-top:14px; line-height:1.7">
+            Khi đủ ~14–21 ngày dữ liệu, AI sẽ phân tích pattern của bạn: giờ nào hiệu quả nhất, độ dài phiên tối ưu, tần suất phân tâm, cảnh báo khi có dấu hiệu burnout. Phiên bản sau sẽ bật module này.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div class="shortcuts">
+      <span><kbd>Space</kbd> bắt đầu / dừng</span>
+      <span><kbd>R</kbd> đặt lại</span>
+      <span><kbd>/</kbd> ghi vào bãi xả não</span>
+      <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> đánh dấu ưu tiên</span>
+    </div>
+
+    <div class="quote">
+      "Tập trung không phải nói có với việc cần làm, mà nói không với hàng trăm việc còn lại."
+    </div>
+  </div>
+</div>
+
+<!-- ========== SETTINGS MODAL ========== -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2>Tài khoản & Backend</h2>
+    <p id="modalUserInfo">Đang đăng nhập là: <strong id="modalEmail">—</strong></p>
+
+    <details>
+      <summary>🔧 Đổi credentials Supabase</summary>
+      <div class="field" style="margin-top:12px">
+        <label>Supabase URL</label>
+        <input type="text" id="inpUrl">
+      </div>
+      <div class="field">
+        <label>Anon Key</label>
+        <input type="text" id="inpKey">
+      </div>
+      <button class="btn" id="btnSaveCreds" style="margin-top:8px">Lưu credentials mới (sẽ reload)</button>
+    </details>
+
+    <details style="margin-top:16px">
+      <summary>📊 Export dữ liệu</summary>
+      <p style="font-size:13px; margin-top:10px; margin-bottom:10px">Xuất toàn bộ lịch sử ra file JSON.</p>
+      <button class="btn" id="btnExport">Tải file JSON</button>
+    </details>
+
+    <div class="modal-actions">
+      <button class="btn" id="btnCancelModal">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== JS ========== -->
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+
+// ==============================================================
+//  STATE & CONFIG
+// ==============================================================
+const today = new Date().toISOString().slice(0, 10);
+const STORE_KEY = `taptrung_${today}`;
+const CFG_KEY = 'taptrung_cloud_cfg';
+
+const defaultState = {
+  priorities: [
+    { text: '', done: false },
+    { text: '', done: false },
+    { text: '', done: false }
+  ],
+  dump: [],
+  log: [],
+  blocks: 0,
+  minutes: 0,
+  cfg: { work: 50, break: 10, sound: true }
+};
+
+let state = loadState();
+let cloud = null;        // { client, user }
+let cloudCfg = loadCfg();
+let syncTimer = null;
+let isPulling = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveStateLocal() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+function loadCfg() {
+  try { return JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); }
+  catch (e) { return null; }
+}
+
+function saveCfg(cfg) {
+  if (cfg) localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  else localStorage.removeItem(CFG_KEY);
+  cloudCfg = cfg;
+}
+
+function saveState() {
+  saveStateLocal();
+  scheduleSync();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ==============================================================
+//  SCREEN ROUTER
+// ==============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('bootScreen').classList.add('hidden');
+}
+
+// ==============================================================
+//  FBI LOGIN UTILITIES
+// ==============================================================
+function consoleLog(msg, type = '') {
+  const c = document.getElementById('loginConsole');
+  const span = document.createElement('span');
+  span.className = 'line ' + type;
+  span.textContent = msg;
+  c.appendChild(span);
+  c.scrollTop = c.scrollHeight;
+}
+
+function clearConsole() {
+  document.getElementById('loginConsole').innerHTML =
+    '<span class="line">[*] Terminal ready.</span>' +
+    '<span class="line prompt">Awaiting credentials<span class="fbi-cursor"></span></span>';
+}
+
+// Tab switching
+document.querySelectorAll('.fbi-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.fbi-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const tab = t.dataset.tab;
+    document.getElementById('signinForm').style.display = tab === 'signin' ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+  });
+});
+
+// ==============================================================
+//  SETUP SCREEN
+// ==============================================================
+document.getElementById('setupSubmit').addEventListener('click', () => {
+  const url = document.getElementById('setupUrl').value.trim();
+  const key = document.getElementById('setupKey').value.trim();
+  if (!url || !key) {
+    alert('Cần đủ URL và Key');
+    return;
+  }
+  saveCfg({ url, key });
+  location.reload();
+});
+
+document.getElementById('reconfigBtn').addEventListener('click', () => {
+  if (!confirm('Reconfigure backend? Bạn sẽ phải đăng nhập lại.')) return;
+  saveCfg(null);
+  location.reload();
+});
+
+// ==============================================================
+//  AUTH
+// ==============================================================
+async function initSupabase() {
+  if (!cloudCfg) {
+    showScreen('setupScreen');
+    return null;
+  }
+  try {
+    const client = createClient(cloudCfg.url, cloudCfg.key, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        storageKey: 'taptrung_supabase_auth'
+      }
+    });
+    return client;
+  } catch (e) {
+    alert('Lỗi khởi tạo Supabase: ' + e.message);
+    showScreen('setupScreen');
+    return null;
+  }
+}
+
+async function checkAuth(client) {
+  const { data: { session } } = await client.auth.getSession();
+  if (session && session.user && !session.user.is_anonymous) {
+    cloud = { client, user: session.user };
+    return true;
+  }
+  return false;
+}
+
+// Sign in
+document.getElementById('signinBtn').addEventListener('click', async () => {
+  const email = document.getElementById('signinEmail').value.trim();
+  const pwd = document.getElementById('signinPwd').value;
+  if (!email || !pwd) {
+    consoleLog('[!] AGENT ID and CLEARANCE CODE required.', 'err');
+    return;
+  }
+  const btn = document.getElementById('signinBtn');
+  btn.disabled = true;
+  btn.textContent = '⟳ AUTHENTICATING...';
+  consoleLog('[*] Establishing secure channel...', '');
+  consoleLog('[*] Verifying clearance level...', '');
+
+  const client = await initSupabase();
+  if (!client) { btn.disabled = false; btn.textContent = '⚿ REQUEST ACCESS'; return; }
+
+  const { data, error } = await client.auth.signInWithPassword({ email, password: pwd });
+  if (error) {
+    consoleLog('[!] ACCESS DENIED: ' + error.message, 'err');
+    btn.disabled = false;
+    btn.textContent = '⚿ REQUEST ACCESS';
+    return;
+  }
+  consoleLog('[✓] AUTHENTICATION SUCCESSFUL', 'ok');
+  consoleLog('[*] Agent: ' + data.user.email, 'ok');
+  consoleLog('[*] Loading classified workspace...', '');
+  cloud = { client, user: data.user };
+  setTimeout(() => bootApp(), 800);
+});
+
+// Sign up
+document.getElementById('signupBtn').addEventListener('click', async () => {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pwd = document.getElementById('signupPwd').value;
+  if (!email || !pwd) {
+    consoleLog('[!] All fields required.', 'err');
+    return;
+  }
+  if (pwd.length < 8) {
+    consoleLog('[!] Clearance code must be ≥ 8 characters.', 'err');
+    return;
+  }
+  const btn = document.getElementById('signupBtn');
+  btn.disabled = true;
+  btn.textContent = '⟳ PROCESSING RECRUITMENT...';
+  consoleLog('[*] Initiating recruitment protocol...', '');
+  consoleLog('[*] Generating agent profile...', '');
+
+  const client = await initSupabase();
+  if (!client) { btn.disabled = false; btn.textContent = '+ INITIATE RECRUITMENT'; return; }
+
+  const { data, error } = await client.auth.signUp({
+    email, password: pwd,
+    options: { data: { name: name || email.split('@')[0] } }
+  });
+
+  if (error) {
+    consoleLog('[!] RECRUITMENT FAILED: ' + error.message, 'err');
+    btn.disabled = false;
+    btn.textContent = '+ INITIATE RECRUITMENT';
+    return;
+  }
+
+  if (data.user && !data.session) {
+    consoleLog('[!] EMAIL CONFIRMATION REQUIRED', 'warn');
+    consoleLog('[*] Check inbox: ' + email, 'warn');
+    consoleLog('[*] Confirm email then sign in.', 'warn');
+    btn.disabled = false;
+    btn.textContent = '+ INITIATE RECRUITMENT';
+    return;
+  }
+
+  consoleLog('[✓] AGENT REGISTERED', 'ok');
+  consoleLog('[*] Welcome, ' + (name || email), 'ok');
+  cloud = { client, user: data.user };
+  setTimeout(() => bootApp(), 800);
+});
+
+// Forgot password
+document.getElementById('forgotBtn').addEventListener('click', async () => {
+  const email = document.getElementById('signinEmail').value.trim();
+  if (!email) {
+    consoleLog('[!] Enter AGENT ID first.', 'err');
+    return;
+  }
+  const client = await initSupabase();
+  if (!client) return;
+  const { error } = await client.auth.resetPasswordForEmail(email);
+  if (error) {
+    consoleLog('[!] ' + error.message, 'err');
+  } else {
+    consoleLog('[✓] Recovery instructions sent to ' + email, 'ok');
+  }
+});
+
+// Sign out
+document.getElementById('btnSignout').addEventListener('click', async () => {
+  if (!confirm('Đăng xuất?')) return;
+  if (cloud && cloud.client) {
+    await cloud.client.auth.signOut();
+  }
+  location.reload();
+});
+
+// ==============================================================
+//  BOOT
+// ==============================================================
+async function boot() {
+  if (!cloudCfg) {
+    showScreen('setupScreen');
+    return;
+  }
+  const client = await initSupabase();
+  if (!client) return;
+
+  const authed = await checkAuth(client);
+  if (authed) {
+    bootApp();
+  } else {
+    showScreen('loginScreen');
+  }
+}
+
+async function bootApp() {
+  showScreen('appScreen');
+  setSync('sync', 'Đang sync…');
+  document.getElementById('modalEmail').textContent = cloud.user.email || '—';
+  await pullToday();
+  setSync('ok', 'Đã sync');
+  await loadHistory();
+  await loadDashboard();
+}
+
+// ==============================================================
+//  SYNC STATUS
+// ==============================================================
+function setSync(status, text) {
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncText');
+  if (!dot) return;
+  dot.className = 'sync-dot ' + status;
+  txt.textContent = text;
+}
+
+// ==============================================================
+//  DATE HEADER
+// ==============================================================
+const dayNames = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const dayShort = ['CN','T2','T3','T4','T5','T6','T7'];
+const monthNames = ['Một','Hai','Ba','Tư','Năm','Sáu','Bảy','Tám','Chín','Mười','Mười Một','Mười Hai'];
+const d = new Date();
+document.getElementById('todayDate').textContent =
+  `${dayNames[d.getDay()]} · Ngày ${d.getDate()} tháng ${monthNames[d.getMonth()]} · ${d.getFullYear()}`;
+
+// ==============================================================
+//  PRIORITIES
+// ==============================================================
+function renderPriorities() {
+  const wrap = document.getElementById('priorities');
+  wrap.innerHTML = '';
+  state.priorities.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'priority' + (p.done ? ' done' : '');
+    row.innerHTML = `
+      <div class="pri-check ${p.done ? 'done' : ''}" data-i="${i}"></div>
+      <span class="pri-num">${i + 1}.</span>
+      <input class="pri-input" type="text" data-i="${i}"
+             placeholder="${i === 0 ? 'Việc quan trọng nhất…' : i === 1 ? 'Việc quan trọng thứ hai…' : 'Việc quan trọng thứ ba…'}"
+             value="${escapeHtml(p.text)}">
+    `;
+    wrap.appendChild(row);
+  });
+  wrap.querySelectorAll('.pri-check').forEach(el => {
+    el.addEventListener('click', () => {
+      const i = +el.dataset.i;
+      state.priorities[i].done = !state.priorities[i].done;
+      saveState();
+      renderPriorities();
+    });
+  });
+  wrap.querySelectorAll('.pri-input').forEach(el => {
+    el.addEventListener('input', () => {
+      const i = +el.dataset.i;
+      state.priorities[i].text = el.value;
+      saveState();
+    });
+  });
+}
+
+// ==============================================================
+//  TIMER
+// ==============================================================
+let timerInterval = null;
+let mode = 'work';
+let remaining = state.cfg.work * 60;
+let running = false;
+
+const displayEl = document.getElementById('timerDisplay');
+const modeEl = document.getElementById('timerMode');
+const startBtn = document.getElementById('btnStart');
+const resetBtn = document.getElementById('btnReset');
+const skipBtn = document.getElementById('btnSkip');
+const cycleHint = document.getElementById('cycleHint');
+
+function updateDisplay() {
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  displayEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.title = running ? `${displayEl.textContent} · ${mode === 'work' ? 'Tập trung' : 'Nghỉ'}` : 'Tập Trung';
+}
+
+function setMode(m) {
+  mode = m;
+  if (m === 'work') {
+    modeEl.textContent = 'Tập trung';
+    remaining = state.cfg.work * 60;
+    displayEl.classList.remove('break');
+  } else {
+    modeEl.textContent = 'Nghỉ ngơi';
+    remaining = state.cfg.break * 60;
+    displayEl.classList.add('break');
+  }
+  updateDisplay();
+}
+
+function startTimer() {
+  if (running) { pauseTimer(); return; }
+  running = true;
+  startBtn.textContent = 'Tạm dừng';
+  displayEl.classList.add('running', 'tick');
+  cycleHint.textContent = mode === 'work' ? 'Đang vào sâu…' : 'Thả lỏng…';
+  timerInterval = setInterval(() => {
+    remaining--;
+    updateDisplay();
+    if (remaining <= 0) completeSession();
+  }, 1000);
+}
+
+function pauseTimer() {
+  running = false;
+  clearInterval(timerInterval);
+  startBtn.textContent = 'Tiếp tục';
+  displayEl.classList.remove('tick');
+  cycleHint.textContent = 'Đang tạm dừng';
+}
+
+function resetTimer() {
+  pauseTimer();
+  setMode(mode);
+  startBtn.textContent = 'Bắt đầu';
+  displayEl.classList.remove('running');
+  cycleHint.textContent = 'Sẵn sàng';
+}
+
+function skipSession() {
+  pauseTimer();
+  setMode(mode === 'work' ? 'break' : 'work');
+  startBtn.textContent = 'Bắt đầu';
+  displayEl.classList.remove('running');
+  cycleHint.textContent = 'Sẵn sàng';
+}
+
+function completeSession() {
+  pauseTimer();
+  if (state.cfg.sound) playBell();
+  if (mode === 'work') {
+    state.blocks++;
+    state.minutes += state.cfg.work;
+    addLog(`Phiên tập trung ${state.cfg.work} phút`, 'Hoàn thành');
+    saveState();
+    renderStats();
+    setMode('break');
+    notify('Phiên tập trung xong! Đứng dậy, vươn vai.');
+  } else {
+    addLog(`Nghỉ ${state.cfg.break} phút`, 'Hoàn thành');
+    setMode('work');
+    notify('Hết nghỉ. Quay lại việc.');
+  }
+  startBtn.textContent = 'Bắt đầu';
+  displayEl.classList.remove('running');
+  cycleHint.textContent = 'Sẵn sàng';
+}
+
+function playBell() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = 880; o.type = 'sine';
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.2, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+    o.start(ctx.currentTime); o.stop(ctx.currentTime + 1.3);
+  } catch (e) {}
+}
+
+function notify(msg) {
+  if ('Notification' in window && Notification.permission === 'granted') {
+    new Notification('Tập Trung', { body: msg });
+  }
+}
+
+startBtn.addEventListener('click', startTimer);
+resetBtn.addEventListener('click', resetTimer);
+skipBtn.addEventListener('click', skipSession);
+
+document.getElementById('cfgWork').addEventListener('change', e => {
+  state.cfg.work = Math.max(1, Math.min(180, +e.target.value || 50));
+  saveState();
+  if (mode === 'work' && !running) setMode('work');
+});
+document.getElementById('cfgBreak').addEventListener('change', e => {
+  state.cfg.break = Math.max(1, Math.min(60, +e.target.value || 10));
+  saveState();
+  if (mode === 'break' && !running) setMode('break');
+});
+document.getElementById('cfgSound').addEventListener('change', e => {
+  state.cfg.sound = e.target.checked;
+  saveState();
+});
+
+// ==============================================================
+//  BRAIN DUMP
+// ==============================================================
+const dumpInput = document.getElementById('dumpInput');
+const dumpList = document.getElementById('dumpList');
+
+dumpInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && dumpInput.value.trim()) {
+    state.dump.unshift({
+      text: dumpInput.value.trim(),
+      time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+    });
+    if (state.dump.length > 30) state.dump = state.dump.slice(0, 30);
+    dumpInput.value = '';
+    saveState();
+    renderDump();
+  }
+});
+
+function renderDump() {
+  if (state.dump.length === 0) {
+    dumpList.innerHTML = '<div class="empty">Não đang sạch.</div>';
+    return;
+  }
+  dumpList.innerHTML = '';
+  state.dump.forEach((item, i) => {
+    const li = document.createElement('li');
+    li.className = 'dump-item fade';
+    li.innerHTML = `
+      <span class="dump-time">${item.time}</span>
+      <span class="dump-text">${escapeHtml(item.text)}</span>
+      <button class="dump-del" data-i="${i}" title="Xoá">✕</button>
+    `;
+    dumpList.appendChild(li);
+  });
+  dumpList.querySelectorAll('.dump-del').forEach(b => {
+    b.addEventListener('click', () => {
+      state.dump.splice(+b.dataset.i, 1);
+      saveState();
+      renderDump();
+    });
+  });
+}
+
+// ==============================================================
+//  LOG
+// ==============================================================
+function addLog(title, meta) {
+  state.log.unshift({
+    time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+    title, meta
+  });
+  if (state.log.length > 20) state.log = state.log.slice(0, 20);
+  renderLog();
+}
+
+function renderLog() {
+  const wrap = document.getElementById('logList');
+  if (state.log.length === 0) {
+    wrap.innerHTML = '<div class="empty">Chưa có phiên nào hôm nay.</div>';
+    return;
+  }
+  wrap.innerHTML = '';
+  state.log.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'log-item fade';
+    row.innerHTML = `
+      <span class="log-time">${item.time}</span>
+      <div class="log-body">
+        <div class="log-title">${escapeHtml(item.title)}</div>
+        <div class="log-meta">${escapeHtml(item.meta)}</div>
+      </div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function renderStats() {
+  document.getElementById('statBlocks').textContent = state.blocks;
+  document.getElementById('statMinutes').textContent = state.minutes;
+}
+
+// ==============================================================
+//  HISTORY (last 14 days, visible in Today view)
+// ==============================================================
+async function loadHistory() {
+  if (!cloud) return;
+  document.getElementById('histHint').textContent = 'đang tải…';
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 13);
+  const cutoffStr = cutoff.toISOString().slice(0, 10);
+
+  const { data, error } = await cloud.client
+    .from('focus_days')
+    .select('date, data')
+    .eq('user_id', cloud.user.id)
+    .gte('date', cutoffStr)
+    .order('date', { ascending: false });
+
+  if (error) {
+    document.getElementById('histHint').textContent = 'lỗi tải';
+    return;
+  }
+  document.getElementById('histHint').textContent = `${data.length} ngày`;
+  renderHistory(data);
+}
+
+function renderHistory(days) {
+  const wrap = document.getElementById('historyList');
+  if (!days.length) {
+    wrap.innerHTML = '<div class="empty">Chưa có ngày nào được lưu.</div>';
+    return;
+  }
+  wrap.innerHTML = '';
+  days.forEach(day => {
+    const dt = new Date(day.date + 'T00:00:00');
+    const dow = dayNames[dt.getDay()];
+    const datetxt = `${dt.getDate()}/${dt.getMonth() + 1}`;
+    const data = day.data || {};
+    const blocks = data.blocks || 0;
+    const minutes = data.minutes || 0;
+    const prDone = (data.priorities || []).filter(p => p.done && p.text).length;
+    const prSet = (data.priorities || []).filter(p => p.text).length;
+    const cells = 8;
+    let bars = '';
+    for (let i = 0; i < cells; i++) {
+      const filled = i < blocks ? 'full' : '';
+      const h = Math.min(28, 6 + (i < blocks ? 22 : 0));
+      bars += `<div class="hist-bar ${filled}" style="height:${h}px"></div>`;
+    }
+    const el = document.createElement('div');
+    el.className = 'hist-day';
+    el.innerHTML = `
+      <div class="hist-row">
+        <div class="hist-date">${datetxt}<span class="dow">${dow}</span></div>
+        <div class="hist-bars">${bars}</div>
+        <div class="hist-meta">
+          <span class="big">${blocks}</span>
+          ${minutes}'  ·  ${prDone}/${prSet || 3}
+        </div>
+      </div>
+      <div class="hist-detail">${renderHistDetail(data)}</div>
+    `;
+    el.addEventListener('click', e => {
+      if (e.target.closest('.hist-detail')) return;
+      el.classList.toggle('open');
+    });
+    wrap.appendChild(el);
+  });
+}
+
+function renderHistDetail(data) {
+  let html = '';
+  const prs = (data.priorities || []).filter(p => p.text);
+  if (prs.length) {
+    html += '<h4>Ưu tiên</h4><ul>';
+    prs.forEach(p => html += `<li class="${p.done ? 'done' : ''}">${escapeHtml(p.text)}</li>`);
+    html += '</ul>';
+  }
+  if (data.log && data.log.length) {
+    html += '<h4>Phiên</h4><ul>';
+    data.log.slice(0, 8).forEach(l => html += `<li>${escapeHtml(l.time)} — ${escapeHtml(l.title)}</li>`);
+    html += '</ul>';
+  }
+  if (data.dump && data.dump.length) {
+    html += '<h4>Bãi xả não (' + data.dump.length + ')</h4><ul>';
+    data.dump.slice(0, 5).forEach(d => html += `<li>${escapeHtml(d.text)}</li>`);
+    html += '</ul>';
+  }
+  return html || '<div class="empty">Ngày này không có ghi chú chi tiết.</div>';
+}
+
+// ==============================================================
+//  DASHBOARD
+// ==============================================================
+let allDaysCache = [];
+
+async function loadDashboard() {
+  if (!cloud) return;
+  const { data, error } = await cloud.client
+    .from('focus_days')
+    .select('date, data')
+    .eq('user_id', cloud.user.id)
+    .order('date', { ascending: true });
+  if (error) { console.error(error); return; }
+  allDaysCache = data;
+  renderDashboard(data);
+}
+
+function renderDashboard(days) {
+  const byDate = {};
+  days.forEach(d => byDate[d.date] = d.data || {});
+
+  // Streak (consecutive days back from today with blocks > 0 or any data)
+  let streak = 0;
+  const cur = new Date();
+  while (true) {
+    const ds = cur.toISOString().slice(0, 10);
+    const d = byDate[ds];
+    if (d && (d.blocks > 0 || d.minutes > 0)) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+    } else if (ds === today && d) {
+      // today exists but no blocks yet
+      cur.setDate(cur.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  document.getElementById('kpiStreak').textContent = streak;
+  document.getElementById('kpiStreakSub').textContent = streak === 0 ? 'bắt đầu hôm nay' : (streak >= 7 ? '🔥 đỉnh phong độ' : 'giữ vững nhịp');
+
+  // 7-day & 30-day totals
+  function totalSince(daysBack) {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - (daysBack - 1));
+    const cutoffStr = cutoff.toISOString().slice(0, 10);
+    let mins = 0, blocks = 0;
+    days.forEach(d => {
+      if (d.date >= cutoffStr) {
+        mins += d.data?.minutes || 0;
+        blocks += d.data?.blocks || 0;
+      }
+    });
+    return { mins, blocks };
+  }
+  const w = totalSince(7);
+  document.getElementById('kpiWeek').textContent = w.mins;
+  document.getElementById('kpiWeekSub').textContent = `${w.blocks} phiên`;
+  const m = totalSince(30);
+  document.getElementById('kpiMonth').textContent = m.mins;
+  document.getElementById('kpiMonthSub').textContent = `${m.blocks} phiên`;
+
+  // All-time
+  let totalMins = 0, totalBlocks = 0, activeDays = 0;
+  days.forEach(d => {
+    const mins = d.data?.minutes || 0;
+    if (mins > 0) activeDays++;
+    totalMins += mins;
+    totalBlocks += d.data?.blocks || 0;
+  });
+  document.getElementById('kpiTotal').textContent = (totalMins / 60).toFixed(1);
+  document.getElementById('kpiTotalSub').textContent = `${totalBlocks} phiên · ${activeDays} ngày`;
+
+  // Heatmap (last 84 days = 12 weeks)
+  renderHeatmap(byDate);
+
+  // Trend bars (last 30 days)
+  renderTrend(byDate);
+
+  // Weekday pattern
+  renderWeekday(days);
+
+  // Priority stats
+  renderPriStats(days);
+}
+
+function renderHeatmap(byDate) {
+  const wrap = document.getElementById('heatmap');
+  wrap.innerHTML = '';
+  const weeks = 12;
+  const totalDays = weeks * 7;
+  const cur = new Date();
+  // Align to today, render backwards
+  const cells = [];
+  for (let i = totalDays - 1; i >= 0; i--) {
+    const dt = new Date();
+    dt.setDate(cur.getDate() - i);
+    const ds = dt.toISOString().slice(0, 10);
+    const d = byDate[ds] || {};
+    const blocks = d.blocks || 0;
+    let level = '';
+    if (blocks > 0 && blocks <= 1) level = 'l1';
+    else if (blocks <= 3) level = 'l2';
+    else if (blocks <= 5) level = 'l3';
+    else if (blocks > 5) level = 'l4';
+    const title = `${dt.getDate()}/${dt.getMonth() + 1} · ${blocks} phiên · ${d.minutes || 0} phút`;
+    cells.push({ ds, level, title, dow: dt.getDay() });
+  }
+  // Grid is 7 rows × N columns, filled column by column
+  // Order cells by column then row (already in date order, but need to start each week on correct dow)
+  // Simpler: pad with empty cells at start so first cell aligns to its weekday
+  const firstDow = cells[0].dow;
+  for (let i = 0; i < firstDow; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'heat-cell';
+    empty.style.opacity = '0';
+    wrap.appendChild(empty);
+  }
+  cells.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'heat-cell ' + c.level;
+    el.title = c.title;
+    wrap.appendChild(el);
+  });
+}
+
+function renderTrend(byDate) {
+  const wrap = document.getElementById('trendBars');
+  wrap.innerHTML = '';
+  const cur = new Date();
+  const arr = [];
+  for (let i = 29; i >= 0; i--) {
+    const dt = new Date();
+    dt.setDate(cur.getDate() - i);
+    const ds = dt.toISOString().slice(0, 10);
+    const d = byDate[ds] || {};
+    arr.push({ date: dt, mins: d.minutes || 0 });
+  }
+  const max = Math.max(...arr.map(x => x.mins), 50);
+  arr.forEach((x, i) => {
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    const h = x.mins === 0 ? 2 : Math.max(2, (x.mins / max) * 130);
+    const label = (i % 5 === 0 || i === arr.length - 1) ? `${x.date.getDate()}/${x.date.getMonth() + 1}` : '';
+    col.innerHTML = `
+      <div class="bar-fill ${x.mins === 0 ? 'empty' : ''}" style="height:${h}px">
+        <span class="bar-val">${x.mins}p</span>
+      </div>
+      <div class="bar-label">${label}</div>
+    `;
+    wrap.appendChild(col);
+  });
+}
+
+function renderWeekday(days) {
+  const wrap = document.getElementById('weekdayBars');
+  wrap.innerHTML = '';
+  // index by day-of-week: Monday=0 ... Sunday=6 (Vietnamese style)
+  const buckets = [[], [], [], [], [], [], []];
+  days.forEach(d => {
+    const dt = new Date(d.date + 'T00:00:00');
+    let idx = dt.getDay(); // 0=Sun
+    idx = (idx + 6) % 7; // 0=Mon
+    buckets[idx].push(d.data?.minutes || 0);
+  });
+  const avgs = buckets.map(b => b.length ? Math.round(b.reduce((a,c)=>a+c,0) / b.length) : 0);
+  const max = Math.max(...avgs, 30);
+  const names = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ Nhật'];
+  names.forEach((n, i) => {
+    const row = document.createElement('div');
+    row.className = 'weekday-row';
+    const pct = (avgs[i] / max) * 100;
+    row.innerHTML = `
+      <span class="weekday-name">${n}</span>
+      <div class="weekday-track"><div class="weekday-fill" style="width:${pct}%"></div></div>
+      <span class="weekday-val">${avgs[i]} ph</span>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function renderPriStats(days) {
+  const wrap = document.getElementById('priStats');
+  let totalSet = 0, totalDone = 0, daysWithPri = 0;
+  days.forEach(d => {
+    const prs = (d.data?.priorities || []).filter(p => p.text);
+    if (prs.length > 0) {
+      daysWithPri++;
+      totalSet += prs.length;
+      totalDone += prs.filter(p => p.done).length;
+    }
+  });
+  const rate = totalSet > 0 ? Math.round((totalDone / totalSet) * 100) : 0;
+  wrap.innerHTML = `
+    <div class="weekday-row">
+      <span class="weekday-name">Hoàn thành</span>
+      <div class="weekday-track"><div class="weekday-fill" style="width:${rate}%"></div></div>
+      <span class="weekday-val">${rate}%</span>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px">
+      <strong>${totalDone}</strong> / <strong>${totalSet}</strong> ưu tiên đã hoàn thành trên <strong>${daysWithPri}</strong> ngày có set ưu tiên.
+    </p>
+  `;
+}
+
+// ==============================================================
+//  CLOUD SYNC
+// ==============================================================
+async function pullToday() {
+  if (!cloud) return;
+  isPulling = true;
+  try {
+    const { data, error } = await cloud.client
+      .from('focus_days')
+      .select('data, updated_at')
+      .eq('user_id', cloud.user.id)
+      .eq('date', today)
+      .maybeSingle();
+    if (error) throw error;
+    if (data && data.data) {
+      const cloudBlocks = data.data.blocks || 0;
+      const localBlocks = state.blocks || 0;
+      if (cloudBlocks > localBlocks || (cloudBlocks === localBlocks && (data.data.minutes || 0) > state.minutes)) {
+        state = { ...defaultState, ...data.data };
+        saveStateLocal();
+      } else {
+        await pushToday();
+      }
+    } else {
+      await pushToday();
+    }
+  } catch (e) {
+    console.error(e);
+    setSync('err', 'Lỗi sync');
+  } finally {
+    isPulling = false;
+    renderAll();
+  }
+}
+
+async function pushToday() {
+  if (!cloud) return;
+  try {
+    setSync('sync', 'Đang lưu…');
+    const { error } = await cloud.client
+      .from('focus_days')
+      .upsert({
+        user_id: cloud.user.id,
+        date: today,
+        data: state
+      }, { onConflict: 'user_id,date' });
+    if (error) throw error;
+    setSync('ok', 'Đã sync');
+  } catch (e) {
+    console.error(e);
+    setSync('err', 'Lỗi sync');
+  }
+}
+
+function scheduleSync() {
+  if (!cloud || isPulling) return;
+  clearTimeout(syncTimer);
+  setSync('sync', 'Đang lưu…');
+  syncTimer = setTimeout(() => pushToday(), 1200);
+}
+
+function renderAll() {
+  renderPriorities();
+  renderDump();
+  renderLog();
+  renderStats();
+  // Sync config inputs
+  document.getElementById('cfgWork').value = state.cfg.work;
+  document.getElementById('cfgBreak').value = state.cfg.break;
+  document.getElementById('cfgSound').checked = state.cfg.sound;
+  if (mode === 'work' && !running) setMode('work');
+}
+
+// ==============================================================
+//  VIEW SWITCHING
+// ==============================================================
+document.querySelectorAll('.view-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.view-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const v = t.dataset.view;
+    document.getElementById('todayView').style.display = v === 'today' ? 'block' : 'none';
+    document.getElementById('dashboardView').style.display = v === 'dashboard' ? 'block' : 'none';
+    if (v === 'dashboard') loadDashboard();
+  });
+});
+
+// ==============================================================
+//  SETTINGS MODAL
+// ==============================================================
+const modalBg = document.getElementById('modalBg');
+document.getElementById('btnSettings').addEventListener('click', () => {
+  if (cloudCfg) {
+    document.getElementById('inpUrl').value = cloudCfg.url;
+    document.getElementById('inpKey').value = cloudCfg.key;
+  }
+  modalBg.classList.add('open');
+});
+document.getElementById('btnCancelModal').addEventListener('click', () => modalBg.classList.remove('open'));
+modalBg.addEventListener('click', e => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+
+document.getElementById('btnSaveCreds').addEventListener('click', () => {
+  const url = document.getElementById('inpUrl').value.trim();
+  const key = document.getElementById('inpKey').value.trim();
+  if (!url || !key) { alert('Cần đủ URL và Key'); return; }
+  if (!confirm('Đổi credentials sẽ logout và reload. Tiếp tục?')) return;
+  saveCfg({ url, key });
+  if (cloud) cloud.client.auth.signOut();
+  location.reload();
+});
+
+document.getElementById('btnExport').addEventListener('click', async () => {
+  if (!cloud) return;
+  const { data } = await cloud.client
+    .from('focus_days')
+    .select('date, data, updated_at')
+    .eq('user_id', cloud.user.id)
+    .order('date', { ascending: true });
+  const blob = new Blob([JSON.stringify({
+    exported_at: new Date().toISOString(),
+    user: cloud.user.email,
+    days: data
+  }, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `taptrung_export_${today}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// ==============================================================
+//  KEYBOARD
+// ==============================================================
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea')) return;
+  if (modalBg.classList.contains('open')) {
+    if (e.key === 'Escape') modalBg.classList.remove('open');
+    return;
+  }
+  if (!document.getElementById('appScreen').classList.contains('active')) return;
+  if (e.code === 'Space') { e.preventDefault(); startTimer(); }
+  else if (e.key.toLowerCase() === 'r') { resetTimer(); }
+  else if (e.key === '/') { e.preventDefault(); dumpInput.focus(); }
+  else if (['1','2','3'].includes(e.key)) {
+    const i = +e.key - 1;
+    state.priorities[i].done = !state.priorities[i].done;
+    saveState();
+    renderPriorities();
+  }
+});
+
+// ==============================================================
+//  BOOT
+// ==============================================================
+boot();
+
+let askedNotif = false;
+document.addEventListener('click', () => {
+  if (!askedNotif && 'Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+    askedNotif = true;
+  }
+}, { once: true });
+</script>
+</body>
+</html>
