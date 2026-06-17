@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js')</script>
 <title>1nguoi.com — Hết thời trả phí tháng cho phần mềm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -228,9 +229,85 @@ footer{border-top:1px solid var(--border);padding:40px 0}
   .section-title,.interest-content h2{font-size:1.6rem!important}
   .bill-compare{max-width:100%}
 }
+
+/* ═══════════════════════════════════════════════ */
+/* WOW LAYER — 3D + ANIMATION                       */
+/* ═══════════════════════════════════════════════ */
+
+/* Lenis smooth scroll */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Preloader (only shown when JS is active — never traps no-JS visitors) */
+#preloader{display:none}
+.js #preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#preloader.done{pointer-events:none}
+.pl-logo{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-weight:700;font-size:1.25rem;letter-spacing:.5px}
+.pl-mark{width:46px;height:46px;border-radius:13px;background:var(--grad-main);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.1rem;box-shadow:0 10px 34px rgba(255,90,60,.4);animation:plpulse 1.6s ease-in-out infinite}
+@keyframes plpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.pl-bar{width:210px;height:3px;border-radius:4px;background:var(--border-2);overflow:hidden}
+.pl-bar span{display:block;height:100%;width:0%;background:var(--grad-teal)}
+.pl-pct{font-family:var(--font-mono);font-size:.78rem;color:var(--text-dim);letter-spacing:3px}
+
+/* Custom cursor */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;mix-blend-mode:difference}
+.cursor-dot{width:7px;height:7px;background:#fff}
+.cursor-ring{width:36px;height:36px;border:1.5px solid rgba(255,255,255,.9);transition:width .25s ease,height .25s ease,background .25s ease}
+.cursor-ring.hover{width:62px;height:62px;background:rgba(255,255,255,.1)}
+body.has-cursor{cursor:none}
+body.has-cursor a,body.has-cursor button,body.has-cursor .price-btn{cursor:none}
+
+/* Scroll progress */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--grad-main);z-index:9997;box-shadow:0 0 14px rgba(255,90,60,.6);will-change:transform}
+
+/* WebGL hero canvas */
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.hero .hero-bg{z-index:1}.hero .hero-grid-bg{z-index:1}
+.hero .hero-content{z-index:2}
+
+/* Nav solidify on scroll */
+nav{transition:padding .3s ease,background .3s ease,box-shadow .3s ease}
+nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+
+/* Hero word reveal */
+.hero h1 .word{display:inline-block;will-change:transform,opacity,filter}
+
+/* Let JS drive hero entrance (disable CSS keyframe fades when JS is on) */
+.js .pain-badge,.js .hero h1,.js .hero-desc,.js .hero-actions,.js .hero-visual{animation:none!important}
+
+/* Cursor-follow spotlight sheen on cards */
+.spotlight{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .35s ease;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 60%);mix-blend-mode:soft-light}
+.card-has-spot:hover .spotlight{opacity:1}
+
+/* GPU hints for tilt/reveal targets */
+.pain-card,.flip-card,.step-card,.proof-card,.trust-card,.price-card{will-change:transform}
+.bill-card{will-change:transform;transform-style:preserve-3d}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  #preloader{display:none!important}
+  .cursor-dot,.cursor-ring{display:none!important}
+  #hero-canvas{display:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pl-logo"><span class="pl-mark">1</span><span>1nguoi.com</span></div>
+  <div class="pl-bar"><span></span></div>
+  <div class="pl-pct">000%</div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
 
 <!-- NAV -->
 <nav>
@@ -247,6 +324,7 @@ footer{border-top:1px solid var(--border);padding:40px 0}
 <!-- A — ATTENTION: Hero with pain      -->
 <!-- ═══════════════════════════════════ -->
 <section class="hero">
+  <canvas id="hero-canvas"></canvas>
   <div class="hero-bg"><div class="hero-bg-orb orb-1"></div><div class="hero-bg-orb orb-2"></div></div>
   <div class="hero-grid-bg"></div>
   <div class="container hero-content">
@@ -276,7 +354,7 @@ footer{border-top:1px solid var(--border);padding:40px 0}
               <div class="bill-row"><span class="label">Phí user thêm (×3 nhân viên)</span><span class="cost red">150.000đ</span></div>
               <div class="bill-row"><span class="label">Hosting / domain</span><span class="cost red">50.000đ</span></div>
             </div>
-            <div class="bill-total"><span class="label">Tổng / tháng</span><span class="cost red">500.000đ</span></div>
+            <div class="bill-total"><span class="label">Tổng / tháng</span><span class="cost red" data-count="500000" data-suffix="đ">500.000đ</span></div>
             <div style="text-align:center;margin-top:8px;font-family:var(--font-mono);font-size:.72rem;color:#f87171;font-weight:700">= 6.000.000đ / năm → 30.000.000đ / 5 năm</div>
           </div>
           <div class="bill-vs">— so với —</div>
@@ -287,8 +365,8 @@ footer{border-top:1px solid var(--border);padding:40px 0}
               <div class="bill-row"><span class="label">Hosting (Cloudflare free tier)</span><span class="cost green">0đ</span></div>
               <div class="bill-row"><span class="label">Database (Supabase free tier)</span><span class="cost green">0đ</span></div>
             </div>
-            <div class="bill-total"><span class="label">Tổng / mãi mãi</span><span class="cost green">1.500.000đ</span></div>
-            <div class="savings-badge">💰 Tiết kiệm 28.500.000đ trong 5 năm</div>
+            <div class="bill-total"><span class="label">Tổng / mãi mãi</span><span class="cost green" data-count="1500000" data-suffix="đ">1.500.000đ</span></div>
+            <div class="savings-badge">💰 Tiết kiệm <span data-count="28500000" data-suffix="đ">28.500.000đ</span> trong 5 năm</div>
           </div>
         </div>
       </div>
@@ -509,6 +587,410 @@ footer{border-top:1px solid var(--border);padding:40px 0}
   <div class="footer-copy">© 2026 <strong>1nguoi.com</strong> — Build bởi 1 người, giải phóng bạn khỏi phí tháng.</div>
   <div class="footer-links"><a href="https://zalo.me/">Zalo</a><a href="https://facebook.com/">Facebook</a><a href="mailto:hello@1nguoi.com">Email</a></div>
 </div></div></footer>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- WOW LAYER — libraries (CDN) + engine            -->
+<!-- ═══════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var D = document, W = window;
+  var qs = function (s, c) { return (c || D).querySelector(s); };
+  var qsa = function (s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); };
+
+  var reduce = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch  = W.matchMedia('(hover: none), (pointer: coarse)').matches;
+  var mobile = W.innerWidth < 768;
+  var hasGSAP = !!W.gsap;
+  var hasST   = !!(W.gsap && W.ScrollTrigger);
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    initCursor(); initNav(); initProgress(); initSmooth();
+    initWebGL(); initReveals(); heroIntro();
+    initMagnetic(); initTilt(); initSpotlight(); initCounters();
+    if (hasST) ScrollTrigger.refresh();
+  }
+
+  /* ---------------- PRELOADER ---------------- */
+  (function preloader() {
+    var pl = D.getElementById('preloader');
+    if (!pl) { start(); return; }
+    var bar = qs('.pl-bar span', pl), pct = qs('.pl-pct', pl);
+    if (reduce || !hasGSAP) { pl.style.display = 'none'; pl.classList.add('done'); start(); return; }
+
+    var p = { v: 0 }, counted = false, loaded = (D.readyState === 'complete'), done = false;
+    function finish() {
+      if (done) return; done = true;
+      pl.classList.add('done');
+      gsap.to(pl, { yPercent: -100, duration: 0.9, ease: 'power3.inOut', delay: 0.05,
+        onComplete: function () { pl.style.display = 'none'; } });
+      start();
+    }
+    gsap.to(p, { v: 100, duration: 1.1, ease: 'power1.inOut',
+      onUpdate: function () { var v = Math.round(p.v); if (bar) bar.style.width = v + '%'; if (pct) pct.textContent = String(v).padStart(3, '0') + '%'; },
+      onComplete: function () { counted = true; if (loaded) finish(); }
+    });
+    W.addEventListener('load', function () { loaded = true; if (counted) finish(); });
+    setTimeout(finish, 3500); // hard fallback
+  })();
+
+  /* ---------------- SMOOTH SCROLL (Lenis) ---------------- */
+  var lenis = null;
+  function initSmooth() {
+    if (reduce || !W.Lenis || !hasGSAP) { fallbackAnchors(); return; }
+    try {
+      lenis = new Lenis({ duration: 1.1, lerp: 0.1, smoothWheel: true, smoothTouch: false });
+      lenis.on('scroll', function () { if (hasST) ScrollTrigger.update(); });
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      bindAnchors(function (el) { lenis.scrollTo(el, { offset: -70 }); });
+    } catch (e) { fallbackAnchors(); }
+  }
+  function bindAnchors(handler) {
+    qsa('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href'); if (!id || id === '#') return;
+        var el = D.querySelector(id); if (!el) return;
+        e.preventDefault(); handler(el);
+      });
+    });
+  }
+  function fallbackAnchors() {
+    bindAnchors(function (el) { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+  }
+
+  /* ---------------- NAV ---------------- */
+  function initNav() {
+    var nav = qs('nav'); if (!nav) return;
+    var on = function () { nav.classList.toggle('scrolled', W.scrollY > 40); };
+    on(); W.addEventListener('scroll', on, { passive: true });
+  }
+
+  /* ---------------- SCROLL PROGRESS ---------------- */
+  function initProgress() {
+    var bar = D.getElementById('scroll-progress'); if (!bar) return;
+    var upd = function () {
+      var h = D.documentElement.scrollHeight - W.innerHeight;
+      var p = h > 0 ? W.scrollY / h : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    upd(); W.addEventListener('scroll', upd, { passive: true }); W.addEventListener('resize', upd);
+  }
+
+  /* ---------------- CUSTOM CURSOR ---------------- */
+  function initCursor() {
+    if (touch || reduce) return;
+    var dot = qs('.cursor-dot'), ring = qs('.cursor-ring');
+    if (!dot || !ring) return;
+    D.body.classList.add('has-cursor');
+    var mx = W.innerWidth / 2, my = W.innerHeight / 2, rx = mx, ry = my;
+    dot.style.opacity = ring.style.opacity = 1;
+    W.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+    }, { passive: true });
+    (function loop() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+    qsa('a,button,.price-card,.pain-card,.proof-card,.bill-card,.flip-card,.step-card,.trust-card').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { ring.classList.add('hover'); });
+      el.addEventListener('mouseleave', function () { ring.classList.remove('hover'); });
+    });
+    D.addEventListener('mouseleave', function () { dot.style.opacity = ring.style.opacity = 0; });
+    D.addEventListener('mouseenter', function () { dot.style.opacity = ring.style.opacity = 1; });
+  }
+
+  /* ---------------- MAGNETIC BUTTONS ---------------- */
+  function initMagnetic() {
+    if (touch || reduce || !hasGSAP) return;
+    qsa('.btn-primary,.nav-cta').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        gsap.to(btn, { x: (e.clientX - (r.left + r.width / 2)) * 0.35, y: (e.clientY - (r.top + r.height / 2)) * 0.35, duration: 0.4, ease: 'power3.out' });
+      });
+      btn.addEventListener('mouseleave', function () { gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1,0.3)' }); });
+    });
+  }
+
+  /* ---------------- 3D TILT ---------------- */
+  function initTilt() {
+    if (touch || reduce || !W.VanillaTilt) return;
+    var els = qsa('.bill-card,.price-card');
+    if (els.length) VanillaTilt.init(els, { max: 7, speed: 500, scale: 1.015, perspective: 1200, glare: false });
+  }
+
+  /* ---------------- SPOTLIGHT ---------------- */
+  function initSpotlight() {
+    if (touch) return;
+    qsa('.pain-card,.flip-card,.step-card,.price-card,.proof-card,.trust-card').forEach(function (card) {
+      var s = D.createElement('span'); s.className = 'spotlight';
+      card.appendChild(s); card.classList.add('card-has-spot');
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        s.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        s.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+  }
+
+  /* ---------------- SCROLL REVEALS ---------------- */
+  function revealEach(selector, y) {
+    qsa(selector).forEach(function (el) {
+      gsap.set(el, { opacity: 0, y: y == null ? 30 : y });
+      ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true,
+        onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }); } });
+    });
+  }
+  function revealBatch(selector, y) {
+    var els = qsa(selector); if (!els.length) return;
+    gsap.set(els, { opacity: 0, y: y == null ? 48 : y });
+    ScrollTrigger.batch(els, { start: 'top 88%', once: true,
+      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true }); } });
+  }
+  function initReveals() {
+    if (!hasST) return; // no JS hiding => content stays visible
+    revealEach('.section-label, .section-title, .section-desc');
+    revealEach('.interest-content h2, .interest-content > p, .interest-content .btn-primary');
+    revealEach('.cta-urgency, .cta-content h2, .cta-content > p, .cta-actions');
+    revealBatch('.stat-item', 24);
+    revealBatch('.pain-card');
+    revealBatch('.flip-card');
+    revealBatch('.step-card');
+    revealBatch('.price-card');
+    revealBatch('.proof-card');
+    revealBatch('.trust-card');
+  }
+
+  /* ---------------- HERO ENTRANCE ---------------- */
+  function splitWords(el) {
+    var out = [], nodes = Array.prototype.slice.call(el.childNodes);
+    el.innerHTML = '';
+    nodes.forEach(function (node) {
+      if (node.nodeType === 3) {
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (part === '') return;
+          if (/^\s+$/.test(part)) { el.appendChild(D.createTextNode(part)); }
+          else { var s = D.createElement('span'); s.className = 'word'; s.textContent = part; el.appendChild(s); out.push(s); }
+        });
+      } else if (node.nodeName === 'BR') { el.appendChild(node); }
+      else if (node.nodeType === 1) { node.classList.add('word'); el.appendChild(node); out.push(node); }
+      else { el.appendChild(node); }
+    });
+    return out;
+  }
+  function heroIntro() {
+    if (reduce || !hasGSAP) return; // visible by default
+    var h1 = qs('.hero h1'), words = h1 ? splitWords(h1) : [];
+    var badge = qs('.pain-badge'), desc = qs('.hero-desc'), actions = qs('.hero-actions'), visual = qs('.hero-visual');
+    if (badge)   gsap.set(badge,   { opacity: 0, y: 20 });
+    if (words.length) gsap.set(words, { opacity: 0, y: 28, filter: 'blur(6px)' });
+    if (desc)    gsap.set(desc,    { opacity: 0, y: 24 });
+    if (actions) gsap.set(actions, { opacity: 0, y: 24 });
+    if (visual)  gsap.set(visual,  { opacity: 0, y: 40, scale: 0.96 });
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (badge)   tl.to(badge,   { opacity: 1, y: 0, duration: 0.6 });
+    if (words.length) tl.to(words, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, stagger: 0.045 }, '-=0.2');
+    if (desc)    tl.to(desc,    { opacity: 1, y: 0, duration: 0.7 }, '-=0.45');
+    if (actions) tl.to(actions, { opacity: 1, y: 0, duration: 0.7 }, '-=0.5');
+    if (visual)  tl.to(visual,  { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: 'power4.out' }, '-=0.7');
+  }
+
+  /* ---------------- COUNT-UP ---------------- */
+  function initCounters() {
+    if (reduce || !hasST) return; // leave static numbers
+    qsa('[data-count]').forEach(function (el) {
+      var target = +el.dataset.count, suffix = el.dataset.suffix || '';
+      ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: function () {
+        var o = { v: 0 };
+        gsap.to(o, { v: target, duration: 1.6, ease: 'power2.out',
+          onUpdate: function () { el.textContent = Math.round(o.v).toLocaleString('vi-VN') + suffix; } });
+      } });
+    });
+  }
+
+  /* ---------------- WEBGL HERO ---------------- */
+  function initWebGL() {
+    if (reduce || !W.THREE) return;
+    var canvas = D.getElementById('hero-canvas'), hero = qs('.hero');
+    if (!canvas || !hero) return;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !mobile, alpha: true, powerPreference: 'high-performance' }); }
+    catch (e) { canvas.style.display = 'none'; return; }
+
+    var size = function () { return { w: hero.clientWidth, h: hero.clientHeight }; };
+    var s = size(), w = s.w, h = s.h;
+    renderer.setPixelRatio(Math.min(W.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    renderer.setSize(w, h, false);
+    renderer.autoClear = false;
+    renderer.setClearColor(0x000000, 0);
+
+    // ----- Background aurora (fullscreen shader) -----
+    var bgScene = new THREE.Scene();
+    var bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    var auroraMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uColorA: { value: new THREE.Color(0xff5a3c) },
+        uColorB: { value: new THREE.Color(0x00dca5) },
+        uColorC: { value: new THREE.Color(0xa78bfa) },
+        uBg: { value: new THREE.Color(0x07070e) }
+      },
+      vertexShader: [
+        'varying vec2 vUv;',
+        'void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }'
+      ].join('\n'),
+      fragmentShader: [
+        'precision highp float;',
+        'varying vec2 vUv;',
+        'uniform float uTime; uniform vec2 uMouse;',
+        'uniform vec3 uColorA, uColorB, uColorC, uBg;',
+        'vec2 hash(vec2 p){ p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3))); return -1.0+2.0*fract(sin(p)*43758.5453123); }',
+        'float noise(vec2 p){',
+        '  const float K1=0.366025404, K2=0.211324865;',
+        '  vec2 i=floor(p+(p.x+p.y)*K1);',
+        '  vec2 a=p-i+(i.x+i.y)*K2;',
+        '  float m=step(a.y,a.x); vec2 o=vec2(m,1.0-m);',
+        '  vec2 b=a-o+K2; vec2 c=a-1.0+2.0*K2;',
+        '  vec3 h=max(0.5-vec3(dot(a,a),dot(b,b),dot(c,c)),0.0);',
+        '  vec3 n=h*h*h*h*vec3(dot(a,hash(i)),dot(b,hash(i+o)),dot(c,hash(i+1.0)));',
+        '  return dot(n,vec3(70.0));',
+        '}',
+        'float fbm(vec2 p){ float v=0.0,a=0.5; mat2 m=mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<5;i++){ v+=a*noise(p); p=m*p; a*=0.5; } return v; }',
+        'void main(){',
+        '  vec2 uv=vUv; vec2 p=uv*3.0; float t=uTime*0.06;',
+        '  vec2 q=vec2(fbm(p+t), fbm(p+vec2(5.2,1.3)-t));',
+        '  vec2 r=vec2(fbm(p+4.0*q+vec2(1.7,9.2)+t*1.2), fbm(p+4.0*q+vec2(8.3,2.8)-t));',
+        '  float f=fbm(p+4.0*r);',
+        '  float md=distance(uv,uMouse*0.5+0.5); f+=0.15*smoothstep(0.6,0.0,md);',
+        '  vec3 col=uBg;',
+        '  col=mix(col,uColorC,clamp(f*f*1.4,0.0,1.0));',
+        '  col=mix(col,uColorA,clamp(length(r)*0.9,0.0,1.0));',
+        '  col=mix(col,uColorB,clamp(q.x*0.7+0.2,0.0,1.0));',
+        '  col=mix(uBg,col,0.55);',
+        '  float vig=smoothstep(1.15,0.25,length((uv-0.5)*vec2(1.3,1.0))); col*=vig;',
+        '  col+=hash(uv*(uTime+1.0)).x*0.015;',
+        '  gl_FragColor=vec4(col,1.0);',
+        '}'
+      ].join('\n')
+    });
+    bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), auroraMat));
+
+    // ----- Particle field -----
+    var mainScene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 100);
+    camera.position.z = 6;
+
+    var COUNT = mobile ? 900 : 2600;
+    var pos = new Float32Array(COUNT * 3), scl = new Float32Array(COUNT), col = new Float32Array(COUNT * 3);
+    var palette = [[1.0, 0.353, 0.235], [0.0, 0.863, 0.647], [0.655, 0.545, 0.98], [0.22, 0.74, 0.97]];
+    for (var i = 0; i < COUNT; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 16;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+      scl[i] = Math.random() * 0.8 + 0.2;
+      var c = palette[(Math.random() * palette.length) | 0];
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    var pgeo = new THREE.BufferGeometry();
+    pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pgeo.setAttribute('aScale', new THREE.BufferAttribute(scl, 1));
+    pgeo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+    var pmat = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 }, uSize: { value: mobile ? 70 : 110 } },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: [
+        'uniform float uTime, uSize;',
+        'attribute float aScale; attribute vec3 aColor;',
+        'varying vec3 vColor; varying float vA;',
+        'void main(){',
+        '  vColor=aColor; vec3 p=position;',
+        '  p.x+=sin(uTime*0.3+position.y*0.6)*0.25;',
+        '  p.y+=cos(uTime*0.4+position.x*0.5)*0.25;',
+        '  vec4 mv=modelViewMatrix*vec4(p,1.0);',
+        '  gl_Position=projectionMatrix*mv;',
+        '  gl_PointSize=uSize*aScale*(1.0/-mv.z);',
+        '  vA=aScale;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'varying vec3 vColor; varying float vA;',
+        'void main(){',
+        '  float d=length(gl_PointCoord-0.5);',
+        '  float a=smoothstep(0.5,0.0,d);',
+        '  gl_FragColor=vec4(vColor,a*vA*0.85);',
+        '}'
+      ].join('\n')
+    });
+    var points = new THREE.Points(pgeo, pmat);
+    mainScene.add(points);
+
+    // ----- Floating wireframe shapes -----
+    var shapes = [], shapeColors = [0xff5a3c, 0x00dca5, 0xa78bfa];
+    for (var k = 0; k < 3; k++) {
+      var mesh = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1, 0),
+        new THREE.MeshBasicMaterial({ color: shapeColors[k], wireframe: true, transparent: true, opacity: 0.18 })
+      );
+      mesh.position.set((k - 1) * 4.2, (Math.random() - 0.5) * 3, -1 - Math.random() * 2);
+      mesh.scale.setScalar(0.8 + Math.random() * 0.7);
+      mainScene.add(mesh); shapes.push(mesh);
+    }
+
+    // ----- Interaction + loop -----
+    var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      mouse.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      mouse.ty = -(((e.clientY - r.top) / r.height) * 2 - 1);
+    }, { passive: true });
+
+    var visible = true;
+    if ('IntersectionObserver' in W) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+    }
+    var clock = new THREE.Clock();
+    (function tick() {
+      requestAnimationFrame(tick);
+      if (!visible) return;
+      var t = clock.getElapsedTime();
+      mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+      auroraMat.uniforms.uTime.value = t;
+      auroraMat.uniforms.uMouse.value.set(mouse.x, mouse.y);
+      pmat.uniforms.uTime.value = t;
+      points.rotation.y = t * 0.02 + mouse.x * 0.15;
+      points.rotation.x = mouse.y * 0.1;
+      for (var j = 0; j < shapes.length; j++) {
+        shapes[j].rotation.x = t * 0.06 * (j + 1);
+        shapes[j].rotation.y = t * 0.05 * (j + 1);
+        shapes[j].position.y += Math.sin(t * 0.6 + j) * 0.002;
+      }
+      camera.position.x += (mouse.x * 0.6 - camera.position.x) * 0.04;
+      camera.position.y += (mouse.y * 0.4 - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
+      renderer.clear();
+      renderer.render(bgScene, bgCam);
+      renderer.render(mainScene, camera);
+    })();
+
+    W.addEventListener('resize', function () {
+      var n = size(); w = n.w; h = n.h;
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    });
+  }
+});
+</script>
 
 </body>
 </html>
