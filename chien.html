@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js')</script>
+<title>Nguyễn Huy Chiến — Người xây dựng một người</title>
+<meta name="description" content="Nguyễn Huy Chiến — Trợ lý Giám đốc kiêm developer nội bộ duy nhất tại Rồng Vàng Hoàng Gia. Nơi tinh hoa bản Việt gặp tư duy hệ thống. Xây dựng công khai tại 1nguoi.com.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* Heritage — Đông */
+  --lacquer-0:#0c0605;--lacquer-1:#160a08;--lacquer-2:#22100c;
+  --oxblood:#4a0f0c;--oxblood-deep:#360a08;
+  --ivory:#f3ead7;--ivory-dim:#c8b694;--ivory-faint:#94815f;
+  --brass:#c9a86a;--brass-bright:#eccf95;--brass-deep:#8c6d3c;
+  --vermilion:#b73a2c;--vermilion-bright:#cd4a38;
+  /* Precision — Tây */
+  --navy-0:#060d1a;--navy-1:#0a1428;--navy-2:#10203f;
+  --blue:#003d9b;--blue-bright:#2f6df0;--blue-accent:#6aa6ff;
+  --snow:#eef4ff;--slate:#93a8c9;
+  /* type */
+  --serif:'Playfair Display','Be Vietnam Pro',serif;
+  --body:'Be Vietnam Pro',sans-serif;
+  --tech:'Manrope','Be Vietnam Pro',sans-serif;
+  --gold-foil:linear-gradient(100deg,#8c6d3c 0%,#c9a86a 22%,#f6e8c4 40%,#eccf95 50%,#f6e8c4 60%,#c9a86a 78%,#8c6d3c 100%);
+}
+html{scroll-behavior:smooth}
+body{background:var(--lacquer-0);color:var(--ivory);font-family:var(--body);line-height:1.75;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+::selection{background:var(--brass);color:var(--lacquer-0)}
+
+/* ---------- atmospheric background ---------- */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg-warm,#bg-cool{position:absolute;inset:0}
+#bg-warm{background:
+  radial-gradient(120% 80% at 78% 8%,rgba(74,15,12,.65),transparent 55%),
+  radial-gradient(90% 70% at 12% 92%,rgba(140,109,60,.10),transparent 55%),
+  linear-gradient(180deg,#0c0605 0%,#160a08 45%,#0c0605 100%)}
+#bg-cool{opacity:0;background:
+  radial-gradient(120% 80% at 80% 10%,rgba(0,61,155,.40),transparent 55%),
+  radial-gradient(90% 70% at 10% 90%,rgba(47,109,240,.14),transparent 55%),
+  linear-gradient(180deg,#060d1a 0%,#0a1428 50%,#060d1a 100%)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9996;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- seal symbol ---------- */
+.seal-svg{display:block;width:100%;height:100%;overflow:visible}
+.seal-mono{font-family:var(--serif);font-weight:800;fill:url(#sealGold);}
+.seal-cap{font-family:var(--tech);font-weight:700;letter-spacing:6px;fill:#f0dcb0}
+.seal-pearl{filter:drop-shadow(0 0 6px rgba(246,232,196,.7))}
+
+/* ---------- preloader ---------- */
+#preloader{display:none}
+.js #preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;background:var(--lacquer-0)}
+#preloader .pl-seal{width:140px;height:140px;position:relative}
+#preloader .stamp-ink{position:absolute;inset:-40%;border-radius:50%;background:radial-gradient(circle,rgba(183,58,44,.5),transparent 60%);opacity:0;transform:scale(.2)}
+#preloader .pl-name{font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:5px;text-transform:uppercase;color:var(--ivory-dim);opacity:0}
+#preloader .pl-line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
+
+/* ---------- custom cursor ---------- */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0}
+.cur-dot{width:5px;height:5px;background:var(--brass-bright)}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(201,168,106,.6);transition:width .3s,height .3s,background .3s,border-color .3s}
+.cur-ring.on{width:58px;height:58px;background:rgba(201,168,106,.07);border-color:rgba(236,207,149,.9)}
+body.cur a,body.cur button{cursor:none}body.cur{cursor:none}
+
+/* ---------- scroll progress ---------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--brass-deep),var(--brass-bright));z-index:9997}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:120;padding:20px 0;transition:padding .4s,background .4s,border-color .4s}
+nav.scrolled{padding:12px 0;background:rgba(12,6,5,.72);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(201,168,106,.16)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;font-family:var(--serif);font-weight:600;font-size:1.02rem;letter-spacing:.5px}
+.brand .mk{width:34px;height:34px;flex:0 0 34px}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:.74rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--ivory-faint);font-weight:500;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--brass);transition:right .35s ease}
+.nav-links a:hover{color:var(--ivory)}.nav-links a:hover::after{right:0}
+.nav-cta{padding:9px 20px;border:1px solid rgba(201,168,106,.45);border-radius:2px;color:var(--brass-bright)!important}
+.nav-cta::after{display:none}
+.nav-cta:hover{background:rgba(201,168,106,.1)}
+
+/* ---------- shared typographic atoms ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--tech);font-size:.7rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--brass);margin-bottom:26px}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--brass);opacity:.7}
+.eyebrow.center{justify-content:center}
+.eyebrow.center::after{content:'';width:34px;height:1px;background:var(--brass);opacity:.7}
+h2.title{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.5px}
+.lead{color:var(--ivory-dim);font-size:1.08rem;line-height:1.95;font-weight:300}
+.foil{background:var(--gold-foil);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:foil 7s linear infinite}
+@keyframes foil{to{background-position:-200% center}}
+.italic{font-family:var(--serif);font-style:italic;font-weight:400}
+.section{padding:130px 0;position:relative}
+.divider{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 0;color:var(--brass)}
+.divider .ln{height:1px;width:120px;background:linear-gradient(90deg,transparent,var(--brass));transform:scaleX(0);transform-origin:right}
+.divider .ln.r{background:linear-gradient(90deg,var(--brass),transparent);transform-origin:left}
+.divider .gem{font-size:.7rem;letter-spacing:4px;opacity:.85}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 90px;position:relative}
+.hero-frame{position:absolute;inset:24px;border:1px solid rgba(201,168,106,.14);pointer-events:none;z-index:1}
+.hero-frame i{position:absolute;width:22px;height:22px;border:1px solid var(--brass);opacity:.55}
+.hero-frame i.tl{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.hero-frame i.tr{top:-1px;right:-1px;border-left:0;border-bottom:0}
+.hero-frame i.bl{bottom:-1px;left:-1px;border-right:0;border-top:0}
+.hero-frame i.br{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3rem,7vw,5.6rem);line-height:1.0;letter-spacing:-1.5px;margin:10px 0 24px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block}
+.hero .sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.15rem,2.2vw,1.6rem);color:var(--ivory);margin-bottom:28px;opacity:.92}
+.hero .desc{max-width:520px;color:var(--ivory-dim);font-size:1.02rem;line-height:1.95;margin-bottom:38px;font-weight:300}
+.hero .desc b{color:var(--ivory);font-weight:500}
+.hero-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--tech);font-size:.82rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:15px 30px;border-radius:2px;transition:all .35s;cursor:pointer;border:1px solid transparent}
+.btn-gold{background:linear-gradient(135deg,#c9a86a,#8c6d3c);color:#1a0a08;box-shadow:0 10px 34px rgba(140,109,60,.25)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(201,168,106,.35)}
+.btn-ghost{border-color:rgba(201,168,106,.4);color:var(--brass-bright)}
+.btn-ghost:hover{background:rgba(201,168,106,.08);border-color:var(--brass)}
+.hero-seal{position:relative;aspect-ratio:1;max-width:420px;margin-left:auto;width:100%}
+.hero-seal .halo{position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(183,58,44,.22),transparent 62%);filter:blur(8px)}
+.hero-seal .ring{position:absolute;inset:-3%;border:1px dashed rgba(201,168,106,.28);border-radius:50%;animation:spin 80s linear infinite}
+.hero-seal .seal-host{position:absolute;inset:8%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-cue{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ivory-faint);font-family:var(--tech);font-size:.66rem;letter-spacing:3px;text-transform:uppercase;z-index:3}
+.scroll-cue .bar{width:1px;height:46px;background:linear-gradient(var(--brass),transparent);position:relative;overflow:hidden}
+.scroll-cue .bar::after{content:'';position:absolute;top:-50%;left:0;width:100%;height:50%;background:var(--brass-bright);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{top:-50%}60%,100%{top:100%}}
+
+/* ---------- Đông–Tây duality ---------- */
+.duality{display:grid;grid-template-columns:1fr 1px 1fr;gap:0;margin-top:64px;border:1px solid rgba(201,168,106,.16)}
+.duality .col{padding:48px 46px}
+.duality .axis{background:linear-gradient(180deg,transparent,rgba(201,168,106,.5),transparent);position:relative}
+.duality .axis::after{content:'☯';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.4rem;color:var(--brass);background:var(--lacquer-0);padding:8px 4px}
+.col .tag{font-family:var(--tech);font-size:.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+.col h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin-bottom:18px}
+.col p{color:var(--ivory-dim);font-size:.98rem;line-height:1.9}
+.col .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{font-family:var(--tech);font-size:.72rem;letter-spacing:.5px;padding:6px 13px;border:1px solid rgba(201,168,106,.28);border-radius:2px;color:var(--ivory-dim)}
+.duality-quote{text-align:center;margin-top:54px;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.5;max-width:780px;margin-left:auto;margin-right:auto}
+
+/* ---------- role ---------- */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:24px}
+.role p{color:var(--ivory-dim);font-size:1.05rem;line-height:2;margin-bottom:18px}
+.role p b{color:var(--ivory);font-weight:500}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,168,106,.16);border:1px solid rgba(201,168,106,.16)}
+.stat{background:var(--lacquer-1);padding:34px 28px;text-align:center}
+.stat .v{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1;color:var(--brass-bright)}
+.stat .v small{font-size:1rem}
+.stat .k{font-family:var(--tech);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--ivory-faint);margin-top:10px}
+
+/* ---------- works ---------- */
+.works{display:flex;flex-direction:column;gap:26px;margin-top:30px}
+.work{position:relative;border:1px solid rgba(201,168,106,.18);background:linear-gradient(135deg,rgba(74,15,12,.30),rgba(22,16,12,.5));padding:46px 48px;overflow:hidden;transition:border-color .4s,transform .4s}
+.work::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brass);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.work:hover{transform:translateY(-3px);border-color:rgba(201,168,106,.4)}
+.work:hover::before{transform:scaleY(1)}
+.work .wk-top{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.work h3{font-family:var(--serif);font-weight:700;font-size:1.7rem}
+.work .wk-tag{font-family:var(--tech);font-size:.68rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass);border:1px solid rgba(201,168,106,.3);padding:5px 12px;border-radius:2px;white-space:nowrap}
+.work p{color:var(--ivory-dim);font-size:1rem;line-height:1.9;max-width:760px}
+.work .wk-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-family:var(--tech);font-size:.78rem;letter-spacing:1px;color:var(--brass-bright)}
+.work .wk-link .ar{transition:transform .3s}
+.work:hover .wk-link .ar{transform:translateX(5px)}
+/* precision variant — npp.sale */
+.work.precision{font-family:var(--tech);background:linear-gradient(135deg,rgba(0,61,155,.18),rgba(10,20,40,.7));border-color:rgba(106,166,255,.22)}
+.work.precision::before{background:var(--blue-bright)}
+.work.precision:hover{border-color:rgba(106,166,255,.5)}
+.work.precision h3{font-family:var(--tech);font-weight:800;letter-spacing:-.5px;color:var(--snow)}
+.work.precision p{color:var(--slate)}
+.work.precision .wk-tag{color:var(--blue-accent);border-color:rgba(106,166,255,.35)}
+.work.precision .wk-link{color:var(--blue-accent)}
+.work.precision .wk-grid{position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(106,166,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(106,166,255,.06) 1px,transparent 1px);background-size:34px 34px;
+  mask-image:radial-gradient(ellipse 60% 100% at 90% 0%,#000,transparent 70%)}
+
+/* ---------- philosophy ---------- */
+.philo{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.bagua{position:relative;width:300px;height:300px;margin:0 auto}
+.bagua .rim{position:absolute;inset:0;border:1px solid rgba(201,168,106,.3);border-radius:50%;animation:spin 90s linear infinite}
+.bagua .rim.in{inset:34px;border-style:dashed;border-color:rgba(201,168,106,.2);animation-duration:60s;animation-direction:reverse}
+.bagua .tg{position:absolute;top:50%;left:50%;font-size:1.5rem;color:var(--brass);transform-origin:0 0}
+.bagua .core{position:absolute;inset:40%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--brass-bright);text-shadow:0 0 18px rgba(236,207,149,.4)}
+.philo .lead b{color:var(--ivory);font-weight:500}
+.philo .sig{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--brass-bright)}
+
+/* ---------- contact ---------- */
+.contact{text-align:center}
+.contact h2{margin-bottom:22px}
+.contact .lead{max-width:600px;margin:0 auto 42px}
+.links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.lk{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:1px solid rgba(201,168,106,.3);border-radius:2px;font-family:var(--tech);font-size:.82rem;letter-spacing:.5px;color:var(--ivory);transition:all .35s}
+.lk:hover{background:rgba(201,168,106,.1);border-color:var(--brass);transform:translateY(-2px)}
+.lk .d{color:var(--ivory-faint)}
+footer{border-top:1px solid rgba(201,168,106,.16);padding:40px 0;margin-top:40px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .fmk{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:.95rem;color:var(--ivory-dim)}
+footer .fmk .mk{width:30px;height:30px}
+footer .cp{font-size:.76rem;color:var(--ivory-faint);font-family:var(--tech);letter-spacing:.5px}
+
+/* ---------- reveal init states (JS on) ---------- */
+.js [data-reveal]{opacity:0}
+html.no-anim [data-reveal]{opacity:1!important}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-seal{max-width:300px;margin:0 auto;order:-1}
+  .role-grid{grid-template-columns:1fr;gap:36px}
+  .philo{grid-template-columns:1fr;gap:44px}
+  .duality{grid-template-columns:1fr}
+  .duality .axis{display:none}
+  .duality .col{padding:38px 30px;border-bottom:1px solid rgba(201,168,106,.16)}
+  .nav-links a:not(.nav-cta){display:none}
+}
+@media(max-width:560px){
+  .wrap{padding:0 22px}.section{padding:90px 0}
+  .work{padding:34px 26px}.stats{grid-template-columns:1fr}
+  h2.title{font-size:1.9rem}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+  #preloader{display:none!important}.cur-dot,.cur-ring{display:none!important}
+  .js [data-reveal]{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== reusable seal symbol ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sealRed" cx="42%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#cd4a38"/><stop offset="60%" stop-color="#b73a2c"/><stop offset="100%" stop-color="#8f2a20"/>
+    </radialGradient>
+    <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8c6d3c"/><stop offset="45%" stop-color="#eccf95"/><stop offset="100%" stop-color="#c9a86a"/>
+    </linearGradient>
+    <symbol id="seal" viewBox="0 0 360 360">
+      <rect x="14" y="14" width="332" height="332" rx="30" fill="url(#sealRed)"/>
+      <rect x="14" y="14" width="332" height="332" rx="30" fill="none" stroke="url(#sealGold)" stroke-width="3"/>
+      <rect x="30" y="30" width="300" height="300" rx="20" fill="none" stroke="#f0dcb0" stroke-width="1" opacity=".7"/>
+      <rect x="40" y="40" width="280" height="280" rx="16" fill="none" stroke="#f0dcb0" stroke-width="1.4" opacity=".45"/>
+      <!-- corner cloud scrolls -->
+      <g stroke="#f0dcb0" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8">
+        <g transform="translate(58,58)"><path d="M0 14 C0 2 16 -4 22 6 C27 14 18 22 11 17 C6 13 9 7 14 9"/></g>
+        <g transform="translate(302,58) scale(-1,1)"><path d="M0 14 C0 2 16 -4 22 6 C27 14 18 22 11 17 C6 13 9 7 14 9"/></g>
+        <g transform="translate(58,302) scale(1,-1)"><path d="M0 14 C0 2 16 -4 22 6 C27 14 18 22 11 17 C6 13 9 7 14 9"/></g>
+        <g transform="translate(302,302) scale(-1,-1)"><path d="M0 14 C0 2 16 -4 22 6 C27 14 18 22 11 17 C6 13 9 7 14 9"/></g>
+      </g>
+      <!-- flaming pearl (nhật nguyệt) with rays -->
+      <g class="seal-pearl"><circle cx="180" cy="96" r="13" fill="#f6e8c4"/>
+        <g stroke="#f0dcb0" stroke-width="2.2" stroke-linecap="round" opacity=".9">
+          <path d="M180 75 l0 -11 M165 79 l-7 -9 M195 79 l7 -9 M155 92 l-10 -5 M205 92 l10 -5"/>
+        </g></g>
+      <!-- twin cloud scrolls cradling the monogram -->
+      <g stroke="url(#sealGold)" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".92">
+        <path d="M120 150 c0 -12 18 -16 22 -4 c2 7 -6 11 -10 6"/>
+        <path d="M240 150 c0 -12 -18 -16 -22 -4 c-2 7 6 11 10 6"/>
+      </g>
+      <!-- monogram + year -->
+      <text class="seal-mono" x="180" y="246" font-size="120" text-anchor="middle">C</text>
+      <text class="seal-cap" x="180" y="296" font-size="15" text-anchor="middle">2015</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== atmosphere ===== -->
+<div id="bg"><div id="bg-warm"></div><div id="bg-cool"></div></div>
+<div class="grain"></div>
+
+<!-- ===== preloader ===== -->
+<div id="preloader">
+  <div class="pl-seal"><div class="stamp-ink"></div><svg class="seal-svg"><use href="#seal"/></svg></div>
+  <div class="pl-line"></div>
+  <div class="pl-name">Nguyễn Huy Chiến</div>
+</div>
+
+<!-- ===== cursor + progress ===== -->
+<div class="cur-dot"></div><div class="cur-ring"></div>
+<div id="prog"></div>
+
+<!-- ===== nav ===== -->
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="mk"><svg class="seal-svg"><use href="#seal"/></svg></span><span>Nguyễn Huy Chiến</span></a>
+    <div class="nav-links">
+      <a href="#con-nguoi">Con người</a>
+      <a href="#vai-tro">Vai trò</a>
+      <a href="#tac-pham">Tác phẩm</a>
+      <a href="#triet-ly">Triết lý</a>
+      <a href="#lien-he" class="nav-cta">Liên hệ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== hero ===== -->
+<header class="hero" id="top">
+  <div class="hero-frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow" data-reveal>Người xây dựng theo mô hình một người · từ 2015</div>
+        <h1>
+          <span class="ln"><span class="foil" data-hero="1">Nguyễn</span></span>
+          <span class="ln"><span class="foil" data-hero="2">Huy Chiến</span></span>
+        </h1>
+        <p class="sub" data-reveal>Nơi tinh hoa bản Việt gặp tư duy hệ thống.</p>
+        <p class="desc" data-reveal>
+          <b>Trợ lý Giám đốc</b> kiêm <b>developer nội bộ duy nhất</b> tại Rồng Vàng Hoàng Gia.
+          Xây dựng công khai tại <b>1nguoi.com</b> — mỗi sản phẩm là một tác phẩm thủ công,
+          vận hành bằng hệ thống.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a href="#tac-pham" class="btn btn-gold">Xem tác phẩm</a>
+          <a href="#lien-he" class="btn btn-ghost">Kết nối</a>
+        </div>
+      </div>
+      <div class="hero-seal" data-reveal>
+        <div class="halo"></div>
+        <div class="ring"></div>
+        <div class="seal-host"><svg class="seal-svg" id="heroSeal"><use href="#seal"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Cuộn để khám phá</span><span class="bar"></span></div>
+</header>
+
+<!-- ===== con người · Đông–Tây ===== -->
+<section class="section" id="con-nguoi">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="eyebrow center" data-reveal>Con người &amp; gu thẩm mỹ</div>
+      <h2 class="title" data-reveal>Giao thoa <span class="italic foil">Đông — Tây</span></h2>
+    </div>
+    <div class="duality">
+      <div class="col" data-reveal>
+        <div class="tag">Đông · Truyền thống</div>
+        <h3>Chiều sâu di sản</h3>
+        <p>Phong thủy, nghi lễ cổ truyền, Kinh Dịch — và điếu xì gà như một nghi thức tư duy. Đề cao tinh hoa, sự tỉ mỉ và chất thủ công của văn hóa Việt.</p>
+        <div class="chips"><span class="chip">Phong thủy</span><span class="chip">Nghi lễ cổ truyền</span><span class="chip">Kinh Dịch</span><span class="chip">Xì gà</span></div>
+      </div>
+      <div class="axis"></div>
+      <div class="col" data-reveal>
+        <div class="tag">Tây · Hiện đại</div>
+        <h3>Tư duy hệ thống</h3>
+        <p>Tối giản, công nghệ hiện đại, vận hành bằng quy trình. Biến trực giác thành hệ thống, biến hệ thống thành sản phẩm chạy được.</p>
+        <div class="chips"><span class="chip">Systems thinking</span><span class="chip">Tối giản</span><span class="chip">Build in public</span><span class="chip">One-person</span></div>
+      </div>
+    </div>
+    <p class="duality-quote" data-reveal>“Sang trọng, điềm tĩnh, có chiều sâu di sản — <span class="foil">nhưng dứt khoát và hiện đại.</span>”</p>
+  </div>
+</section>
+
+<div class="divider"><span class="ln" data-reveal></span><span class="gem">❖</span><span class="ln r" data-reveal></span></div>
+
+<!-- ===== vai trò ===== -->
+<section class="section" id="vai-tro">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Vai trò hiện tại</div>
+    <h2 class="title" data-reveal style="margin-bottom:40px">Một người, <span class="italic foil">hai vai</span></h2>
+    <div class="role-grid">
+      <div class="role">
+        <p data-reveal>Tại <b>Công ty Cổ phần Hoàng Giang</b> — thương hiệu <b>Rồng Vàng Hoàng Gia (RVHG)</b> — tôi vừa là <b>Trợ lý Giám đốc</b>, vừa là <b>developer nội bộ duy nhất</b>.</p>
+        <p data-reveal>RVHG là nhà sản xuất các sản phẩm từ <b>đậu xanh</b> đạt chuẩn <b>OCOP 5 sao</b> và <b>ISO 22000:2018</b> tại Hải Phòng. Một bên tôi lo vận hành &amp; chiến lược; một bên tôi tự tay dựng phần mềm nội bộ — đúng tinh thần “một người”.</p>
+      </div>
+      <div class="stats" data-reveal>
+        <div class="stat"><div class="v">5<small>★</small></div><div class="k">OCOP</div></div>
+        <div class="stat"><div class="v">22000</div><div class="k">ISO :2018</div></div>
+        <div class="stat"><div class="v">2015</div><div class="k">Theo đuổi mô hình 1 người</div></div>
+        <div class="stat"><div class="v" data-count="21000" data-suffix="+">21.000+</div><div class="k">Follower · Chiến Thổ</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== tác phẩm ===== -->
+<section class="section" id="tac-pham">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Tác phẩm</div>
+    <h2 class="title" data-reveal>Mỗi sản phẩm, <span class="italic foil">một thế giới riêng</span></h2>
+    <div class="works">
+
+      <article class="work" data-reveal>
+        <div class="wk-top"><h3>Rồng Vàng Hoàng Gia</h3><span class="wk-tag">Modern Heritage</span></div>
+        <p>“<b style="color:var(--brass-bright);font-weight:500">Tinh Hoa Bản Việt.</b>” Hệ thị giác modern-heritage cho thực phẩm cao cấp: nền sơn son, chỉ mảnh màu đồng, họa tiết triện rồng; Playfair Display gặp Be Vietnam Pro. Câu chuyện thương hiệu neo vào chuyến Bắc tuần năm <b style="color:var(--brass-bright);font-weight:500">1918 của vua Khải Định</b> qua Hải Dương — chuyển động chậm, mượt, gợi nghi lễ.</p>
+        <span class="wk-link">Thực phẩm cao cấp · OCOP 5★ <span class="ar">→</span></span>
+      </article>
+
+      <article class="work precision" data-reveal>
+        <div class="wk-grid"></div>
+        <div class="wk-top"><h3>npp.sale</h3><span class="wk-tag">Precision Enterprise</span></div>
+        <p>Phần mềm <b style="color:var(--snow);font-weight:600">B2B quản lý phân phối</b>. Hệ thị giác “precision enterprise”: Manrope, sắc xanh <b style="color:var(--blue-accent);font-weight:600">#003d9b</b>, giao diện sạch — sắc nét — đáng tin, thiên dữ liệu. Chuyển động gọn, mạch lạc, hướng doanh nghiệp.</p>
+        <span class="wk-link">B2B SaaS · phân phối <span class="ar">→</span></span>
+      </article>
+
+      <article class="work" data-reveal>
+        <div class="wk-top"><h3>Chiến Thổ</h3><span class="wk-tag">Bất động sản</span></div>
+        <p>Trang bất động sản Hải Dương với hơn <b style="color:var(--brass-bright);font-weight:500">21.000 người theo dõi</b>. Đọc đất bằng cả phong thủy lẫn dữ liệu — nơi trực giác truyền thống và phân tích hiện đại cùng lên tiếng.</p>
+        <span class="wk-link">21k+ follower · Hải Dương <span class="ar">→</span></span>
+      </article>
+
+      <article class="work" data-reveal>
+        <div class="wk-top"><h3>1nguoi.com</h3><span class="wk-tag">Build in public</span></div>
+        <p>Hành trình “một người” xây phần mềm công khai: <b style="color:var(--brass-bright);font-weight:500">phần mềm trả một lần, sở hữu vĩnh viễn</b>. Một người xây — giải phóng người dùng khỏi phí thuê bao hằng tháng.</p>
+        <span class="wk-link">Build-in-public · phần mềm 1 lần <span class="ar">→</span></span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="ln" data-reveal></span><span class="gem">❖</span><span class="ln r" data-reveal></span></div>
+
+<!-- ===== triết lý ===== -->
+<section class="section" id="triet-ly">
+  <div class="wrap">
+    <div class="philo">
+      <div class="bagua-host" data-reveal>
+        <div class="bagua" id="bagua">
+          <div class="rim"></div><div class="rim in"></div>
+          <div class="core">☯</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" data-reveal>Triết lý</div>
+        <h2 class="title" data-reveal style="margin-bottom:26px">Mô hình <span class="italic foil">“một người”</span></h2>
+        <p class="lead" data-reveal>Theo đuổi từ <b>2015</b>: một người có thể tạo ra điều tinh hoa — khi <b>thủ công</b> được nâng đỡ bởi <b>hệ thống</b>, và <b>công nghệ</b> được dẫn dắt bởi <b>văn hóa</b>.</p>
+        <p class="sig" data-reveal>— Quân tử bất khí. Một người, vạn việc.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== liên hệ ===== -->
+<section class="section contact" id="lien-he">
+  <div class="wrap">
+    <div class="eyebrow center" data-reveal>Liên hệ</div>
+    <h2 class="title" data-reveal>Cùng kiến tạo <span class="italic foil">điều tinh hoa</span></h2>
+    <p class="lead" data-reveal>Nếu bạn trân trọng chiều sâu văn hóa và sự tỉ mỉ của hệ thống — ta sẽ hợp nhau.</p>
+    <div class="links" data-reveal>
+      <a class="lk" href="https://1nguoi.com" target="_blank" rel="noopener"><span>1nguoi.com</span><span class="d">↗</span></a>
+      <a class="lk" href="https://npp.sale" target="_blank" rel="noopener"><span>npp.sale</span><span class="d">↗</span></a>
+      <a class="lk" href="https://facebook.com/" target="_blank" rel="noopener"><span>Chiến Thổ</span><span class="d">↗</span></a>
+      <a class="lk" href="https://zalo.me/" target="_blank" rel="noopener"><span>Zalo</span><span class="d">↗</span></a>
+      <a class="lk" href="mailto:hello@1nguoi.com"><span>Email</span><span class="d">✉</span></a>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <div class="fmk"><span class="mk"><svg class="seal-svg"><use href="#seal"/></svg></span><span>Nguyễn Huy Chiến</span></div>
+      <div class="cp">© 2026 · Tinh hoa bản Việt × tư duy hệ thống · Xây bởi một người.</div>
+    </div>
+  </footer>
+</section>
+
+<!-- ===== libraries + engine ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var D = document, W = window;
+  var qs = function (s, c) { return (c || D).querySelector(s); };
+  var qsa = function (s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); };
+  var reduce = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = W.matchMedia('(hover: none),(pointer: coarse)').matches;
+  var hasGSAP = !!W.gsap, hasST = !!(W.gsap && W.ScrollTrigger);
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+
+  // bát quái trigrams placement
+  (function bagua() {
+    var host = qs('#bagua'); if (!host) return;
+    var tg = ['☰','☱','☲','☳','☴','☵','☶','☷'];
+    var R = 124;
+    for (var i = 0; i < 8; i++) {
+      var a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+      var s = D.createElement('span'); s.className = 'tg'; s.textContent = tg[i];
+      s.style.transform = 'translate(-50%,-50%) translate(' + (Math.cos(a) * R) + 'px,' + (Math.sin(a) * R) + 'px)';
+      host.querySelector('.rim').appendChild(s);
+    }
+  })();
+
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    if (!hasST) D.documentElement.classList.add('no-anim'); // libs missing -> show content
+    initCursor(); initNav(); initProgress(); initSmooth();
+    initReveals(); heroIntro(); initPalette(); initCounters(); initSealParallax();
+    if (hasST) ScrollTrigger.refresh();
+  }
+
+  /* preloader — seal stamp */
+  (function preloader() {
+    var pl = D.getElementById('preloader'); if (!pl) { start(); return; }
+    if (reduce || !hasGSAP) { pl.style.display = 'none'; start(); return; }
+    var seal = qs('.pl-seal', pl), ink = qs('.stamp-ink', pl), line = qs('.pl-line', pl), name = qs('.pl-name', pl);
+    var done = false;
+    function finish() {
+      if (done) return; done = true;
+      gsap.to(pl, { opacity: 0, duration: 0.8, ease: 'power2.inOut', delay: 0.35,
+        onComplete: function () { pl.style.display = 'none'; } });
+      start();
+    }
+    var tl = gsap.timeline({ onComplete: finish });
+    tl.from(seal, { scale: 1.5, opacity: 0, duration: 0.5, ease: 'power2.out' })
+      .to(seal, { scale: 1, duration: 0.45, ease: 'power3.in' })
+      .fromTo(ink, { scale: 0.2, opacity: 0.6 }, { scale: 1.4, opacity: 0, duration: 0.7, ease: 'power2.out' }, '-=0.1')
+      .to(line, { width: 220, duration: 0.6, ease: 'power2.inOut' }, '-=0.3')
+      .to(name, { opacity: 1, duration: 0.6 }, '-=0.3');
+    setTimeout(finish, 4000);
+  })();
+
+  /* smooth scroll */
+  var lenis = null;
+  function initSmooth() {
+    if (reduce || !W.Lenis || !hasGSAP) { anchors(function (el) { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }); return; }
+    try {
+      lenis = new Lenis({ duration: 1.3, lerp: 0.085, smoothWheel: true, smoothTouch: false });
+      lenis.on('scroll', function () { if (hasST) ScrollTrigger.update(); });
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      anchors(function (el) { lenis.scrollTo(el, { offset: -60 }); });
+    } catch (e) { anchors(function (el) { el.scrollIntoView({ behavior: 'smooth' }); }); }
+  }
+  function anchors(h) {
+    qsa('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href'); if (!id || id === '#') return;
+        var el = D.querySelector(id); if (!el) return; e.preventDefault(); h(el);
+      });
+    });
+  }
+
+  /* nav */
+  function initNav() {
+    var nav = qs('nav'); if (!nav) return;
+    var on = function () { nav.classList.toggle('scrolled', W.scrollY > 30); };
+    on(); W.addEventListener('scroll', on, { passive: true });
+  }
+
+  /* progress */
+  function initProgress() {
+    var bar = D.getElementById('prog'); if (!bar) return;
+    var upd = function () {
+      var h = D.documentElement.scrollHeight - W.innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? (W.scrollY / h).toFixed(4) : 0) + ')';
+    };
+    upd(); W.addEventListener('scroll', upd, { passive: true }); W.addEventListener('resize', upd);
+  }
+
+  /* cursor */
+  function initCursor() {
+    if (touch || reduce) return;
+    var dot = qs('.cur-dot'), ring = qs('.cur-ring'); if (!dot || !ring) return;
+    D.body.classList.add('cur');
+    var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    dot.style.opacity = ring.style.opacity = 1;
+    W.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+    }, { passive: true });
+    (function loop() { rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)'; requestAnimationFrame(loop); })();
+    qsa('a,button,.work,.stat,.chip,.lk').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { ring.classList.add('on'); });
+      el.addEventListener('mouseleave', function () { ring.classList.remove('on'); });
+    });
+    D.addEventListener('mouseleave', function () { dot.style.opacity = ring.style.opacity = 0; });
+    D.addEventListener('mouseenter', function () { dot.style.opacity = ring.style.opacity = 1; });
+  }
+
+  /* reveals — calm, ritual */
+  function initReveals() {
+    if (!hasST) return;
+    qsa('[data-reveal]').forEach(function (el) {
+      var isLine = el.classList.contains('ln');
+      gsap.set(el, isLine ? { scaleX: 0, opacity: 1 } : { opacity: 0, y: 26, filter: 'blur(4px)' });
+      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () {
+        if (isLine) gsap.to(el, { scaleX: 1, duration: 1.1, ease: 'power2.out' });
+        else gsap.to(el, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out' });
+      } });
+    });
+  }
+
+  /* hero name — mask rise */
+  function heroIntro() {
+    if (reduce || !hasGSAP) return;
+    var lines = qsa('[data-hero]');
+    if (!lines.length) return;
+    gsap.set(lines, { yPercent: 115 });
+    gsap.to(lines, { yPercent: 0, duration: 1.2, ease: 'power4.out', stagger: 0.12, delay: 0.15 });
+  }
+
+  /* palette warm -> cool -> warm across precision zone */
+  function initPalette() {
+    if (!hasST) return;
+    var cool = D.getElementById('bg-cool'), anchor = qs('.work.precision') || qs('#tac-pham');
+    if (!cool || !anchor) return;
+    gsap.timeline({ scrollTrigger: { trigger: anchor, start: 'top 80%', end: 'bottom 20%', scrub: 1 } })
+      .to(cool, { opacity: 0.85, ease: 'none' })
+      .to(cool, { opacity: 0, ease: 'none' });
+  }
+
+  /* count-up */
+  function initCounters() {
+    if (reduce || !hasST) return;
+    qsa('[data-count]').forEach(function (el) {
+      var target = +el.dataset.count, suffix = el.dataset.suffix || '';
+      ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: function () {
+        var o = { v: 0 };
+        gsap.to(o, { v: target, duration: 1.8, ease: 'power2.out',
+          onUpdate: function () { el.textContent = Math.round(o.v).toLocaleString('vi-VN') + suffix; } });
+      } });
+    });
+  }
+
+  /* seal subtle parallax to cursor */
+  function initSealParallax() {
+    if (touch || reduce || !hasGSAP) return;
+    var seal = qs('#heroSeal'); var host = qs('.hero-seal'); if (!seal || !host) return;
+    host.addEventListener('mousemove', function (e) {
+      var r = host.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / r.width;
+      var y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      gsap.to(seal, { rotateY: x * 12, rotateX: -y * 12, duration: 0.6, ease: 'power2.out', transformPerspective: 800 });
+    });
+    host.addEventListener('mouseleave', function () { gsap.to(seal, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'power2.out' }); });
+  }
+});
+</script>
+
+</body>
+</html>
