@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05080d" />
+  <meta name="description" content="AKASHIC BRAIN — hệ điều hành trí tuệ riêng giúp Claude, Codex, Antigravity và Grok làm việc như một đội thống nhất, dùng chung bối cảnh và tích luỹ kinh nghiệm trong Git." />
+  <title>AKASHIC BRAIN — Bộ não tập thể cho đội AI của bạn</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="AKASHIC BRAIN - Trang chủ">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>AKASHIC <b>BRAIN</b></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Điều hướng chính">
+      <a href="#problem">Vấn đề</a>
+      <a href="#architecture">Kiến trúc</a>
+      <a href="#console">Console</a>
+      <a href="#learning">Tự học</a>
+    </nav>
+    <a class="button button-sm button-ghost magnetic" href="#cta"><span>Đặt lịch demo</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="pulse-dot"></span> PRIVATE AI OPERATING SYSTEM</div>
+          <h1>
+            Bốn AI.<br />
+            <span class="gradient-text">Một bộ não.</span><br />
+            Càng làm càng giỏi.
+          </h1>
+          <p class="hero-lead">
+            Biến Claude, Codex, Antigravity và Grok từ bốn cửa sổ rời rạc thành một đội ngũ thống nhất — cùng quy tắc, cùng bối cảnh, cùng kho kinh nghiệm thuộc sở hữu của bạn.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary magnetic" href="#cta"><span>Khởi tạo Brain của tôi</span><i aria-hidden="true">↗</i></a>
+            <a class="button button-link" href="#architecture">Xem cách nó vận hành <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="trust-row" aria-label="Các đặc tính nổi bật">
+            <span><i>✓</i> Không trả phí API theo token</span>
+            <span><i>✓</i> Dữ liệu nằm trong Git riêng</span>
+            <span><i>✓</i> Truy cập đa thiết bị</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="120">
+          <div class="visual-halo"></div>
+          <div class="brain-stage" data-tilt data-tilt-strength="8">
+            <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+            <div class="core-ring ring-one"></div>
+            <div class="core-ring ring-two"></div>
+            <div class="core-ring ring-three"></div>
+            <div class="brain-core">
+              <span class="core-kicker">OWNED INTELLIGENCE</span>
+              <strong>GIT</strong>
+              <small>single source of truth</small>
+            </div>
+
+            <div class="agent-card agent-claude">
+              <span class="agent-icon">C</span>
+              <div><b>Claude</b><small>Orchestrator</small></div>
+              <i class="online-dot"></i>
+            </div>
+            <div class="agent-card agent-codex">
+              <span class="agent-icon">X</span>
+              <div><b>Codex</b><small>Build & Test</small></div>
+              <i class="online-dot"></i>
+            </div>
+            <div class="agent-card agent-agy">
+              <span class="agent-icon">A</span>
+              <div><b>Antigravity</b><small>Scan & Docs</small></div>
+              <i class="online-dot"></i>
+            </div>
+            <div class="agent-card agent-grok">
+              <span class="agent-icon">G</span>
+              <div><b>Grok</b><small>Parallel Lab</small></div>
+              <i class="online-dot"></i>
+            </div>
+          </div>
+          <div class="status-float status-top"><span></span> 4 agents connected</div>
+          <div class="status-float status-bottom"><b>↻</b> Brain sync · every 30 min</div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#problem" aria-label="Cuộn xuống"><span></span></a>
+    </section>
+
+    <section class="logo-strip" aria-label="Tương thích với các hệ thống AI">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>CLAUDE CODE</span><i>✦</i><span>OPENAI CODEX</span><i>✦</i><span>ANTIGRAVITY</span><i>✦</i><span>GROK BUILD</span><i>✦</i><span>GITHUB</span><i>✦</i><span>TAILSCALE</span><i>✦</i>
+          <span>CLAUDE CODE</span><i>✦</i><span>OPENAI CODEX</span><i>✦</i><span>ANTIGRAVITY</span><i>✦</i><span>GROK BUILD</span><i>✦</i><span>GITHUB</span><i>✦</i><span>TAILSCALE</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="section section-shell problem-section">
+      <div class="section-heading reveal">
+        <div class="eyebrow">VẤN ĐỀ KHÔNG NẰM Ở MODEL</div>
+        <h2>Bạn đang thuê những bộ não cực mạnh.<br /><span>Nhưng mỗi lần làm việc, chúng lại mất trí nhớ.</span></h2>
+      </div>
+
+      <div class="comparison-grid">
+        <article class="compare-card old-way reveal" data-tilt data-tilt-strength="4">
+          <div class="compare-label">CÁCH CŨ</div>
+          <h3>Mỗi AI là một hòn đảo</h3>
+          <ul>
+            <li><span>01</span> Lặp lại bối cảnh ở mọi phiên</li>
+            <li><span>02</span> Kiến thức nằm rải rác trong lịch sử chat</li>
+            <li><span>03</span> Đổi model là gần như bắt đầu lại</li>
+            <li><span>04</span> Kinh nghiệm không trở thành tài sản chung</li>
+          </ul>
+          <div class="fragment-visual" aria-hidden="true">
+            <i>C</i><i>X</i><i>A</i><i>G</i>
+            <span class="broken-line l1"></span><span class="broken-line l2"></span><span class="broken-line l3"></span>
+          </div>
+        </article>
+
+        <article class="compare-card new-way reveal" data-delay="100" data-tilt data-tilt-strength="4">
+          <div class="compare-label">VỚI AKASHIC BRAIN</div>
+          <h3>Mọi agent cùng thừa kế một trí nhớ</h3>
+          <ul>
+            <li><span>01</span> Một “hiến pháp” chung cho toàn đội</li>
+            <li><span>02</span> Bài học thật được lưu bằng evidence</li>
+            <li><span>03</span> Model nào vào cũng đọc được tri thức cũ</li>
+            <li><span>04</span> Git trở thành tài sản trí tuệ có thể audit</li>
+          </ul>
+          <div class="unified-visual" aria-hidden="true">
+            <div class="mini-core">BRAIN</div>
+            <i>C</i><i>X</i><i>A</i><i>G</i>
+            <svg viewBox="0 0 260 150" preserveAspectRatio="none">
+              <path d="M30 28 C90 30 70 72 130 75"/><path d="M230 28 C170 30 190 72 130 75"/><path d="M30 122 C90 120 70 78 130 75"/><path d="M230 122 C170 120 190 78 130 75"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="statement-section section-shell reveal">
+      <p>Model có thể đổi giá. Có thể đóng băng. Có thể biến mất.</p>
+      <h2>Trí thông minh phải nằm trong <span>tài sản của bạn</span>, không nằm trong nhà cung cấp.</h2>
+    </section>
+
+    <section id="architecture" class="section section-shell architecture-section">
+      <div class="section-heading centered reveal">
+        <div class="eyebrow">KIẾN TRÚC 3 TẦNG</div>
+        <h2>Một hệ thống đủ sâu để tạo lợi thế.<br /><span>Đủ gọn để bạn thực sự vận hành.</span></h2>
+      </div>
+
+      <div class="architecture-stack">
+        <article class="layer-card layer-one reveal" data-tilt data-tilt-strength="3">
+          <div class="layer-number">01</div>
+          <div class="layer-content">
+            <span class="layer-kicker">ONE BRAIN · MANY DEVICES</span>
+            <h3>Một nguồn chân lý, hiện diện ở mọi nơi</h3>
+            <p>Repo Brain riêng trên GitHub đồng bộ qua Mac Mini hub. MacBook, PC và điện thoại truy cập an toàn trong mạng Tailscale.</p>
+          </div>
+          <div class="layer-visual devices-visual" aria-hidden="true">
+            <div class="device mini"><span></span><b>HUB</b></div>
+            <div class="device laptop"><span></span></div>
+            <div class="device phone"><span></span></div>
+            <svg viewBox="0 0 360 150"><path d="M75 68 C130 20 200 20 282 58"/><path d="M75 72 C140 125 240 120 314 82"/></svg>
+          </div>
+        </article>
+
+        <article class="layer-card layer-two reveal" data-delay="80" data-tilt data-tilt-strength="3">
+          <div class="layer-number">02</div>
+          <div class="layer-content">
+            <span class="layer-kicker">MULTI-AGENT ORCHESTRATION</span>
+            <h3>Giao đúng việc cho đúng “chuyên gia”</h3>
+            <p>Claude giữ vai trò nhạc trưởng. Codex test và refactor. Antigravity quét codebase. Grok chạy thử nghiệm song song.</p>
+          </div>
+          <div class="layer-visual orchestra-visual" aria-hidden="true">
+            <div class="task-chip">@claude thiết kế kiến trúc</div>
+            <div class="task-chip">@codex viết test</div>
+            <div class="task-chip">@agy quét repo</div>
+            <div class="task-chip">@grok thử phương án B</div>
+          </div>
+        </article>
+
+        <article class="layer-card layer-three reveal" data-delay="160" data-tilt data-tilt-strength="3">
+          <div class="layer-number">03</div>
+          <div class="layer-content">
+            <span class="layer-kicker">SELF-IMPROVING KNOWLEDGE LOOP</span>
+            <h3>Kinh nghiệm được chắt lọc thành luật vận hành</h3>
+            <p>Lesson phải có bằng chứng. Thủ thư gộp trùng, loại rác và chỉ promote những rule đủ giá trị vào hiến pháp chung.</p>
+          </div>
+          <div class="layer-visual loop-visual" aria-hidden="true">
+            <div class="loop-core">RULES</div>
+            <span style="--i:0">Làm việc</span><span style="--i:1">Evidence</span><span style="--i:2">Distill</span><span style="--i:3">Promote</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="console" class="section section-shell console-section">
+      <div class="section-heading reveal">
+        <div class="eyebrow">BRAIN CONSOLE</div>
+        <h2>Không phải một dashboard để ngắm.<br /><span>Đây là buồng lái để giao việc cho cả đội AI.</span></h2>
+      </div>
+
+      <div class="console-wrap reveal" data-delay="100" data-tilt data-tilt-strength="2">
+        <div class="window-bar">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <span>brain.local · secure tailnet</span>
+          <div class="window-status"><i></i> System online</div>
+        </div>
+        <div class="console-ui">
+          <aside class="console-sidebar">
+            <div class="mini-brand"><span class="brand-mark"><i></i><i></i><i></i></span><b>BRAIN</b></div>
+            <nav>
+              <button class="active"><span>🎛</span> Giao việc</button>
+              <button><span>🧠</span> Duyệt <em>3</em></button>
+              <button><span>📋</span> Lesson</button>
+              <button><span>📜</span> Rules</button>
+              <button><span>⚙️</span> Chạy</button>
+            </nav>
+            <div class="repo-card"><small>ACTIVE REPOSITORY</small><b>nppv3 / main</b><span>✓ constitution linked</span></div>
+          </aside>
+          <div class="console-main">
+            <div class="console-topbar">
+              <div><b>Giao việc</b><span>4 agents available</span></div>
+              <button>＋ GitHub</button>
+            </div>
+            <div class="chat-stream" aria-live="polite">
+              <div class="chat user-chat"><span>A9</span><p><b>@claude @codex</b> audit luồng đặt hàng và đề xuất cách giảm thời gian phản hồi.</p></div>
+              <div class="chat agent-chat claude-chat"><span>C</span><div><small>CLAUDE · ORCHESTRATOR</small><p>Tôi sẽ lập bản đồ luồng hiện tại, sau đó giao Codex đo bottleneck và viết benchmark trước khi thay đổi.</p></div></div>
+              <div class="chat agent-chat codex-chat"><span>X</span><div><small>CODEX · BUILD & TEST</small><p>Đã phát hiện 2 truy vấn tuần tự có thể chạy song song. Tôi đang tạo test để khóa hành vi cũ trước khi refactor.</p></div></div>
+              <div class="memory-chip"><span>📦</span><div><b>Bản ghi nhớ đã cập nhật</b><small>Mục tiêu, quyết định và việc dang dở đã được giữ lại.</small></div></div>
+            </div>
+            <div class="composer">
+              <div class="mention-popover"><b>Chọn agent</b><span><i>C</i> Claude</span><span><i>X</i> Codex</span><span><i>A</i> Antigravity</span><span><i>G</i> Grok</span></div>
+              <span class="composer-text">@<i class="typing-caret"></i></span>
+              <button>Gửi ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-bento">
+        <article class="feature-card reveal">
+          <div class="feature-icon">@</div><h3>Hội thoại nhóm</h3><p>Tag một hoặc nhiều agent trong cùng cuộc trò chuyện. Agent vào sau đọc được toàn bộ phần trao đổi trước đó.</p>
+        </article>
+        <article class="feature-card reveal" data-delay="70">
+          <div class="feature-icon">📦</div><h3>Nén ngữ cảnh</h3><p>Cuộc trò chuyện dài được cô đọng thành bản ghi nhớ, giữ lại mục tiêu, quyết định và việc chưa xong.</p>
+        </article>
+        <article class="feature-card reveal" data-delay="140">
+          <div class="feature-icon">＋</div><h3>Nhặt bài học</h3><p>Mỗi câu trả lời có thể trở thành lesson kèm evidence — hoặc được hệ thống tự đề xuất khi đủ tín hiệu.</p>
+        </article>
+        <article class="feature-card reveal" data-delay="210">
+          <div class="feature-icon">◈</div><h3>Cắm vào mọi repo</h3><p>Clone repo, tạo repo mới và liên kết hiến pháp dùng chung trong cùng một giao diện.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="learning" class="section section-shell learning-section">
+      <div class="section-heading centered reveal">
+        <div class="eyebrow">THE LEARNING FLYWHEEL</div>
+        <h2>Model không tự thông minh lên.<br /><span>Hệ thống của bạn thì có.</span></h2>
+      </div>
+
+      <div class="flywheel reveal">
+        <div class="flywheel-orbit orbit-a"></div>
+        <div class="flywheel-orbit orbit-b"></div>
+        <div class="flywheel-core"><small>COMPOUNDING</small><strong>KNOWLEDGE</strong><span>owned by you</span></div>
+        <article class="fly-node node-1"><b>01</b><span>Làm việc thật</span><small>Agent xử lý dự án thực tế</small></article>
+        <article class="fly-node node-2"><b>02</b><span>Ghi lesson</span><small>Bắt buộc có evidence</small></article>
+        <article class="fly-node node-3"><b>03</b><span>Thủ thư distill</span><small>Gộp trùng · loại rác</small></article>
+        <article class="fly-node node-4"><b>04</b><span>Promote rule</span><small>Đưa vào hiến pháp chung</small></article>
+        <article class="fly-node node-5"><b>05</b><span>Mọi agent thừa kế</span><small>Phiên sau bắt đầu tốt hơn</small></article>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric reveal"><strong data-count="4">0</strong><span>AI agent<br />cùng một đội</span></div>
+        <div class="metric reveal" data-delay="70"><strong data-count="3">0</strong><span>tầng kiến trúc<br />liên kết</span></div>
+        <div class="metric reveal" data-delay="140"><strong data-count="5">0</strong><span>tab điều hành<br />trong Console</span></div>
+        <div class="metric reveal" data-delay="210"><strong data-count="30" data-suffix="′">0</strong><span>một lần<br />đồng bộ Git</span></div>
+      </div>
+    </section>
+
+    <section class="ownership-section section-shell">
+      <div class="ownership-card reveal">
+        <div class="ownership-copy">
+          <div class="eyebrow">SỞ HỮU THỰC SỰ</div>
+          <h2>Không khóa bạn vào một model.<br /><span>Không khóa bạn vào một nhà cung cấp.</span></h2>
+          <p>Kho tri thức là các file Markdown trong Git: đọc được, diff được, review được, chuyển máy được và vẫn tồn tại khi bạn thay toàn bộ dàn AI.</p>
+          <div class="ownership-points">
+            <span><i>01</i><b>Private by design</b><small>Repo riêng + mạng Tailscale</small></span>
+            <span><i>02</i><b>Auditable</b><small>Mọi rule đều có lịch sử thay đổi</small></span>
+            <span><i>03</i><b>Portable</b><small>Model mới vào là thừa kế được</small></span>
+          </div>
+        </div>
+        <div class="vault-visual" aria-hidden="true">
+          <div class="vault-door">
+            <div class="vault-ring"><i></i><i></i><i></i><i></i><span>YOUR<br />INTELLIGENCE</span></div>
+          </div>
+          <div class="code-rain"><span>AGENTS.md</span><span>lessons/</span><span>decisions/</span><span>skills/</span><span>harvest/</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section section-shell section">
+      <div class="section-heading reveal">
+        <div class="eyebrow">MỘT NGÀY VỚI BRAIN</div>
+        <h2>Ít quản trị hơn.<br /><span>Nhiều năng lực được tích luỹ hơn.</span></h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="time">08:00</div><span class="timeline-dot"></span><div><h3>Giao việc cho đội</h3><p>Mở Console, chọn repo, tag agent phù hợp và đưa mục tiêu.</p></div></article>
+        <article class="timeline-item reveal" data-delay="60"><div class="time">14:30</div><span class="timeline-dot"></span><div><h3>Chốt một bài học đáng nhớ</h3><p>Bấm ＋ Lesson ngay dưới output; bằng chứng đã có sẵn.</p></div></article>
+        <article class="timeline-item reveal" data-delay="120"><div class="time">ĐI ĐƯỜNG</div><span class="timeline-dot"></span><div><h3>Điều hành từ điện thoại</h3><p>Truy cập Console qua Tailscale hoặc ghi lesson bằng bot Telegram.</p></div></article>
+        <article class="timeline-item reveal" data-delay="180"><div class="time">THỨ HAI</div><span class="timeline-dot"></span><div><h3>Thủ thư tự chắt lọc</h3><p>Lesson tốt được promote thành rule; lesson yếu bị từ chối.</p></div></article>
+      </div>
+    </section>
+
+    <section class="faq-section section-shell section">
+      <div class="section-heading centered reveal">
+        <div class="eyebrow">CÂU HỎI THƯỜNG GẶP</div>
+        <h2>Brain có phù hợp với bạn?</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal"><summary>Brain có làm model “thông minh hơn” không?<span>＋</span></summary><p>Không thay đổi trọng số model. Brain cải thiện chất lượng làm việc bằng cách cho agent đọc đúng bối cảnh, quy tắc và bài học đã được kiểm chứng trước khi hành động.</p></details>
+        <details class="reveal"><summary>Tôi có phải trả phí API theo token không?<span>＋</span></summary><p>Kiến trúc hiện tại tận dụng các gói thuê bao AI đã có thông qua CLI đăng nhập OAuth, thay vì gọi API tính phí theo token.</p></details>
+        <details class="reveal"><summary>Dữ liệu có bị đưa ra internet công khai không?<span>＋</span></summary><p>Thiết kế dùng repo GitHub private và Tailscale để truy cập qua mạng riêng. Việc cấu hình quyền, token và thiết bị vẫn phải được triển khai đúng theo chính sách của bạn.</p></details>
+        <details class="reveal"><summary>Nếu đổi từ Claude sang model khác thì sao?<span>＋</span></summary><p>Tri thức vận hành nằm trong Git, không nằm riêng trong bộ nhớ của Claude. Agent mới có thể đọc lại hiến pháp, lessons và decisions để tiếp quản.</p></details>
+        <details class="reveal"><summary>Đây là sản phẩm cài sẵn hay một dự án triển khai riêng?<span>＋</span></summary><p>Brain được thiết kế theo hệ thống lõi chung, sau đó cấu hình theo workflow, repo, đội AI và yêu cầu bảo mật của từng người dùng hoặc doanh nghiệp.</p></details>
+      </div>
+    </section>
+
+    <section id="cta" class="cta-section section-shell">
+      <div class="cta-card reveal">
+        <canvas id="ctaCanvas" aria-hidden="true"></canvas>
+        <div class="cta-grid" aria-hidden="true"></div>
+        <div class="cta-copy">
+          <div class="eyebrow">ĐỪNG MUA THÊM MỘT AI</div>
+          <h2>Hãy biến những AI bạn đang trả tiền thành <span>một đội ngũ biết tích luỹ.</span></h2>
+          <p>Khởi tạo bộ não riêng, cắm vào workflow hiện tại và giữ toàn bộ kinh nghiệm làm việc như một tài sản có thể phát triển theo thời gian.</p>
+          <div class="cta-actions">
+            <button class="button button-primary magnetic" data-open-modal><span>Đăng ký phiên tư vấn</span><i>↗</i></button>
+            <a class="button button-link" href="#console">Xem lại Brain Console</a>
+          </div>
+        </div>
+        <div class="cta-side">
+          <div class="terminal-card">
+            <div class="terminal-head"><i></i><i></i><i></i><span>brain-status</span></div>
+            <div class="terminal-body">
+              <p><span>$</span> brain status</p>
+              <p class="ok">✓ constitution linked</p>
+              <p class="ok">✓ 4 agents available</p>
+              <p class="ok">✓ knowledge synced</p>
+              <p><span>$</span> brain compound --forever<span class="blink">▋</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>AKASHIC <b>BRAIN</b></span></a>
+    <p>Trí thông minh nằm trong Git. Agent nào ngồi vào cũng thừa kế.</p>
+    <span>© <span id="year"></span> AKASHIC BRAIN</span>
+  </footer>
+
+  <dialog class="lead-modal" data-modal>
+    <button class="modal-close" data-close-modal aria-label="Đóng">×</button>
+    <div class="modal-badge">PRIVATE DEPLOYMENT</div>
+    <h2>Khởi tạo Brain phù hợp với workflow của bạn</h2>
+    <p>Điền thông tin để chuẩn bị yêu cầu triển khai. Đây là giao diện demo; hãy nối form với CRM, email hoặc webhook của bạn trước khi xuất bản.</p>
+    <form id="leadForm">
+      <label>Họ và tên<input name="name" required placeholder="Nguyễn Văn A" /></label>
+      <label>Email hoặc số điện thoại<input name="contact" required placeholder="Thông tin liên hệ" /></label>
+      <label>Bạn đang dùng những AI nào?<textarea name="stack" rows="3" placeholder="Claude, ChatGPT, Codex, Gemini, Grok..."></textarea></label>
+      <button class="button button-primary" type="submit"><span>Tạo yêu cầu tư vấn</span><i>↗</i></button>
+      <small>Không có dữ liệu nào được gửi đi trong bản demo này.</small>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast>Đã tạo bản nháp yêu cầu. Hãy kết nối form với hệ thống nhận lead trước khi public.</div>
+  <script src="script.js"></script>
+</body>
+</html>
