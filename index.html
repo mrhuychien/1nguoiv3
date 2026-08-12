@@ -166,6 +166,24 @@ nav .container{display:flex;justify-content:space-between;align-items:center}
 .price-footnote{max-width:860px;margin:38px auto 0;padding:20px 24px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02);color:var(--text-dim);font-size:.82rem;line-height:1.8;font-weight:300;text-align:left}
 .price-footnote strong{color:var(--text);font-weight:600}
 .price-footnote .fn-title{display:block;color:var(--text);font-weight:600;font-size:.86rem;margin-bottom:8px}
+
+/* ERPNEXT */
+.erp-section{padding:100px 0;position:relative;background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.erp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.erp-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;transition:border-color .4s,background .4s}
+.erp-card:hover{border-color:var(--border-2);background:var(--bg-card-2)}
+.erp-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:18px}
+.ei-1{background:var(--violet-glow);border:1px solid rgba(167,139,250,.22)}
+.ei-2{background:var(--emerald-glow);border:1px solid rgba(0,220,165,.22)}
+.ei-3{background:var(--coral-glow);border:1px solid rgba(255,90,60,.22)}
+.erp-card h3{font-weight:700;font-size:1.06rem;margin-bottom:8px}
+.erp-lead{color:var(--text-dim);font-size:.86rem;line-height:1.7;font-weight:300;margin-bottom:18px}
+.erp-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px;flex:1}
+.erp-list li{display:flex;align-items:flex-start;gap:9px;font-size:.83rem;color:var(--text-dim);font-weight:300;line-height:1.55}
+.erp-list li::before{content:'';width:5px;height:5px;flex-shrink:0;margin-top:8px;border-radius:50%;background:var(--emerald);opacity:.75}
+.erp-quote{font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--emerald);padding-top:16px;border-top:1px solid var(--border)}
+.erp-note{max-width:860px;margin:38px auto 0;padding:20px 24px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02);color:var(--text-dim);font-size:.82rem;line-height:1.8;font-weight:300}
+.erp-note strong{color:var(--text);font-weight:600}
 .price-features{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:30px}
 .price-features li{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;color:var(--text-dim);font-weight:300;line-height:1.5}
 .price-features li::before{content:'';width:18px;height:18px;flex-shrink:0;margin-top:2px;border-radius:50%;background:rgba(0,220,165,.1);border:1.5px solid rgba(0,220,165,.25);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 10.5L3 8l-.7.7L5.5 12 13 4.5l-.7-.7z' fill='%2300dca5'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
@@ -227,7 +245,7 @@ footer{border-top:1px solid var(--border);padding:40px 0}
 
 @keyframes fadeInUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 
-@media(max-width:1024px){.hero-layout{grid-template-columns:1fr;gap:48px}.steps-grid{grid-template-columns:repeat(2,1fr)}.proof-grid{grid-template-columns:repeat(2,1fr)}.pain-grid{grid-template-columns:repeat(2,1fr)}.flip-grid{grid-template-columns:1fr}.trust-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.hero-layout{grid-template-columns:1fr;gap:48px}.steps-grid{grid-template-columns:repeat(2,1fr)}.proof-grid{grid-template-columns:repeat(2,1fr)}.pain-grid{grid-template-columns:repeat(2,1fr)}.flip-grid{grid-template-columns:1fr}.trust-grid{grid-template-columns:repeat(2,1fr)}.erp-grid{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}}
 @media(max-width:768px){
   .nav-links a:not(.nav-cta){display:none}.hero{min-height:auto;padding:120px 0 80px}
   .steps-grid,.pricing-grid,.pain-grid,.proof-grid{grid-template-columns:1fr}
@@ -322,7 +340,7 @@ nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rg
   <div class="container">
     <a href="#" class="logo"><div class="logo-mark">1</div><span>1nguoi.com</span></a>
     <div class="nav-links">
-      <a href="#pain">Vấn đề</a><a href="#solution">Giải pháp</a><a href="#pricing">Bảng giá</a><a href="#proof">Ví dụ</a>
+      <a href="#pain">Vấn đề</a><a href="#solution">Giải pháp</a><a href="#pricing">Bảng giá</a><a href="#erpnext">ERPNext</a><a href="#proof">Ví dụ</a>
       <a href="1nguoi-form.html" class="nav-cta">Nhận báo giá</a>
     </div>
   </div>
@@ -544,6 +562,65 @@ nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rg
     <div class="price-footnote">
       <span class="fn-title">Nói rõ để bạn không bất ngờ về sau</span>
       Giá trên là <strong>phí build, trả 1 lần cho tôi</strong> — tôi không thu thêm phí duy trì. Chi phí vận hành là của bên thứ ba và <strong>tài khoản đứng tên bạn</strong>: hosting Cloudflare và database Supabase ở gói free đủ cho phần lớn doanh nghiệp nhỏ (0đ/tháng), tên miền riêng khoảng 250-350K/năm. Nếu quy mô vượt gói free, Supabase Pro từ ~25$/tháng — bạn trả thẳng cho họ, không qua tôi. Các mức giá SaaS và agency dùng để so sánh là <strong>giá tham khảo trên thị trường</strong>, không phải cam kết mức tiết kiệm.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- ERPNEXT — dịch vụ cho DN vừa & nhỏ  -->
+<!-- ═══════════════════════════════════ -->
+<section class="erp-section" id="erpnext">
+  <div class="container">
+    <div class="section-label">ERPNext</div>
+    <h2 class="section-title">Doanh nghiệp lớn hơn?<br>Đã có ERPNext.</h2>
+    <p class="section-desc" style="max-width:620px">Khi vài phần mềm rời rạc không còn đủ — bán hàng, kho, kế toán, nhân sự cần nói chuyện với nhau. ERPNext là ERP <strong style="color:var(--text);font-weight:600">mã nguồn mở (GPLv3)</strong>: không có phí license theo user, và bạn tự giữ server lẫn dữ liệu.</p>
+
+    <div class="erp-grid">
+      <div class="erp-card">
+        <div class="erp-icon ei-1">🏭</div>
+        <h3>Triển khai cho DN vừa &amp; nhỏ</h3>
+        <p class="erp-lead">Dựng ERPNext chạy được thật với nghiệp vụ của bạn, không phải bản demo cài xong để đó.</p>
+        <ul class="erp-list">
+          <li>Khảo sát quy trình, chọn module thật sự cần</li>
+          <li>Cài đặt &amp; cấu hình trên server của bạn</li>
+          <li>Chuyển dữ liệu từ Excel / phần mềm cũ</li>
+          <li>Phân quyền theo vai trò, đào tạo người dùng</li>
+          <li>Đồng hành giai đoạn đầu khi mới chạy thật</li>
+        </ul>
+        <div class="erp-quote">Báo giá theo phạm vi triển khai</div>
+      </div>
+
+      <div class="erp-card">
+        <div class="erp-icon ei-2">🧩</div>
+        <h3>Custom ERPNext</h3>
+        <p class="erp-lead">ERPNext gốc hiếm khi khớp 100% cách bạn làm. Phần lệch đó tôi viết thêm.</p>
+        <ul class="erp-list">
+          <li>DocType &amp; workflow riêng theo nghiệp vụ</li>
+          <li>Báo cáo và print format theo mẫu Việt Nam</li>
+          <li>Tích hợp API, Zalo, ngân hàng, hoá đơn điện tử</li>
+          <li>Custom app đóng gói, nâng cấp không mất tuỳ chỉnh</li>
+          <li>Tiếp nhận &amp; sửa app do bên khác làm dở</li>
+        </ul>
+        <div class="erp-quote">Báo giá theo khối lượng tuỳ chỉnh</div>
+      </div>
+
+      <div class="erp-card">
+        <div class="erp-icon ei-3">🧭</div>
+        <h3>Tư vấn chuyển đổi số</h3>
+        <p class="erp-lead">Trả lời trước câu hỏi khó: doanh nghiệp bạn có thật sự cần ERP chưa, hay chưa tới lúc.</p>
+        <ul class="erp-list">
+          <li>Rà soát quy trình và điểm nghẽn hiện tại</li>
+          <li>Lộ trình chia giai đoạn, làm cái nào trước</li>
+          <li>Chọn công cụ đúng tầm — đôi khi không phải ERP</li>
+          <li>Ước lượng chi phí &amp; nhân sự cần chuẩn bị</li>
+          <li>Đào tạo đội vận hành để tự chủ về sau</li>
+        </ul>
+        <div class="erp-quote">Buổi tư vấn đầu — miễn phí</div>
+      </div>
+    </div>
+
+    <div class="erp-note">
+      <strong>Nói thẳng về ERPNext:</strong> phần mềm miễn phí license, nhưng triển khai thì không miễn phí — công sức nằm ở khảo sát, cấu hình, chuyển dữ liệu và đào tạo. Đây là dự án tính bằng <strong>tuần đến vài tháng</strong>, không phải 1-3 ngày như phần mềm nhỏ ở trên. Chi phí server tự host thường vài trăm nghìn đến vài triệu một tháng tuỳ quy mô, trả thẳng cho nhà cung cấp. Và nếu sau khi khảo sát tôi thấy bạn <strong>chưa cần ERP</strong>, tôi sẽ nói vậy — làm một tool nhỏ 2-5 triệu còn hơn ôm một hệ thống không ai dùng.
     </div>
   </div>
 </section>
@@ -771,14 +848,17 @@ window.addEventListener('DOMContentLoaded', function () {
     qsa(selector).forEach(function (el) {
       gsap.set(el, { opacity: 0, y: y == null ? 30 : y });
       ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true,
-        onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }); } });
+        onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }); } });
     });
   }
   function revealBatch(selector, y) {
     var els = qsa(selector); if (!els.length) return;
     gsap.set(els, { opacity: 0, y: y == null ? 48 : y });
+    /* clearProps hands `transform` back to CSS once the reveal lands —
+       otherwise GSAP's inline transform outranks the :hover rule and the
+       cards stop lifting on hover. */
     ScrollTrigger.batch(els, { start: 'top 88%', once: true,
-      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true }); } });
+      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true, clearProps: 'transform' }); } });
   }
   function initReveals() {
     if (reduce || !hasST) return; // no JS hiding => content stays visible
@@ -790,6 +870,7 @@ window.addEventListener('DOMContentLoaded', function () {
     revealBatch('.flip-card');
     revealBatch('.step-card');
     revealBatch('.price-card');
+    revealBatch('.erp-card');
     revealBatch('.proof-card');
     revealBatch('.trust-card');
   }
@@ -824,7 +905,7 @@ window.addEventListener('DOMContentLoaded', function () {
     }
 
     /* card grids drift at staggered speeds -> parallax depth on the way down */
-    ['.pain-grid', '.flip-grid', '.steps-grid', '.pricing-grid', '.proof-grid', '.trust-grid']
+    ['.pain-grid', '.flip-grid', '.steps-grid', '.pricing-grid', '.erp-grid', '.proof-grid', '.trust-grid']
       .forEach(function (sel, i) {
         var gridEl = qs(sel); if (!gridEl) return;
         gsap.fromTo(gridEl, { y: 40 }, {
@@ -833,15 +914,13 @@ window.addEventListener('DOMContentLoaded', function () {
         });
       });
 
-    /* cards tilt upright as they enter — rotateX only, since reveals own y */
-    if (!mobile) {
-      qsa('.pain-card, .flip-card, .step-card, .proof-card, .trust-card').forEach(function (card) {
-        gsap.fromTo(card, { rotateX: 10 }, {
-          rotateX: 0, transformPerspective: 900, ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top 96%', end: 'top 62%', scrub: 0.5 }
-        });
-      });
-    }
+    /* No per-card 3D scrub here, deliberately. The cards carry
+       `transition: all .4s` plus a `:hover` transform, so a scrubbed
+       matrix3d on the same property gets matrix-interpolated against
+       translateY and shears the card into a parallelogram. They also sit
+       inside .proof-grid, which is parallaxed above — using a child of a
+       moving parent as its own trigger leaves the rotation stuck.
+       The grid parallax plus the reveals already carry this section. */
   }
 
   /* ---------------- HERO ENTRANCE ---------------- */
