@@ -158,6 +158,9 @@ nav .container{display:flex;justify-content:space-between;align-items:center}
 .price-vs{font-size:.72rem;color:#f87171;margin-bottom:20px;font-weight:500;display:flex;align-items:center;gap:6px}
 .price-vs .old{text-decoration:line-through;opacity:.7}
 .price-divider{height:1px;background:var(--border);margin-bottom:24px}
+.price-footnote{max-width:860px;margin:38px auto 0;padding:20px 24px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02);color:var(--text-dim);font-size:.82rem;line-height:1.8;font-weight:300;text-align:left}
+.price-footnote strong{color:var(--text);font-weight:600}
+.price-footnote .fn-title{display:block;color:var(--text);font-weight:600;font-size:.86rem;margin-bottom:8px}
 .price-features{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:30px}
 .price-features li{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;color:var(--text-dim);font-weight:300;line-height:1.5}
 .price-features li::before{content:'';width:18px;height:18px;flex-shrink:0;margin-top:2px;border-radius:50%;background:rgba(0,220,165,.1);border:1.5px solid rgba(0,220,165,.25);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 10.5L3 8l-.7.7L5.5 12 13 4.5l-.7-.7z' fill='%2300dca5'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
@@ -338,7 +341,7 @@ nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rg
           phí <span class="solution-line">1 lần.</span>
         </h1>
         <p class="hero-desc">
-          Bạn đang trả 200-500K <strong>mỗi tháng</strong> cho Getfly, KiotViet, Base... mà chỉ dùng <strong>10% tính năng?</strong> Tôi build phần mềm <strong>đúng thứ bạn cần</strong> — trả 1 lần, sở hữu vĩnh viễn, chạy miễn phí.
+          Bạn đang trả 200-500K <strong>mỗi tháng</strong> cho Getfly, KiotViet, Base... mà chỉ dùng một phần nhỏ tính năng? Tôi build phần mềm <strong>đúng thứ bạn cần</strong> — trả 1 lần, bạn giữ source code, không phí thuê bao.
         </p>
         <div class="hero-actions">
           <a href="1nguoi-form.html" class="btn-primary">Tôi muốn thoát phí tháng →</a>
@@ -365,8 +368,8 @@ nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rg
               <div class="bill-row"><span class="label">Hosting (Cloudflare free tier)</span><span class="cost green">0đ</span></div>
               <div class="bill-row"><span class="label">Database (Supabase free tier)</span><span class="cost green">0đ</span></div>
             </div>
-            <div class="bill-total"><span class="label">Tổng / mãi mãi</span><span class="cost green" data-count="1500000" data-suffix="đ">1.500.000đ</span></div>
-            <div class="savings-badge">💰 Tiết kiệm <span data-count="28500000" data-suffix="đ">28.500.000đ</span> trong 5 năm</div>
+            <div class="bill-total"><span class="label">Tổng · trả 1 lần</span><span class="cost green" data-count="1500000" data-suffix="đ">1.500.000đ</span></div>
+            <div class="savings-badge">💰 Rẻ hơn ~<span data-count="28500000" data-suffix="đ">28.500.000đ</span> sau 5 năm (SaaS 500K/tháng)</div>
           </div>
         </div>
       </div>
@@ -379,8 +382,8 @@ nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rg
   <div class="container">
     <div class="stat-item"><div class="stat-value">500K</div><div class="stat-label">Giá khởi điểm</div></div>
     <div class="stat-item"><div class="stat-value">1-3</div><div class="stat-label">Ngày bàn giao</div></div>
-    <div class="stat-item"><div class="stat-value">0đ</div><div class="stat-label">Phí server / tháng</div></div>
-    <div class="stat-item"><div class="stat-value">50K</div><div class="stat-label">User miễn phí / tháng</div></div>
+    <div class="stat-item"><div class="stat-value">0đ</div><div class="stat-label">Phí duy trì cho tôi</div></div>
+    <div class="stat-item"><div class="stat-value">100%</div><div class="stat-label">Source code bàn giao</div></div>
   </div>
 </div>
 
@@ -446,7 +449,7 @@ nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rg
     <div class="flip-grid">
       <div class="flip-card">
         <div class="flip-before">Trả 300-500K/tháng cho SaaS</div>
-        <div class="flip-after">Trả 1 lần, chạy miễn phí mãi mãi</div>
+        <div class="flip-after">Trả 1 lần, không phí thuê bao</div>
       </div>
       <div class="flip-card">
         <div class="flip-before">Data nằm trên server người khác</div>
@@ -502,36 +505,40 @@ nav.scrolled{padding:9px 0;background:rgba(7,7,14,.96);box-shadow:0 12px 40px rg
 <section class="pricing-section" id="pricing">
   <div class="container">
     <div class="section-label">Bảng giá</div>
-    <h2 class="section-title">Trả 1 lần. Thoát phí tháng vĩnh viễn.</h2>
-    <p class="section-desc" style="max-width:520px">So sánh: SaaS tính phí 200-500K/tháng × 12 tháng = 2.4-6 triệu/năm. Phần mềm riêng trả 1 lần, chạy free mãi.</p>
+    <h2 class="section-title">Trả 1 lần. Không phí thuê bao.</h2>
+    <p class="section-desc" style="max-width:560px">SaaS phổ biến thu 200-500K/tháng — khoảng 2,4-6 triệu/năm và không bao giờ dừng. Phần mềm riêng: bạn trả tôi 1 lần, nhận source code, và không có phí duy trì nào cho tôi về sau.</p>
     <div class="pricing-grid">
       <div class="price-card">
         <div class="price-tier-icon pti-starter">⚡</div><div class="price-tier">Starter</div>
         <div class="price-value">500K <span>VNĐ</span></div>
-        <div class="price-note">Phí 1 lần · sở hữu vĩnh viễn</div>
-        <div class="price-vs">Thay vì <span class="old">2.400.000đ/năm</span> cho SaaS</div>
+        <div class="price-note">Phí 1 lần · bàn giao source code</div>
+        <div class="price-vs">Thay vì <span class="old">~200K/tháng</span> thuê nền tảng website</div>
         <div class="price-divider"></div>
-        <ul class="price-features"><li>Landing page / Portfolio</li><li>Form thu thập khách hàng</li><li>Tool tính toán</li><li>Responsive mọi thiết bị</li><li>Unlimited traffic miễn phí</li><li>Bàn giao trong 1-2 ngày</li></ul>
+        <ul class="price-features"><li>Landing page / Portfolio</li><li>Form thu thập khách hàng</li><li>Tool tính toán</li><li>Responsive mọi thiết bị</li><li>Hosting Cloudflare free tier · 0đ/tháng</li><li>Bàn giao thường trong 1-2 ngày</li></ul>
         <button class="price-btn" onclick="location.href='1nguoi-form.html'">Đặt build Starter →</button>
       </div>
       <div class="price-card featured">
         <div class="price-tier-icon pti-standard">🚀</div><div class="price-tier">Standard</div>
         <div class="price-value">1-2TR <span>VNĐ</span></div>
         <div class="price-note">Phí 1 lần · bao gồm database</div>
-        <div class="price-vs">Thay vì <span class="old">3.600.000-6.000.000đ/năm</span></div>
+        <div class="price-vs">Thay vì <span class="old">~300-500K/tháng</span> cho SaaS quản lý</div>
         <div class="price-divider"></div>
-        <ul class="price-features"><li>App quản lý (đơn, kho, khách)</li><li>Dashboard báo cáo doanh thu</li><li>Đăng nhập & phân quyền</li><li>Database miễn phí (50K users)</li><li>Thay thế hoàn toàn SaaS cũ</li><li>Bàn giao trong 2-3 ngày</li></ul>
+        <ul class="price-features"><li>App quản lý (đơn, kho, khách)</li><li>Dashboard báo cáo doanh thu</li><li>Đăng nhập & phân quyền</li><li>Database Supabase free tier · 500MB</li><li>Thay thế các nghiệp vụ chính đang dùng</li><li>Bàn giao thường trong 2-3 ngày</li></ul>
         <button class="price-btn" onclick="location.href='1nguoi-form.html'">Đặt build Standard →</button>
       </div>
       <div class="price-card">
         <div class="price-tier-icon pti-pro">💎</div><div class="price-tier">Pro</div>
         <div class="price-value">3-5TR <span>VNĐ</span></div>
         <div class="price-note">Phí 1 lần · hệ thống phức tạp</div>
-        <div class="price-vs">Thay vì <span class="old">thuê agency 20-50 triệu</span></div>
+        <div class="price-vs">Thay vì <span class="old">báo giá agency 20-50 triệu</span></div>
         <div class="price-divider"></div>
-        <ul class="price-features"><li>Multi-user, đa vai trò</li><li>Tích hợp API / Zalo / Email</li><li>Automation & thông báo tự động</li><li>Báo cáo nâng cao & xuất file</li><li>Tối ưu cho 50,000 users</li><li>Bàn giao trong 3-5 ngày</li></ul>
+        <ul class="price-features"><li>Multi-user, đa vai trò</li><li>Tích hợp API / Zalo / Email</li><li>Automation & thông báo tự động</li><li>Báo cáo nâng cao & xuất file</li><li>Tối ưu truy vấn cho dữ liệu lớn</li><li>Bàn giao thường trong 3-5 ngày</li></ul>
         <button class="price-btn" onclick="location.href='1nguoi-form.html'">Đặt build Pro →</button>
       </div>
+    </div>
+    <div class="price-footnote">
+      <span class="fn-title">Nói rõ để bạn không bất ngờ về sau</span>
+      Giá trên là <strong>phí build, trả 1 lần cho tôi</strong> — tôi không thu thêm phí duy trì. Chi phí vận hành là của bên thứ ba và <strong>tài khoản đứng tên bạn</strong>: hosting Cloudflare và database Supabase ở gói free đủ cho phần lớn doanh nghiệp nhỏ (0đ/tháng), tên miền riêng khoảng 250-350K/năm. Nếu quy mô vượt gói free, Supabase Pro từ ~25$/tháng — bạn trả thẳng cho họ, không qua tôi. Các mức giá SaaS và agency dùng để so sánh là <strong>giá tham khảo trên thị trường</strong>, không phải cam kết mức tiết kiệm.
     </div>
   </div>
 </section>
