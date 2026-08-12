@@ -29,7 +29,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-he
 a{color:inherit;text-decoration:none}.container{max-width:1200px;margin:0 auto;padding:0 24px}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;background:rgba(7,7,14,.88);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--border)}
+/* background is 88% opaque, so a 24px backdrop blur was re-sampling the
+   whole strip every scroll frame for an effect you could barely see */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;background:rgba(7,7,14,.92);backdrop-filter:blur(10px) saturate(1.3);border-bottom:1px solid var(--border)}
 nav .container{display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:var(--font-mono);font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:10px}
 .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--grad-main);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:#fff;box-shadow:0 4px 16px rgba(255,90,60,.25)}
@@ -42,9 +44,12 @@ nav .container{display:flex;justify-content:space-between;align-items:center}
 /* HERO — ATTENTION */
 .hero{min-height:100vh;display:flex;align-items:center;padding-top:100px;position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;pointer-events:none}
-.hero-bg-orb{position:absolute;border-radius:50%;filter:blur(120px)}
-.orb-1{width:700px;height:700px;top:-250px;right:-200px;background:radial-gradient(circle,rgba(239,68,68,.1),transparent 70%)}
-.orb-2{width:600px;height:600px;bottom:-200px;left:-200px;background:radial-gradient(circle,rgba(0,220,165,.08),transparent 70%)}
+/* The orbs are radial gradients, which are already perfectly smooth — a
+   120px blur on a 700px box cost a lot of compositing for no visible
+   change, so the softness lives in the gradient stops instead. */
+.hero-bg-orb{position:absolute;border-radius:50%}
+.orb-1{width:700px;height:700px;top:-250px;right:-200px;background:radial-gradient(circle,rgba(239,68,68,.11),rgba(239,68,68,.05) 45%,transparent 72%)}
+.orb-2{width:600px;height:600px;bottom:-200px;left:-200px;background:radial-gradient(circle,rgba(0,220,165,.09),rgba(0,220,165,.04) 45%,transparent 72%)}
 .hero-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(167,139,250,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.03) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 60% 50% at 50% 40%,black 20%,transparent 75%)}
 .hero-content{position:relative;z-index:2}
 .hero-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
@@ -621,7 +626,7 @@ window.addEventListener('DOMContentLoaded', function () {
   function start() {
     if (started) return; started = true;
     initCursor(); initNav(); initProgress(); initSmooth();
-    initWebGL(); initReveals(); heroIntro();
+    initWebGL(); initReveals(); heroIntro(); initScrollFX();
     initMagnetic(); initTilt(); initSpotlight(); initCounters();
     if (hasST) ScrollTrigger.refresh();
   }
@@ -677,19 +682,30 @@ window.addEventListener('DOMContentLoaded', function () {
   /* ---------------- NAV ---------------- */
   function initNav() {
     var nav = qs('nav'); if (!nav) return;
-    var on = function () { nav.classList.toggle('scrolled', W.scrollY > 40); };
+    var was = null;
+    var on = function () {
+      var is = W.scrollY > 40;
+      if (is !== was) { was = is; nav.classList.toggle('scrolled', is); }
+    };
     on(); W.addEventListener('scroll', on, { passive: true });
   }
 
-  /* ---------------- SCROLL PROGRESS ---------------- */
+  /* ---------------- SCROLL PROGRESS ----------------
+     scrollHeight forces a reflow, so it is cached and only
+     re-measured on resize; the write is rAF-batched.        */
   function initProgress() {
     var bar = D.getElementById('scroll-progress'); if (!bar) return;
-    var upd = function () {
-      var h = D.documentElement.scrollHeight - W.innerHeight;
-      var p = h > 0 ? W.scrollY / h : 0;
-      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var max = 1, queued = false;
+    var measure = function () { max = Math.max(1, D.documentElement.scrollHeight - W.innerHeight); };
+    var paint = function () {
+      queued = false;
+      bar.style.transform = 'scaleX(' + (W.scrollY / max).toFixed(4) + ')';
     };
-    upd(); W.addEventListener('scroll', upd, { passive: true }); W.addEventListener('resize', upd);
+    var req = function () { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    measure(); paint();
+    W.addEventListener('scroll', req, { passive: true });
+    W.addEventListener('resize', function () { measure(); req(); });
+    if (hasST) ScrollTrigger.addEventListener('refresh', measure);
   }
 
   /* ---------------- CUSTOM CURSOR ---------------- */
@@ -765,7 +781,7 @@ window.addEventListener('DOMContentLoaded', function () {
       onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true }); } });
   }
   function initReveals() {
-    if (!hasST) return; // no JS hiding => content stays visible
+    if (reduce || !hasST) return; // no JS hiding => content stays visible
     revealEach('.section-label, .section-title, .section-desc');
     revealEach('.interest-content h2, .interest-content > p, .interest-content .btn-primary');
     revealEach('.cta-urgency, .cta-content h2, .cta-content > p, .cta-actions');
@@ -776,6 +792,56 @@ window.addEventListener('DOMContentLoaded', function () {
     revealBatch('.price-card');
     revealBatch('.proof-card');
     revealBatch('.trust-card');
+  }
+
+  /* ---------------- SCROLL-DRIVEN MOTION ----------------
+     Everything here is transform/opacity only, so it stays on the
+     compositor and costs almost nothing next to the WebGL scene.   */
+  function initScrollFX() {
+    if (reduce || !hasST) return;
+
+    /* Ownership rule for everything below: initReveals owns y/opacity on
+       .section-* and on the cards, heroIntro owns .hero-visual, VanillaTilt
+       owns .bill-card / .price-card. So the scrubs here only ever touch a
+       PARENT of those, or a property nobody else writes. Two tweens on the
+       same property of the same element would fight and stutter.          */
+
+    /* hero recedes into the canvas as you scroll past it */
+    var content = qs('.hero-content'), bill = qs('.bill-compare'), hero = qs('.hero');
+    if (hero && content) {
+      gsap.to(content, {
+        y: -90, opacity: 0, scale: 0.94, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 }
+      });
+      /* extra depth on the bill: a child of .hero-visual, so it composes
+         with heroIntro instead of overwriting it */
+      if (bill) {
+        gsap.to(bill, {
+          y: -120, rotateX: 12, transformPerspective: 1000, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.9 }
+        });
+      }
+    }
+
+    /* card grids drift at staggered speeds -> parallax depth on the way down */
+    ['.pain-grid', '.flip-grid', '.steps-grid', '.pricing-grid', '.proof-grid', '.trust-grid']
+      .forEach(function (sel, i) {
+        var gridEl = qs(sel); if (!gridEl) return;
+        gsap.fromTo(gridEl, { y: 40 }, {
+          y: -40, ease: 'none',
+          scrollTrigger: { trigger: gridEl, start: 'top bottom', end: 'bottom top', scrub: 0.7 + (i % 3) * 0.3 }
+        });
+      });
+
+    /* cards tilt upright as they enter — rotateX only, since reveals own y */
+    if (!mobile) {
+      qsa('.pain-card, .flip-card, .step-card, .proof-card, .trust-card').forEach(function (card) {
+        gsap.fromTo(card, { rotateX: 10 }, {
+          rotateX: 0, transformPerspective: 900, ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top 96%', end: 'top 62%', scrub: 0.5 }
+        });
+      });
+    }
   }
 
   /* ---------------- HERO ENTRANCE ---------------- */
@@ -836,10 +902,33 @@ window.addEventListener('DOMContentLoaded', function () {
 
     var size = function () { return { w: hero.clientWidth, h: hero.clientHeight }; };
     var s = size(), w = s.w, h = s.h;
-    renderer.setPixelRatio(Math.min(W.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    var dpr = Math.min(W.devicePixelRatio || 1, mobile ? 1.25 : 1.6);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     renderer.autoClear = false;
     renderer.setClearColor(0x000000, 0);
+
+    /* The aurora is soft and blurry, so it is rendered into a half-res
+       target and upscaled — indistinguishable, but a quarter of the pixels.
+       rtScale drops further if the FPS watchdog below sees a slow device. */
+    var rtScale = mobile ? 0.4 : 0.5;
+    var rt = new THREE.WebGLRenderTarget(1, 1, {
+      minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+      depthBuffer: false, stencilBuffer: false
+    });
+    var sizeRT = function () {
+      rt.setSize(Math.max(2, Math.round(w * dpr * rtScale)), Math.max(2, Math.round(h * dpr * rtScale)));
+    };
+    sizeRT();
+
+    var copyScene = new THREE.Scene();
+    var copyMat = new THREE.ShaderMaterial({
+      uniforms: { uTex: { value: rt.texture } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position,1.0); }',
+      fragmentShader: 'precision mediump float; varying vec2 vUv; uniform sampler2D uTex; void main(){ gl_FragColor=texture2D(uTex,vUv); }',
+      depthTest: false, depthWrite: false
+    });
+    copyScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), copyMat));
 
     // ----- Background aurora (fullscreen shader) -----
     var bgScene = new THREE.Scene();
@@ -847,6 +936,7 @@ window.addEventListener('DOMContentLoaded', function () {
     var auroraMat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
+        uScroll: { value: 0 },
         uMouse: { value: new THREE.Vector2(0, 0) },
         uColorA: { value: new THREE.Color(0xff5a3c) },
         uColorB: { value: new THREE.Color(0x00dca5) },
@@ -860,7 +950,7 @@ window.addEventListener('DOMContentLoaded', function () {
       fragmentShader: [
         'precision highp float;',
         'varying vec2 vUv;',
-        'uniform float uTime; uniform vec2 uMouse;',
+        'uniform float uTime, uScroll; uniform vec2 uMouse;',
         'uniform vec3 uColorA, uColorB, uColorC, uBg;',
         'vec2 hash(vec2 p){ p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3))); return -1.0+2.0*fract(sin(p)*43758.5453123); }',
         'float noise(vec2 p){',
@@ -873,18 +963,23 @@ window.addEventListener('DOMContentLoaded', function () {
         '  vec3 n=h*h*h*h*vec3(dot(a,hash(i)),dot(b,hash(i+o)),dot(c,hash(i+1.0)));',
         '  return dot(n,vec3(70.0));',
         '}',
-        'float fbm(vec2 p){ float v=0.0,a=0.5; mat2 m=mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<5;i++){ v+=a*noise(p); p=m*p; a*=0.5; } return v; }',
+        /* 3 octaves instead of 5, and one warp level instead of two:
+           9 noise() per pixel instead of 25. Rendered at half res on top
+           of that, so the aurora costs roughly a tenth of what it did. */
+        'float fbm(vec2 p){ float v=0.0,a=0.5; mat2 m=mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<3;i++){ v+=a*noise(p); p=m*p; a*=0.5; } return v; }',
         'void main(){',
-        '  vec2 uv=vUv; vec2 p=uv*3.0; float t=uTime*0.06;',
+        '  vec2 uv=vUv; float t=uTime*0.06;',
+        '  vec2 p=uv*3.0 + vec2(0.0, uScroll*1.6);',
         '  vec2 q=vec2(fbm(p+t), fbm(p+vec2(5.2,1.3)-t));',
-        '  vec2 r=vec2(fbm(p+4.0*q+vec2(1.7,9.2)+t*1.2), fbm(p+4.0*q+vec2(8.3,2.8)-t));',
-        '  float f=fbm(p+4.0*r);',
+        '  float f=fbm(p+3.0*q);',
         '  float md=distance(uv,uMouse*0.5+0.5); f+=0.15*smoothstep(0.6,0.0,md);',
         '  vec3 col=uBg;',
-        '  col=mix(col,uColorC,clamp(f*f*1.4,0.0,1.0));',
-        '  col=mix(col,uColorA,clamp(length(r)*0.9,0.0,1.0));',
+        '  col=mix(col,uColorC,clamp(f*f*1.5,0.0,1.0));',
+        '  col=mix(col,uColorA,clamp(length(q)*0.85,0.0,1.0));',
         '  col=mix(col,uColorB,clamp(q.x*0.7+0.2,0.0,1.0));',
         '  col=mix(uBg,col,0.55);',
+        '  col=mix(col,uColorB,uScroll*0.22);',        /* cuộn xuống -> ngả lạnh */
+        '  col*=1.0-uScroll*0.30;',                    /* và tối dần khi rời hero */
         '  float vig=smoothstep(1.15,0.25,length((uv-0.5)*vec2(1.3,1.0))); col*=vig;',
         '  col+=hash(uv*(uTime+1.0)).x*0.015;',
         '  gl_FragColor=vec4(col,1.0);',
@@ -898,7 +993,7 @@ window.addEventListener('DOMContentLoaded', function () {
     var camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 100);
     camera.position.z = 6;
 
-    var COUNT = mobile ? 900 : 2600;
+    var COUNT = mobile ? 600 : 1250;
     var pos = new Float32Array(COUNT * 3), scl = new Float32Array(COUNT), col = new Float32Array(COUNT * 3);
     var palette = [[1.0, 0.353, 0.235], [0.0, 0.863, 0.647], [0.655, 0.545, 0.98], [0.22, 0.74, 0.97]];
     for (var i = 0; i < COUNT; i++) {
@@ -914,26 +1009,31 @@ window.addEventListener('DOMContentLoaded', function () {
     pgeo.setAttribute('aScale', new THREE.BufferAttribute(scl, 1));
     pgeo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
     var pmat = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uSize: { value: mobile ? 70 : 110 } },
+      uniforms: { uTime: { value: 0 }, uScroll: { value: 0 }, uSize: { value: mobile ? 50 : 68 } },
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: [
-        'uniform float uTime, uSize;',
+        'uniform float uTime, uScroll, uSize;',
         'attribute float aScale; attribute vec3 aColor;',
         'varying vec3 vColor; varying float vA;',
         'void main(){',
         '  vColor=aColor; vec3 p=position;',
         '  p.x+=sin(uTime*0.3+position.y*0.6)*0.25;',
         '  p.y+=cos(uTime*0.4+position.x*0.5)*0.25;',
+        /* cuộn xuống -> trường hạt lao về phía camera, tạo cảm giác warp */
+        '  p.z+=uScroll*5.0;',
+        '  p.xy*=1.0+uScroll*0.35;',
         '  vec4 mv=modelViewMatrix*vec4(p,1.0);',
         '  gl_Position=projectionMatrix*mv;',
         '  gl_PointSize=uSize*aScale*(1.0/-mv.z);',
-        '  vA=aScale;',
+        '  vA=aScale*(1.0-uScroll*0.55);',
         '}'
       ].join('\n'),
       fragmentShader: [
         'varying vec3 vColor; varying float vA;',
         'void main(){',
-        '  float d=length(gl_PointCoord-0.5);',
+        /* the corners of a point sprite are fully transparent but still cost
+           an additive blend, so they are discarded before blending */
+        '  float d=length(gl_PointCoord-0.5); if(d>0.5) discard;',
         '  float a=smoothstep(0.5,0.0,d);',
         '  gl_FragColor=vec4(vColor,a*vA*0.85);',
         '}'
@@ -951,6 +1051,8 @@ window.addEventListener('DOMContentLoaded', function () {
       );
       mesh.position.set((k - 1) * 4.2, (Math.random() - 0.5) * 3, -1 - Math.random() * 2);
       mesh.scale.setScalar(0.8 + Math.random() * 0.7);
+      mesh.userData.baseY = mesh.position.y;
+      mesh.userData.baseZ = mesh.position.z;
       mainScene.add(mesh); shapes.push(mesh);
     }
 
@@ -966,35 +1068,83 @@ window.addEventListener('DOMContentLoaded', function () {
     if ('IntersectionObserver' in W) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
     }
+
+    /* Scroll drives the whole hero scene. scrollY is cheap to read (no
+       reflow) and heroH is cached, so this costs nothing per frame. */
+    var heroH = Math.max(1, hero.offsetHeight), sp = 0, spEase = 0;
+
     var clock = new THREE.Clock();
+    var frames = 0, acc = 0, tier = 0; // 0 = full, 1 = reduced, 2 = aurora off
+
     (function tick() {
       requestAnimationFrame(tick);
       if (!visible) return;
-      var t = clock.getElapsedTime();
-      mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-      auroraMat.uniforms.uTime.value = t;
-      auroraMat.uniforms.uMouse.value.set(mouse.x, mouse.y);
-      pmat.uniforms.uTime.value = t;
-      points.rotation.y = t * 0.02 + mouse.x * 0.15;
-      points.rotation.x = mouse.y * 0.1;
-      for (var j = 0; j < shapes.length; j++) {
-        shapes[j].rotation.x = t * 0.06 * (j + 1);
-        shapes[j].rotation.y = t * 0.05 * (j + 1);
-        shapes[j].position.y += Math.sin(t * 0.6 + j) * 0.002;
+      var dt = clock.getDelta(), t = clock.getElapsedTime();
+
+      /* ---- adaptive quality: two downgrade steps, never upgrades back ---- */
+      if (tier < 2) {
+        acc += dt; frames++;
+        if (frames >= 60) {
+          var fps = frames / acc; frames = 0; acc = 0;
+          if (fps < 32 && tier === 1) { tier = 2; }
+          else if (fps < 45 && tier === 0) { tier = 1; rtScale = mobile ? 0.3 : 0.34; sizeRT(); pgeo.setDrawRange(0, Math.floor(COUNT * 0.6)); }
+        }
       }
+
+      sp = Math.min(1, Math.max(0, W.scrollY / heroH));
+      spEase += (sp - spEase) * 0.12;
+
+      mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+      auroraMat.uniforms.uTime.value = t;
+      auroraMat.uniforms.uScroll.value = spEase;
+      auroraMat.uniforms.uMouse.value.set(mouse.x, mouse.y);
+
+      pmat.uniforms.uTime.value = t;
+      pmat.uniforms.uScroll.value = spEase;
+
+      points.rotation.y = t * 0.02 + mouse.x * 0.15 + spEase * 0.5;
+      points.rotation.x = mouse.y * 0.1;
+      points.rotation.z = spEase * 0.3;
+
+      for (var j = 0; j < shapes.length; j++) {
+        var m = shapes[j];
+        m.rotation.x = t * 0.06 * (j + 1) + spEase * 1.2;
+        m.rotation.y = t * 0.05 * (j + 1);
+        m.position.y = m.userData.baseY + Math.sin(t * 0.6 + j) * 0.25;
+        m.position.z = m.userData.baseZ + spEase * 3.5;
+      }
+
+      /* camera dollies in and tilts as the hero scrolls away */
       camera.position.x += (mouse.x * 0.6 - camera.position.x) * 0.04;
       camera.position.y += (mouse.y * 0.4 - camera.position.y) * 0.04;
+      camera.position.z = 6 - spEase * 2.4;
+      camera.rotation.z = spEase * 0.12;
       camera.lookAt(0, 0, 0);
-      renderer.clear();
-      renderer.render(bgScene, bgCam);
+
+      if (tier < 2) {
+        renderer.setRenderTarget(rt);
+        renderer.clear();
+        renderer.render(bgScene, bgCam);
+        renderer.setRenderTarget(null);
+        renderer.clear();
+        renderer.render(copyScene, bgCam);
+      } else {
+        renderer.setRenderTarget(null);
+        renderer.clear();
+      }
       renderer.render(mainScene, camera);
     })();
 
-    W.addEventListener('resize', function () {
+    var onResize = function () {
       var n = size(); w = n.w; h = n.h;
+      heroH = Math.max(1, hero.offsetHeight);
       camera.aspect = w / h; camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-    });
+      sizeRT();
+    };
+    W.addEventListener('resize', onResize);
+    if (hasST) ScrollTrigger.addEventListener('refresh', onResize);
   }
 });
 </script>
